@@ -67,7 +67,7 @@ public final class AutoTest {
     private static final List<Step> STEPS = new ArrayList<>();
     private static final List<String> REPORT = new ArrayList<>();
     private static int tick, phase, baseY = 4, mobId = -1;
-    private static boolean launched;
+    private static boolean launched, keepScreen;
     private static File out;
 
     public static void start() {
@@ -102,7 +102,7 @@ public final class AutoTest {
                 return;
             }
             if (mc.world == null || mc.player == null || mc.getIntegratedServer() == null) return;
-            if (mc.currentScreen != null) mc.displayGuiScreen(null);
+            if (mc.currentScreen != null && !keepScreen) mc.displayGuiScreen(null);
             tick++;
             if (phase == 0 && tick > 60) { phase = 1; plan(mc); }
             while (!STEPS.isEmpty() && STEPS.get(0).at <= tick) STEPS.remove(0).r.run();
@@ -210,7 +210,8 @@ public final class AutoTest {
             at(t + 88, () -> hurt(100f));
             at(t + 90, () -> shot(tag + "_4_kill"));
             at(t + 100, () -> { shot(tag + "_5_ragdoll"); side(tag + "_5_ragdoll_side"); });
-            at(t + 130, () -> { shot(tag + "_6_ragdoll_settled"); side(tag + "_6_ragdoll_settled_side"); bodyReport(tag); });
+            at(t + 124, AutoTest::snapBodies);
+            at(t + 130, () -> { shot(tag + "_6_ragdoll_settled"); side(tag + "_6_ragdoll_settled_side"); bodyReport(tag); note(tag + ": ragdoll jitter over 6 ticks after settling: " + jitter()); });
             at(t + 131, AutoTest::lookAtBody);
             at(t + 134, () -> partReport(tag));
             at(t + 135, AutoTest::lookAtBody);
@@ -253,14 +254,14 @@ public final class AutoTest {
         at(t + 40, () -> { Minecraft.getMinecraft().gameSettings.showDebugInfo = false; com.visceral2.V2Config.visuals.debug = false; });
         // the pause menu buttons, then Clear gore
         at(t + 42, () -> server(() -> { for (Entity e : new ArrayList<>(sworld().loadedEntityList)) if (e instanceof EntityLiving) ((EntityLiving) e).attackEntityFrom(DamageSource.causePlayerDamage(splayer()), 1000f); }));
-        at(t + 70, () -> Minecraft.getMinecraft().displayGuiScreen(new net.minecraft.client.gui.GuiIngameMenu()));
+        at(t + 70, () -> { keepScreen = true; Minecraft.getMinecraft().displayGuiScreen(new net.minecraft.client.gui.GuiIngameMenu()); });
         at(t + 74, () -> shot("98_pause_menu"));
         at(t + 78, () -> {
             Minecraft m = Minecraft.getMinecraft();
             note("before clear: bodies " + ClientGore.BODIES.size() + ", stains " + Blood.stains() + ", gibs " + gibCount());
             for (net.minecraft.client.gui.GuiButton b : buttons(m.currentScreen)) if ("Clear gore".equals(b.displayString)) click(m.currentScreen, b);
         });
-        at(t + 90, () -> { Minecraft.getMinecraft().displayGuiScreen(null); Minecraft.getMinecraft().gameSettings.hideGUI = true; });
+        at(t + 90, () -> { keepScreen = false; Minecraft.getMinecraft().displayGuiScreen(null); Minecraft.getMinecraft().gameSettings.hideGUI = true; });
         at(t + 100, () -> note("after clear: bodies " + ClientGore.BODIES.size() + ", stains " + Blood.stains() + ", gibs " + gibCount()));
         at(t + 104, () -> finish(Minecraft.getMinecraft()));
     }
@@ -441,6 +442,22 @@ public final class AutoTest {
             float dmg = share >= 50f ? 1000f : l.getMaxHealth() * share;
             l.attackEntityFrom(DamageSource.causePlayerDamage(splayer()), dmg);
         });
+    }
+
+    private static java.util.Map<Ragdoll.Body, double[]> snap = new java.util.IdentityHashMap<>();
+
+    private static void snapBodies() {
+        snap.clear();
+        for (ClientGore.BodyState bs : ClientGore.BODIES.values()) if (bs.rd != null) for (Ragdoll.Body b : bs.rd.bodies) snap.put(b, b.x.clone());
+    }
+
+    private static String jitter() {
+        double mx = 0;
+        for (java.util.Map.Entry<Ragdoll.Body, double[]> en : snap.entrySet()) {
+            double[] a = en.getValue(), b = en.getKey().x;
+            mx = Math.max(mx, Math.sqrt((a[0] - b[0]) * (a[0] - b[0]) + (a[1] - b[1]) * (a[1] - b[1]) + (a[2] - b[2]) * (a[2] - b[2])));
+        }
+        return String.format("%.3f blocks (largest part movement)", mx);
     }
 
     private static java.util.Map<Integer, double[]> pushStart;

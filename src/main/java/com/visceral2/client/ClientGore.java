@@ -326,7 +326,7 @@ public final class ClientGore {
         Ragdoll gib = new Ragdoll();
         gib.tex = pose.tex;
         Integer tid = TEX.get(l.getEntityId());
-        gib.texId = tid == null ? 0 : tid;
+        gib.texId = pose.tex == null && tid != null ? tid : 0;
         gib.blood = bt;
         Ragdoll.Body gb = Ragdoll.body(part, pose.mats[i], pose.x, pose.y, pose.z, pose.angles, true);
         gb.keep = neg(plane);
@@ -475,7 +475,7 @@ public final class ClientGore {
             Rig rig = pose.rig;
             bs.rig = rig;
             rd.tex = pose.tex;
-            rd.texId = tid == null ? 0 : tid;
+            rd.texId = pose.tex == null && tid != null ? tid : 0;
             Map<Integer, float[]> keep = new HashMap<>();
             Set<Integer> crushed = new HashSet<>();
             if (L != null) {
@@ -711,12 +711,12 @@ public final class ClientGore {
                 double dx = b.x[0] - e.posX, dz = b.x[2] - e.posZ;
                 double d = Math.sqrt(dx * dx + dz * dz);
                 if (d < 1e-3) { dx = mvx; dz = mvz; d = Math.max(1e-3, speed); }
-                double push = 1.2 + speed * 0.9;
-                double jx = dx / d * push * 0.5 + mvx * 0.5, jz = dz / d * push * 0.5 + mvz * 0.5;
-                // a gentle shove each tick of contact, never faster than the one pushing
-                double cur = b.v[0] * jx + b.v[2] * jz;
-                if (cur > push * push) continue;
-                rd.impulse(b, b.x[0], b.x[1] + 0.05, b.x[2], jx * 0.35, 0.15, jz * 0.35, 0.05);
+                // the part is carried along at the walker's pace, and out to the side, a little lifted
+                double tx = mvx * 1.1 + dx / d * 1.6, tz = mvz * 1.1 + dz / d * 1.6;
+                double jx = (tx - b.v[0]) * 0.6, jz = (tz - b.v[2]) * 0.6;
+                if (jx * tx + jz * tz <= 0) continue;
+                rd.impulse(b, b.x[0], b.x[1] + 0.05, b.x[2], jx, 0.9, jz, 0.08);
+                rd.limp = Math.max(rd.limp, 4);
             }
         }
     }

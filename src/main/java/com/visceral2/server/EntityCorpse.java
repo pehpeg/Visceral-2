@@ -72,8 +72,17 @@ public class EntityCorpse extends Entity implements IEntityAdditionalSpawnData, 
         return world;
     }
 
+    private long lastHitTick = -1;
+    private String lastHitType = "";
+
     @Override
     public boolean attackEntityFromPart(net.minecraft.entity.MultiPartEntityPart part, DamageSource src, float amount) {
+        // an explosion (or a sweep) reaches every part's box: the body takes it once
+        long now = world.getTotalWorldTime();
+        if (now == lastHitTick && src.getDamageType().equals(lastHitType) && src.getImmediateSource() == null) return false;
+        if (now == lastHitTick && src.getDamageType().equals(lastHitType) && src.isExplosion()) return false;
+        lastHitTick = now;
+        lastHitType = src.getDamageType();
         return attackEntityFrom(src, amount);
     }
 
@@ -202,6 +211,9 @@ public class EntityCorpse extends Entity implements IEntityAdditionalSpawnData, 
             motionY += 0.075;
             motionX *= 0.85; motionZ *= 0.85; motionY *= 0.85;
         }
+        double m2 = motionX * motionX + motionZ * motionZ;
+        if (m2 > 1.0) { double k = 1.0 / Math.sqrt(m2); motionX *= k; motionZ *= k; }
+        if (motionY > 0.8) motionY = 0.8;
         move(MoverType.SELF, motionX, motionY, motionZ);
         if (!world.isRemote) {
             for (CorpsePart p : parts) {
