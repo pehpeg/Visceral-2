@@ -29,7 +29,10 @@ final class Aim {
         Gore.Target at = null;
         if (t instanceof EntityCorpse) at = body((EntityCorpse) t, eye, look);
         else if (t instanceof EntityLivingBase) at = living((EntityLivingBase) t, eye, look);
-        if (at == null) return;
+        if (at == null) {
+            if (com.visceral2.server.ServerGore.DEBUG && mc.world.getTotalWorldTime() % 10 == 0) com.visceral2.Visceral2.LOG.info("[v2] crosshair on {} but no part under it", t.getEntityId());
+            return;
+        }
         sinceSent++;
         if (t.getEntityId() == lastEntity && at.group == lastGroup && sinceSent < 5) return;
         lastEntity = t.getEntityId();
@@ -39,6 +42,7 @@ final class Aim {
         m.entity = t.getEntityId();
         m.at.copy(at);
         Net.CH.sendToServer(m);
+        if (com.visceral2.server.ServerGore.DEBUG) com.visceral2.Visceral2.LOG.info("[v2] aiming at {} part {} role {}", t.getEntityId(), at.group, at.role);
     }
 
     private static Gore.Target living(EntityLivingBase e, Vec3d eye, Vec3d look) {

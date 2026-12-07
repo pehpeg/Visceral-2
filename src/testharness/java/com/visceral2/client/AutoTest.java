@@ -466,7 +466,7 @@ public final class AutoTest {
         if (mc.world == null) return;
         if (cam == null || cam.world != mc.world) cam = new net.minecraft.entity.item.EntityArmorStand(mc.world);
         cam.setInvisible(true);
-        double x = 3.3, y = baseY - 0.4, z = 2.3;
+        double x = 2.6, y = baseY - 0.2, z = 2.4;
         cam.setLocationAndAngles(x, y, z, 90f, 12f);
         cam.prevPosX = cam.lastTickPosX = x; cam.prevPosY = cam.lastTickPosY = y; cam.prevPosZ = cam.lastTickPosZ = z;
         cam.prevRotationYaw = 90f; cam.prevRotationPitch = 12f;

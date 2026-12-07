@@ -55,6 +55,7 @@ public final class ServerGore {
     private ServerGore() {}
 
     private static final Random RNG = new Random();
+    static final boolean DEBUG = Boolean.getBoolean("visceral2.autotest") || Boolean.getBoolean("visceral2.debug");
     private static final UUID LEG_L = UUID.fromString("5b0e4a61-3f7c-4d0e-9a51-6f1e3c2a7b01");
     private static final UUID LEG_R = UUID.fromString("5b0e4a61-3f7c-4d0e-9a51-6f1e3c2a7b02");
 
@@ -75,6 +76,7 @@ public final class ServerGore {
         // keep it sane: a point on (or near) the creature
         a.at.lx = MathHelper.clamp(a.at.lx, -8, 8); a.at.ly = MathHelper.clamp(a.at.ly, -2, 16); a.at.lz = MathHelper.clamp(a.at.lz, -8, 8);
         a.tick = p.world.getTotalWorldTime();
+        if (DEBUG) Visceral2.LOG.info("[v2] aim from {}: entity {} part {} role {} side {}", p.getName(), m.entity, m.at.group, m.at.role, m.at.side);
     }
 
     private static Gore.Target freshAim(Entity attacker, Entity target) {
@@ -295,6 +297,8 @@ public final class ServerGore {
             }
         }
 
+        if (DEBUG) Visceral2.LOG.info("[v2] hit {} for {} ({} of {}), crit {}, weapon {}, aim {}, part {} role {} key {}, lethal {}, severs {}",
+                Gore.id(target), amount, health, max, crit, weapon, aim != null, at.group, at.role, at.key(), lethal, out.size());
         LastHit lh = new LastHit();
         lh.point = im[0]; lh.dir = im[1]; lh.tick = target.world.getTotalWorldTime();
         lh.strength = Math.min(3f, 0.4f + amount / max * 3f + (crit ? 0.6f : 0f) + (weapon == Gore.BLAST ? 1.5f : 0f));
