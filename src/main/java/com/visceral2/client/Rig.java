@@ -338,25 +338,25 @@ final class Rig {
         // a part that carries the head, or two or more limbs, is part of the body (a spine, a chest), not a limb
         if (rig.head < 0) {
             // no part turned with the look: the highest smallish part on top of the body
-            float best = -1e9f;
+            float topBest = -1e9f;
             for (Part p : rig.parts) {
-                if (p.index == rig.core || p.vol > core.vol * 1.2f) continue;
+                if (p.index == rig.core || p.role == Gore.LIMB || p.vol > core.vol * 1.2f) continue;
                 float top = p.restLocal[1];
-                if (top > core.restLocal[1] && top > best) { best = top; rig.head = p.index; }
+                if (top > core.restLocal[1] && top > topBest) { topBest = top; rig.head = p.index; }
             }
             if (rig.head >= 0) rig.parts.get(rig.head).role = Gore.HEAD;
         }
         for (Part p : rig.parts) {
             if (p.index == rig.core || p.role == Gore.HEAD) continue;
-            int limbs = 0;
-            boolean head = false;
+            int under = 0;
+            boolean carriesHead = false;
             for (int j : rig.subtree(p.index)) {
                 if (j == p.index) continue;
                 Part q = rig.parts.get(j);
-                if (q.role == Gore.HEAD) head = true;
-                if (q.role == Gore.LIMB) limbs++;
+                if (q.role == Gore.HEAD) carriesHead = true;
+                if (q.role == Gore.LIMB) under++;
             }
-            if (head || limbs >= 2) p.role = Gore.CORE;
+            if (carriesHead || under >= 2) p.role = Gore.CORE;
         }
         restore(saved);
         return rig;
