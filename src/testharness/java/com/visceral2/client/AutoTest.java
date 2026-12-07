@@ -198,6 +198,7 @@ public final class AutoTest {
             // a critical hit on its right arm (or a leg): off it comes
             at(t + 52, () -> heal());
             at(t + 55, () -> aimAt(Gore.LIMB, -1));
+            at(t + 57, () -> { EntityLivingBase e = target(); if (e != null) note(tag + " aim: " + Aim.debug(e) + " eye=" + Minecraft.getMinecraft().player.getPositionEyes(1f) + " look=" + Minecraft.getMinecraft().player.getLook(1f)); });
             at(t + 58, AutoTest::critAttack);
             at(t + 60, () -> hurt(0.42f));
             at(t + 62, () -> { shot(tag + "_3_limb"); side(tag + "_3_limb_side"); });
@@ -422,7 +423,7 @@ public final class AutoTest {
             ((EntityLivingBase) e).hurtResistantTime = 0;
             p.fallDistance = 1f;
             p.onGround = false;
-            p.resetCooldown();
+            p.setSprinting(false);
             p.attackTargetEntityWithCurrentItem(e);
             p.fallDistance = 0f;
         });

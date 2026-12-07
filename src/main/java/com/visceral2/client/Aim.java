@@ -67,6 +67,24 @@ final class Aim {
         return target(pose.rig.parts.get(bi), hp, e.posX, e.posY, e.posZ, pose.yaw);
     }
 
+    /** For the test: what the ray hits on each part. */
+    static String debug(EntityLivingBase e) {
+        Minecraft mc = Minecraft.getMinecraft();
+        Vec3d eye = mc.player.getPositionEyes(1f), look = mc.player.getLook(1f);
+        Rig.Pose pose = Rig.pose(e, 1f);
+        if (pose == null) return "no pose";
+        StringBuilder b = new StringBuilder("mouse=" + (mc.objectMouseOver == null ? "null" : mc.objectMouseOver.typeOfHit + "/" + (mc.objectMouseOver.entityHit == null ? "-" : mc.objectMouseOver.entityHit.getEntityId())));
+        for (Rig.Part p : pose.rig.parts) {
+            float[] inv = M.inverse(pose.mats[p.index]);
+            float[] o = M.apply(inv, (float) (eye.x - pose.x), (float) (eye.y - pose.y), (float) (eye.z - pose.z));
+            float[] d = M.applyDir(inv, (float) look.x, (float) look.y, (float) look.z);
+            double tt = slab(o, d, p.minP[0] * M.S, p.minP[1] * M.S, p.minP[2] * M.S, p.maxP[0] * M.S, p.maxP[1] * M.S, p.maxP[2] * M.S);
+            float[] c = M.apply(pose.mats[p.index], p.cx, p.cy, p.cz);
+            b.append(String.format(" [%d %s c=(%.2f %.2f %.2f) t=%.2f]", p.index, p.role, pose.x + c[0], pose.y + c[1], pose.z + c[2], tt));
+        }
+        return b.toString();
+    }
+
     private static Gore.Target body(EntityCorpse c, Vec3d eye, Vec3d look) {
         ClientGore.BodyState bs = ClientGore.BODIES.get(c.getEntityId());
         if (bs == null || bs.rd == null) return null;
