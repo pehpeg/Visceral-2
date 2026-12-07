@@ -7,3 +7,12 @@ if (project.hasProperty('visceral2Test')) {
         extraArgs.addAll(['--width', '1280', '--height', '720'])
     }
 }
+
+// The dedicated server test (GitHub only): with -Pvisceral2ServerTest, runServer starts a server that
+// runs a short scripted fight on its own and stops.
+if (project.hasProperty('visceral2ServerTest')) {
+    tasks.named('runServer').configure {
+        extraJvmArgs.add('-Dvisceral2.servertest=true')
+        extraArgs.add('nogui')
+    }
+}

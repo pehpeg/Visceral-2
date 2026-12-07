@@ -73,7 +73,7 @@ final class Blood {
             double ex = dx + r.nextGaussian() * spread, ey = dy + r.nextGaussian() * spread + 0.25, ez = dz + r.nextGaussian() * spread;
             double l = Math.sqrt(ex * ex + ey * ey + ez * ez) + 1e-6;
             float f = r.nextFloat();
-            float size = f < 0.65f ? 1f : f < 0.92f ? 2f : 3f;
+            float size = f < 0.72f ? 1f : f < 0.97f ? 2f : 3f;
             bit(t, x, y, z, ex / l * sp, ey / l * sp, ez / l * sp, size, r);
         }
     }
@@ -113,7 +113,7 @@ final class Blood {
             double l = Math.sqrt(ex * ex + ey * ey + ez * ez) + 1e-6;
             float pick = r.nextFloat();
             int c = t.liquid() || t == BloodType.BONE ? (pick < 0.5f ? t.meatLight : pick < 0.8f ? t.meatDark : t.bone) : (pick < 0.5f ? t.fresh : t.deep);
-            Drop d = drop(x, y, z, ex / l * sp, ey / l * sp, ez / l * sp, 2f + r.nextInt(2), c);
+            Drop d = drop(x, y, z, ex / l * sp, ey / l * sp, ez / l * sp, r.nextFloat() < 0.7f ? 2f : 3f, c);
             d.bounce = true;
             d.stains = t.liquid();
             d.life = 220 + r.nextInt(100);

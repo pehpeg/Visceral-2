@@ -53,6 +53,7 @@ jobs:
           mkdir dist
           find build/libs -name '*.jar' ! -name '*-sources.jar' ! -name '*-dev.jar' -exec cp {} dist/ \;
           ls -la dist
+          unzip -p dist/*.jar META-INF/MANIFEST.MF | tr -d '\r' | while IFS= read -r l; do [ -n "$l" ] && echo "::notice title=manifest::$l"; done
 
       - name: Upload jar
         if: success()
@@ -61,6 +62,42 @@ jobs:
           name: visceral2-jar
           path: dist/*.jar
           if-no-files-found: error
+
+  server-test:
+    # A dedicated server with the mod runs a short fight on its own (see ServerTest) and stops.
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Java (8 and 17 for the build's tools, 21 runs Gradle)
+        uses: actions/setup-java@v4
+        with:
+          distribution: zulu
+          java-version: |
+            8
+            17
+            21
+
+      - name: Cache Gradle and decompiled Minecraft
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ hashFiles('build.gradle', 'buildscript.properties', 'dependencies.gradle', 'gradle/wrapper/gradle-wrapper.properties') }}
+          restore-keys: gradle-
+
+      - name: Run a dedicated server
+        run: |
+          mkdir -p run && echo "eula=true" > run/eula.txt
+          printf "online-mode=false\nlevel-type=FLAT\nspawn-protection=0\n" > run/server.properties
+          set +e
+          timeout 1200 ./gradlew runServer -Pvisceral2ServerTest --no-daemon -Porg.gradle.java.installations.fromEnv=JAVA_HOME_8_X64,JAVA_HOME_17_X64,JAVA_HOME_21_X64 < /dev/null > server.log 2>&1
+          echo "exit code $?"
+          grep -h "\[servertest\]" server.log | sed 's/^.*\[servertest\] //' | while IFS= read -r l; do echo "::notice title=servertest::$l"; done
+          grep -hE "Exception|FAILED|\.java:[0-9]+: error:" server.log | head -15 | while IFS= read -r l; do echo "::warning title=server log::$l"; done
+          grep -q "\[servertest\] done" server.log
 
   ingame-test:
     # Starts Minecraft with no screen (virtual display, software graphics) and runs the scripted test

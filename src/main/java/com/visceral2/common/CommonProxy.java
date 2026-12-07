@@ -16,6 +16,7 @@ public class CommonProxy {
         EntityRegistry.registerModEntity(new ResourceLocation(Visceral2.MODID, "body"), EntityCorpse.class, "visceral2.body",
                 0, Visceral2.MODID, 96, 1, true);
         MinecraftForge.EVENT_BUS.register(ServerGore.class);
+        if (Boolean.getBoolean("visceral2.servertest")) com.visceral2.server.ServerTest.arm();
     }
 
     public void init(FMLInitializationEvent e) {}
