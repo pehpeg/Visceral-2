@@ -53,7 +53,7 @@ jobs:
           mkdir dist
           find build/libs -name '*.jar' ! -name '*-sources.jar' ! -name '*-dev.jar' -exec cp {} dist/ \;
           ls -la dist
-          unzip -p dist/*.jar META-INF/MANIFEST.MF | tr -d '\r' | while IFS= read -r l; do [ -n "$l" ] && echo "::notice title=manifest::$l"; done
+          unzip -p dist/*.jar META-INF/MANIFEST.MF | tr -d '\r' | while IFS= read -r l; do if [ -n "$l" ]; then echo "::notice title=manifest::$l"; fi; done
 
       - name: Upload jar
         if: success()
