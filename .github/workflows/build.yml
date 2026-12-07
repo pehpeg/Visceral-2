@@ -8,6 +8,8 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
 
@@ -62,6 +64,16 @@ jobs:
           name: visceral2-jar
           path: dist/*.jar
           if-no-files-found: error
+
+      - name: Publish jar to the builds branch
+        if: success() && github.event_name == 'push'
+        run: |
+          cp dist/*.jar /tmp/
+          cd /tmp && rm -rf b && mkdir b && cd b && git init -q && git checkout -q -b builds
+          cp /tmp/*.jar .
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com add -A
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -q -m "Build ${GITHUB_SHA}"
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" builds
 
   server-test:
     # A dedicated server with the mod runs a short fight on its own (see ServerTest) and stops.
