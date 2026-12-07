@@ -372,7 +372,7 @@ public final class AutoTest {
                 tx = p.x + c[0]; ty = p.y + c[1]; tz = p.z + c[2];
                 if (role == Gore.LIMB) {
                     // the inner edge of the limb, inside the creature's hit box (as a player would aim)
-                    tx = tx + (e.posX - tx) * 0.45; tz = tz + (e.posZ - tz) * 0.45;
+                    tx = tx + (e.posX - tx) * 0.18; tz = tz + (e.posZ - tz) * 0.18;
                 }
             }
         }
