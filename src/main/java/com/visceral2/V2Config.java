@@ -110,6 +110,13 @@ public final class V2Config {
         @Config.RangeDouble(min = 0, max = 2)
         public double soundVolume = 1.0;
 
+        @Config.Comment({"Debug: F3 shows what Visceral 2 is doing and the world shows its boxes (the part you aim at, ragdoll parts and joints).",
+                "\"/visceral2 report\" writes visceral2-report.txt (send it with a bug report); \"/visceral2 debug\" switches this."})
+        public boolean debug = false;
+
+        @Config.Comment("Buttons on the pause menu: Visceral 2 settings and Clear gore.")
+        public boolean pauseButtons = true;
+
         @Config.Comment({"Blood of each creature, overriding the built-in guesses: id=type, with * wildcards.",
                 "Types: red, dark, green, purple, blue, bone (no blood, bone chips), metal (sparks), ember (embers), ecto (white mist), slime (green goo)."})
         public String[] bloodTypes = {};

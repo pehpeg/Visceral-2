@@ -35,6 +35,19 @@ final class Tex {
         return rl;
     }
 
+    /** The GL texture of the meat, for drawing it with raw GL (inside display lists). */
+    static int meatId(BloodType t) {
+        ResourceLocation rl = meat(t == null ? BloodType.RED : t);
+        net.minecraft.client.renderer.texture.ITextureObject o = Minecraft.getMinecraft().getTextureManager().getTexture(rl);
+        return o == null ? 0 : o.getGlTextureId();
+    }
+
+    static int pulpId(BloodType t) {
+        ResourceLocation rl = pulp(t == null ? BloodType.RED : t);
+        net.minecraft.client.renderer.texture.ITextureObject o = Minecraft.getMinecraft().getTextureManager().getTexture(rl);
+        return o == null ? 0 : o.getGlTextureId();
+    }
+
     static ResourceLocation pulp(BloodType t) {
         ResourceLocation rl = PULP.get(t);
         if (rl == null) {

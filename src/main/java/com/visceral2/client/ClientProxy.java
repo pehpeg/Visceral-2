@@ -18,7 +18,11 @@ public class ClientProxy extends CommonProxy {
     public void preInit(FMLPreInitializationEvent e) {
         super.preInit(e);
         MinecraftForge.EVENT_BUS.register(ClientGore.class);
+        MinecraftForge.EVENT_BUS.register(Debug.class);
+        MinecraftForge.EVENT_BUS.register(Menu.class);
+        ClientGore.init();
         RenderingRegistry.registerEntityRenderingHandler(EntityCorpse.class, RenderCorpse::new);
+        RenderingRegistry.registerEntityRenderingHandler(EntityGib.class, RenderGib::new);
         if (Boolean.getBoolean("visceral2.autotest")) {
             try {
                 Class.forName("com.visceral2.client.AutoTest").getMethod("start").invoke(null);
@@ -31,6 +35,7 @@ public class ClientProxy extends CommonProxy {
     @Override
     public void init(FMLInitializationEvent e) {
         super.init(e);
+        net.minecraftforge.client.ClientCommandHandler.instance.registerCommand(new Debug.Command());
         ((IReloadableResourceManager) Minecraft.getMinecraft().getResourceManager())
                 .registerReloadListener((IResourceManagerReloadListener) rm -> Rig.forget());
     }

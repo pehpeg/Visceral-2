@@ -16,3 +16,10 @@ if (project.hasProperty('visceral2ServerTest')) {
         extraArgs.add('nogui')
     }
 }
+
+// A modded mob pack for the in-game test: Scape and Run: Parasites (custom models), test builds only.
+if (project.hasProperty('visceral2Test')) {
+    dependencies {
+        runtimeOnlyNonPublishable(rfg.deobf("curse.maven:scape-and-run-parasites-348025:5339917"))
+    }
+}

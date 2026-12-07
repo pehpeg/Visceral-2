@@ -499,7 +499,6 @@ final class Blood {
             float s = d.size / 16f * 0.5f * (d.glow && d.gravity < 1 ? Math.max(0.3f, 1f - (float) d.age / d.life) : fade);
             cube(b, x, y, z, s, d.color, br);
         }
-        Fx.emit(b, pt, w);
         t.draw();
         b.setTranslation(0, 0, 0);
         GlStateManager.enableTexture2D();

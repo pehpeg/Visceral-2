@@ -109,13 +109,32 @@ final class Rig {
         Render<?> r = Minecraft.getMinecraft().getRenderManager().getEntityRenderObject(e);
         if (r == null || getTex == null) return null;
         try {
-            return (ResourceLocation) getTex.invoke(r, e);
+            ResourceLocation rl = (ResourceLocation) getTex.invoke(r, e);
+            return usable(rl) ? rl : null;
         } catch (Throwable t) {
             return null;
         }
     }
 
+    /** A texture that exists (not the purple-and-black missing one). */
+    static boolean usable(ResourceLocation rl) {
+        if (rl == null) return false;
+        net.minecraft.client.renderer.texture.TextureManager tm = Minecraft.getMinecraft().getTextureManager();
+        net.minecraft.client.renderer.texture.ITextureObject o = tm.getTexture(rl);
+        if (o == null) {
+            try {
+                Minecraft.getMinecraft().getResourceManager().getResource(rl).close();
+                return true;
+            } catch (Throwable t) {
+                return false;
+            }
+        }
+        return o != net.minecraft.client.renderer.texture.TextureUtil.MISSING_TEXTURE;
+    }
+
     /** The rig for this creature's model, or null if its model isn't made of parts. */
+    private static final Map<ModelBase, String> WHY = new IdentityHashMap<>();
+
     static Rig of(EntityLivingBase e) {
         lookup();
         RenderLivingBase<?> rl = renderer(e);
@@ -124,18 +143,47 @@ final class Rig {
         if (model == null || model.boxList == null || model.boxList.isEmpty() || FAILED.contains(model)) return null;
         Rig r = CACHE.get(model);
         if (r != null) return r;
+        String why = null;
         try {
             r = build(model, rl, e);
+            if (r != null) why = r.check(e);
         } catch (Throwable t) {
             Visceral2.LOG.warn("Visceral 2: couldn't read the model of {} ({})", e.getName(), t.toString());
+            Debug.error("reading the model of " + Debug.name(e), t);
+            why = "error " + t;
             r = null;
         }
-        if (r == null || r.parts.isEmpty()) {
+        if (r == null || r.parts.isEmpty() || why != null) {
             FAILED.add(model);
+            WHY.put(model, why == null ? "no parts" : why);
+            Debug.event("no rig for " + Debug.name(e) + ": " + WHY.get(model) + " (drawn whole instead)");
             return null;
         }
         CACHE.put(model, r);
+        Debug.event("rig for " + Debug.name(e) + ": " + r.parts.size() + " parts");
         return r;
+    }
+
+    /** Why a creature has no rig (for the report). */
+    static String whyNot(EntityLivingBase e) {
+        RenderLivingBase<?> rl = renderer(e);
+        if (rl == null) return "its renderer isn't a living-creature renderer";
+        ModelBase m = rl.getMainModel();
+        if (m == null || m.boxList == null || m.boxList.isEmpty()) return "its model has no parts";
+        String w = WHY.get(m);
+        return w == null ? "unknown" : w;
+    }
+
+    /** A rig that would make a mess (parts far bigger than the creature, or hundreds of them) isn't used. */
+    private String check(EntityLivingBase e) {
+        if (parts.size() > 40) return parts.size() + " parts";
+        float size = Math.max(0.5f, Math.max(e.width, e.height));
+        for (Part p : parts) {
+            float dx = (p.maxP[0] - p.minP[0]) * S, dy = (p.maxP[1] - p.minP[1]) * S, dz = (p.maxP[2] - p.minP[2]) * S;
+            if (Math.sqrt(dx * dx + dy * dy + dz * dz) > size * 3 + 1.5) return "a part bigger than the creature";
+            if (Math.abs(p.restLocal[0]) > size * 3 + 2 || Math.abs(p.restLocal[1]) > size * 3 + 2 || Math.abs(p.restLocal[2]) > size * 3 + 2) return "a part far from the creature";
+        }
+        return null;
     }
 
     static void forget() {
@@ -432,6 +480,17 @@ final class Rig {
         return best;
     }
 
+    private Set<ModelRenderer> rootSet;
+
+    /** The model parts each rig part starts from. */
+    Set<ModelRenderer> rootSet() {
+        if (rootSet == null) {
+            rootSet = Collections.newSetFromMap(new IdentityHashMap<>());
+            for (Part p : parts) rootSet.addAll(p.roots);
+        }
+        return rootSet;
+    }
+
     /** Every part below this one (hanging from it), this one included. */
     List<Integer> subtree(int i) {
         List<Integer> out = new ArrayList<>();
@@ -450,6 +509,11 @@ final class Rig {
      * children that stay on it (or everything below it, when whole).
      */
     static void draw(Part g, Map<ModelRenderer, float[]> pose, boolean whole) {
+        draw(g, pose, whole, null, null);
+    }
+
+    /** As above, cut by plane (part space, pixels; the side kept) when given, capped with meat. */
+    static void draw(Part g, Map<ModelRenderer, float[]> pose, boolean whole, float[] plane, BloodType meat) {
         Map<ModelRenderer, float[]> was = new IdentityHashMap<>();
         Map<ModelRenderer, List<ModelRenderer>> kidsWas = new IdentityHashMap<>();
         for (ModelRenderer mr : g.roots) {
@@ -470,7 +534,8 @@ final class Rig {
                     List<ModelRenderer> k = g.kids.get(mr);
                     mr.childModels = k == null || k.isEmpty() ? null : new ArrayList<>(k);
                 }
-                mr.render(S);
+                if (plane != null) CutDraw.render(mr, S, plane, meat);
+                else mr.render(S);
             }
         } finally {
             Hooks.suspend--;

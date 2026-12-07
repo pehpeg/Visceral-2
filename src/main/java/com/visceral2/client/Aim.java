@@ -2,10 +2,12 @@ package com.visceral2.client;
 
 import com.visceral2.common.Gore;
 import com.visceral2.common.Net;
+import com.visceral2.server.CorpsePart;
 import com.visceral2.server.EntityCorpse;
 import net.minecraft.client.Minecraft;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.util.math.AxisAlignedBB;
 import net.minecraft.util.math.RayTraceResult;
 import net.minecraft.util.math.Vec3d;
 
@@ -16,33 +18,45 @@ import net.minecraft.util.math.Vec3d;
 final class Aim {
     private Aim() {}
 
-    private static int lastEntity = -1, lastGroup = -2, sinceSent;
+    static int lastEntity = -1;
+    static Gore.Target last;
+    static Vec3d lastPoint;
+    static AxisAlignedBB lastBox;
+    static String lastDescription = "-";
+    private static long lastTime;
+    private static int sentEntity = -1, sentGroup = -2, sinceSent;
+
+    /** The part you were aiming at on this creature (within the last half second), or null. */
+    static Gore.Target targetFor(Entity e) {
+        Minecraft mc = Minecraft.getMinecraft();
+        if (last == null || lastEntity != e.getEntityId() || mc.world == null || mc.world.getTotalWorldTime() - lastTime > 10) return null;
+        return last;
+    }
 
     static void tick() {
         Minecraft mc = Minecraft.getMinecraft();
-        if (mc.player == null || mc.objectMouseOver == null || mc.objectMouseOver.typeOfHit != RayTraceResult.Type.ENTITY) {
-            lastEntity = -1;
-            return;
-        }
+        lastBox = null;
+        if (mc.player == null || mc.objectMouseOver == null || mc.objectMouseOver.typeOfHit != RayTraceResult.Type.ENTITY) return;
         Entity t = mc.objectMouseOver.entityHit;
+        if (t instanceof CorpsePart) t = ((CorpsePart) t).body;
         Vec3d eye = mc.player.getPositionEyes(1f), look = mc.player.getLook(1f);
         Gore.Target at = null;
         if (t instanceof EntityCorpse) at = body((EntityCorpse) t, eye, look);
         else if (t instanceof EntityLivingBase) at = living((EntityLivingBase) t, eye, look);
-        if (at == null) {
-            if (com.visceral2.server.ServerGore.DEBUG && mc.world.getTotalWorldTime() % 10 == 0) com.visceral2.Visceral2.LOG.info("[v2] crosshair on {} but no part under it", t.getEntityId());
-            return;
-        }
-        sinceSent++;
-        if (t.getEntityId() == lastEntity && at.group == lastGroup && sinceSent < 5) return;
+        if (at == null) return;
+        last = at;
         lastEntity = t.getEntityId();
-        lastGroup = at.group;
+        lastTime = mc.world.getTotalWorldTime();
+        lastDescription = "part " + at.group + " (" + (at.role == Gore.HEAD ? "head" : at.role == Gore.CORE ? "body" : at.role == Gore.LIMB ? "limb" : "other") + ")";
+        sinceSent++;
+        if (t.getEntityId() == sentEntity && at.group == sentGroup && sinceSent < 5) return;
+        sentEntity = t.getEntityId();
+        sentGroup = at.group;
         sinceSent = 0;
         Net.Aim m = new Net.Aim();
         m.entity = t.getEntityId();
         m.at.copy(at);
         Net.CH.sendToServer(m);
-        if (com.visceral2.server.ServerGore.DEBUG) com.visceral2.Visceral2.LOG.info("[v2] aiming at {} part {} role {}", t.getEntityId(), at.group, at.role);
     }
 
     private static Gore.Target living(EntityLivingBase e, Vec3d eye, Vec3d look) {
@@ -52,14 +66,8 @@ final class Aim {
         double best = Double.MAX_VALUE;
         int bi = -1;
         for (Rig.Part p : pose.rig.parts) {
-            if (L != null && L.cut(p.index)) {
-                // only the stump is left; still hittable but smaller targets aren't worth it
-                continue;
-            }
-            float[] inv = M.inverse(pose.mats[p.index]);
-            float[] o = M.apply(inv, (float) (eye.x - pose.x), (float) (eye.y - pose.y), (float) (eye.z - pose.z));
-            float[] d = M.applyDir(inv, (float) look.x, (float) look.y, (float) look.z);
-            double tt = slab(o, d, p.minP[0] * M.S, p.minP[1] * M.S, p.minP[2] * M.S, p.maxP[0] * M.S, p.maxP[1] * M.S, p.maxP[2] * M.S);
+            if (L != null && L.cut(p.index)) continue;
+            double tt = hitPart(pose, p, eye, look);
             if (tt >= 0 && tt < best) { best = tt; bi = p.index; }
         }
         if (bi < 0) {
@@ -70,31 +78,33 @@ final class Aim {
                 float[] c = M.apply(pose.mats[p.index], p.cx, p.cy, p.cz);
                 Vec3d pc = new Vec3d(pose.x + c[0], pose.y + c[1], pose.z + c[2]);
                 double t = Math.max(0, pc.subtract(eye).dotProduct(look));
-                double d = eye.add(look.scale(t)).squareDistanceTo(pc) / Math.max(1e-3, p.vol);
+                double d = eye.add(look.scale(t)).squareDistanceTo(pc) / Math.max(1e-3, Math.cbrt(p.vol));
                 if (d < bd) { bd = d; bi = p.index; best = t; }
             }
             if (bi < 0) return null;
         }
         Vec3d hp = eye.add(look.scale(best));
-        return target(pose.rig.parts.get(bi), hp, e.posX, e.posY, e.posZ, pose.yaw);
+        lastPoint = hp;
+        Rig.Part part = pose.rig.parts.get(bi);
+        lastBox = partBox(pose, part);
+        return target(part, hp, e.posX, e.posY, e.posZ, pose.yaw);
     }
 
-    /** For the test: what the ray hits on each part. */
-    static String debug(EntityLivingBase e) {
-        Minecraft mc = Minecraft.getMinecraft();
-        Vec3d eye = mc.player.getPositionEyes(1f), look = mc.player.getLook(1f);
-        Rig.Pose pose = Rig.pose(e, 1f);
-        if (pose == null) return "no pose";
-        StringBuilder b = new StringBuilder("mouse=" + (mc.objectMouseOver == null ? "null" : mc.objectMouseOver.typeOfHit + "/" + (mc.objectMouseOver.entityHit == null ? "-" : mc.objectMouseOver.entityHit.getEntityId())));
-        for (Rig.Part p : pose.rig.parts) {
-            float[] inv = M.inverse(pose.mats[p.index]);
-            float[] o = M.apply(inv, (float) (eye.x - pose.x), (float) (eye.y - pose.y), (float) (eye.z - pose.z));
-            float[] d = M.applyDir(inv, (float) look.x, (float) look.y, (float) look.z);
-            double tt = slab(o, d, p.minP[0] * M.S, p.minP[1] * M.S, p.minP[2] * M.S, p.maxP[0] * M.S, p.maxP[1] * M.S, p.maxP[2] * M.S);
-            float[] c = M.apply(pose.mats[p.index], p.cx, p.cy, p.cz);
-            b.append(String.format(" [%d %s c=(%.2f %.2f %.2f) t=%.2f]", p.index, p.role, pose.x + c[0], pose.y + c[1], pose.z + c[2], tt));
+    private static double hitPart(Rig.Pose pose, Rig.Part p, Vec3d eye, Vec3d look) {
+        float[] inv = M.inverse(pose.mats[p.index]);
+        float[] o = M.apply(inv, (float) (eye.x - pose.x), (float) (eye.y - pose.y), (float) (eye.z - pose.z));
+        float[] d = M.applyDir(inv, (float) look.x, (float) look.y, (float) look.z);
+        return slab(o, d, p.minP[0] * M.S, p.minP[1] * M.S, p.minP[2] * M.S, p.maxP[0] * M.S, p.maxP[1] * M.S, p.maxP[2] * M.S);
+    }
+
+    private static AxisAlignedBB partBox(Rig.Pose pose, Rig.Part p) {
+        double x0 = 1e9, y0 = 1e9, z0 = 1e9, x1 = -1e9, y1 = -1e9, z1 = -1e9;
+        for (int i = 0; i < 8; i++) {
+            float[] c = M.apply(pose.mats[p.index], ((i & 1) == 0 ? p.minP[0] : p.maxP[0]) * M.S, ((i & 2) == 0 ? p.minP[1] : p.maxP[1]) * M.S, ((i & 4) == 0 ? p.minP[2] : p.maxP[2]) * M.S);
+            x0 = Math.min(x0, c[0]); y0 = Math.min(y0, c[1]); z0 = Math.min(z0, c[2]);
+            x1 = Math.max(x1, c[0]); y1 = Math.max(y1, c[1]); z1 = Math.max(z1, c[2]);
         }
-        return b.toString();
+        return new AxisAlignedBB(pose.x + x0, pose.y + y0, pose.z + z0, pose.x + x1, pose.y + y1, pose.z + z1);
     }
 
     private static Gore.Target body(EntityCorpse c, Vec3d eye, Vec3d look) {
@@ -103,6 +113,7 @@ final class Aim {
         double best = Double.MAX_VALUE;
         Ragdoll.Body bb = null;
         for (Ragdoll.Body b : bs.rd.bodies) {
+            if (b.part == null) continue;
             // world -> part space: p = c + lin^-1 R^T (w - x)
             float[] lin4 = {b.lin[0], b.lin[1], b.lin[2], 0, b.lin[3], b.lin[4], b.lin[5], 0, b.lin[6], b.lin[7], b.lin[8], 0, 0, 0, 0, 1};
             float[] li = M.inverse(lin4);
@@ -116,8 +127,17 @@ final class Aim {
             double tt = slab(o, d, p.minP[0] * M.S, p.minP[1] * M.S, p.minP[2] * M.S, p.maxP[0] * M.S, p.maxP[1] * M.S, p.maxP[2] * M.S);
             if (tt >= 0 && tt < best) { best = tt; bb = b; }
         }
-        if (bb == null) return null;
+        if (bb == null) {
+            // on its hit box but not on a part: the nearest part
+            RayTraceResult r = Minecraft.getMinecraft().objectMouseOver;
+            Vec3d hv = r.hitVec != null ? r.hitVec : eye.add(look.scale(2));
+            bb = bs.rd.nearest(hv.x, hv.y, hv.z);
+            if (bb == null || bb.part == null) return null;
+            best = hv.distanceTo(eye);
+        }
         Vec3d hp = eye.add(look.scale(best));
+        lastPoint = hp;
+        lastBox = bb.box();
         return target(bb.part, hp, c.posX, c.posY, c.posZ, c.bodyYaw);
     }
 
@@ -148,5 +168,16 @@ final class Aim {
             if (tmin > tmax) return -1;
         }
         return tmin;
+    }
+
+    /** For the test: what the ray hits on each part. */
+    static String debug(EntityLivingBase e) {
+        Minecraft mc = Minecraft.getMinecraft();
+        Vec3d eye = mc.player.getPositionEyes(1f), look = mc.player.getLook(1f);
+        Rig.Pose pose = Rig.pose(e, 1f);
+        if (pose == null) return "no pose";
+        StringBuilder b = new StringBuilder("mouse=" + (mc.objectMouseOver == null ? "null" : mc.objectMouseOver.typeOfHit + "/" + (mc.objectMouseOver.entityHit == null ? "-" : mc.objectMouseOver.entityHit.getEntityId())));
+        for (Rig.Part p : pose.rig.parts) b.append(String.format(" [%d %s t=%.2f]", p.index, p.role, hitPart(pose, p, eye, look)));
+        return b.toString();
     }
 }

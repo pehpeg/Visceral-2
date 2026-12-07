@@ -55,7 +55,8 @@ public final class AutoTest {
     private AutoTest() {}
 
     private static final String[] MOBS = {"minecraft:zombie", "minecraft:skeleton", "minecraft:pig", "minecraft:villager",
-            "minecraft:spider", "minecraft:creeper", "minecraft:cow", "minecraft:wolf", "visceral2:test_nested"};
+            "minecraft:spider", "minecraft:creeper", "minecraft:cow", "minecraft:wolf", "visceral2:test_nested",
+            "srparasites:sim_human", "srparasites:rupter", "srparasites:pri_longarms", "srparasites:sim_cow", "srparasites:pri_reeker"};
 
     private static final class Step {
         final int at;
@@ -210,6 +211,8 @@ public final class AutoTest {
             at(t + 90, () -> shot(tag + "_4_kill"));
             at(t + 100, () -> { shot(tag + "_5_ragdoll"); side(tag + "_5_ragdoll_side"); });
             at(t + 130, () -> { shot(tag + "_6_ragdoll_settled"); side(tag + "_6_ragdoll_settled_side"); bodyReport(tag); });
+            at(t + 131, AutoTest::lookAtBody);
+            at(t + 134, () -> partReport(tag));
             at(t + 135, AutoTest::lookAtBody);
             at(t + 138, AutoTest::attackBody);
             at(t + 141, () -> shot(tag + "_7_body_hit"));
@@ -229,8 +232,37 @@ public final class AutoTest {
         at(t + 60, () -> shot("99_wall"));
         at(t + 62, () -> server(() -> splayer().connection.setPlayerLocation(0.5, baseY + 0.2, 2.2, 180f, 85f)));
         at(t + 80, () -> shot("99_floor"));
-        at(t + 82, () -> note(String.format("end: stains=%d droplets=%d gibs=%d bodies=%d", Blood.stains(), Blood.DROPS.size(), ClientGore.GIBS.size(), ClientGore.BODIES.size())));
-        at(t + 84, () -> finish(Minecraft.getMinecraft()));
+        at(t + 82, () -> note(String.format("end: stains=%d droplets=%d gibs=%d bodies=%d", Blood.stains(), Blood.DROPS.size(), gibCount(), ClientGore.BODIES.size())));
+        t += 85;
+        // debug: boxes in the world, F3 lines and a report about a creature
+        at(t, () -> { spawn("minecraft:zombie"); com.visceral2.V2Config.visuals.debug = true; });
+        at(t + 2, () -> server(() -> { spawnAt("minecraft:pig", 1.8, 2.6); }));
+        at(t + 20, () -> server(() -> { Entity e = sworld().getEntityByID(mobId - 0); }));
+        at(t + 25, () -> aimAt(Gore.HEAD, 0));
+        at(t + 30, () -> { Minecraft.getMinecraft().gameSettings.showDebugInfo = true; Minecraft.getMinecraft().gameSettings.hideGUI = false; });
+        at(t + 34, () -> shot("97_debug"));
+        at(t + 36, () -> {
+            java.io.File f = Debug.write();
+            note("report written: " + (f != null && f.exists()));
+            try {
+                if (f != null) java.nio.file.Files.copy(f.toPath(), new File(out, "visceral2-report.txt").toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+            } catch (Exception ex) {
+                note("report copy failed " + ex);
+            }
+        });
+        at(t + 40, () -> { Minecraft.getMinecraft().gameSettings.showDebugInfo = false; com.visceral2.V2Config.visuals.debug = false; });
+        // the pause menu buttons, then Clear gore
+        at(t + 42, () -> server(() -> { for (Entity e : new ArrayList<>(sworld().loadedEntityList)) if (e instanceof EntityLiving) ((EntityLiving) e).attackEntityFrom(DamageSource.causePlayerDamage(splayer()), 1000f); }));
+        at(t + 70, () -> Minecraft.getMinecraft().displayGuiScreen(new net.minecraft.client.gui.GuiIngameMenu()));
+        at(t + 74, () -> shot("98_pause_menu"));
+        at(t + 78, () -> {
+            Minecraft mc = Minecraft.getMinecraft();
+            note("before clear: bodies " + ClientGore.BODIES.size() + ", stains " + Blood.stains() + ", gibs " + gibCount());
+            for (net.minecraft.client.gui.GuiButton b : buttons(mc.currentScreen)) if ("Clear gore".equals(b.displayString)) click(mc.currentScreen, b);
+        });
+        at(t + 90, () -> { Minecraft.getMinecraft().displayGuiScreen(null); Minecraft.getMinecraft().gameSettings.hideGUI = true; });
+        at(t + 100, () -> note("after clear: bodies " + ClientGore.BODIES.size() + ", stains " + Blood.stains() + ", gibs " + gibCount()));
+        at(t + 104, () -> finish(Minecraft.getMinecraft()));
     }
 
     private static int special(int t) {
@@ -286,10 +318,10 @@ public final class AutoTest {
         at(t + 68, AutoTest::attackBody);
         at(t + 72, () -> shot("53_pile_kicked"));
         // walking through a body: you pass right through it
-        at(t + 80, () -> server(() -> splayer().connection.setPlayerLocation(0.5, baseY, 1.0, 0f, 30f)));
+        at(t + 80, () -> { server(() -> splayer().connection.setPlayerLocation(0.5, baseY, 1.0, 0f, 30f)); pushStart = centres(); });
         at(t + 85, () -> walk(true));
         at(t + 110, () -> walk(false));
-        at(t + 112, () -> note(String.format("walked through: player now at z=%.2f (bodies at z~3)", Minecraft.getMinecraft().player.posZ)));
+        at(t + 112, () -> note(String.format("walked through: player now at z=%.2f (bodies at z~3); bodies moved by walking: %s", Minecraft.getMinecraft().player.posZ, moved(pushStart, centres()))));
         at(t + 114, () -> shot("54_walked_through"));
         at(t + 120, AutoTest::clear);
         at(t + 121, () -> server(() -> splayer().connection.setPlayerLocation(0.5, baseY, -0.2, 0f, 8f)));
@@ -411,6 +443,58 @@ public final class AutoTest {
         });
     }
 
+    private static java.util.Map<Integer, double[]> pushStart;
+
+    private static java.util.Map<Integer, double[]> centres() {
+        java.util.Map<Integer, double[]> m = new java.util.HashMap<>();
+        for (java.util.Map.Entry<Integer, ClientGore.BodyState> en : ClientGore.BODIES.entrySet()) if (en.getValue().rd != null) m.put(en.getKey(), en.getValue().rd.centre());
+        return m;
+    }
+
+    private static String moved(java.util.Map<Integer, double[]> a, java.util.Map<Integer, double[]> b) {
+        StringBuilder s = new StringBuilder();
+        if (a == null) return "?";
+        for (java.util.Map.Entry<Integer, double[]> en : a.entrySet()) {
+            double[] p = en.getValue(), q = b.get(en.getKey());
+            if (q == null) continue;
+            s.append(String.format("%.2f ", Math.sqrt((p[0] - q[0]) * (p[0] - q[0]) + (p[2] - q[2]) * (p[2] - q[2]))));
+        }
+        return s.toString();
+    }
+
+    private static int gibCount() {
+        int n = 0;
+        for (Entity e : Minecraft.getMinecraft().world.loadedEntityList) if (e instanceof EntityGib) n++;
+        return n;
+    }
+
+    @SuppressWarnings("unchecked")
+    private static List<net.minecraft.client.gui.GuiButton> buttons(net.minecraft.client.gui.GuiScreen g) {
+        try {
+            java.lang.reflect.Field f = net.minecraftforge.fml.common.ObfuscationReflectionHelper.findField(net.minecraft.client.gui.GuiScreen.class, "field_146292_n");
+            return (List<net.minecraft.client.gui.GuiButton>) f.get(g);
+        } catch (Throwable t) {
+            note("no buttons: " + t);
+            return new ArrayList<>();
+        }
+    }
+
+    private static void click(net.minecraft.client.gui.GuiScreen g, net.minecraft.client.gui.GuiButton b) {
+        net.minecraftforge.client.event.GuiScreenEvent.ActionPerformedEvent.Pre ev = new net.minecraftforge.client.event.GuiScreenEvent.ActionPerformedEvent.Pre(g, b, buttons(g));
+        MinecraftForge.EVENT_BUS.post(ev);
+        note("clicked " + b.displayString);
+    }
+
+    /** What's under the crosshair now that you look at the body: one of its part hit boxes? */
+    private static void partReport(String tag) {
+        Minecraft mc = Minecraft.getMinecraft();
+        net.minecraft.util.math.RayTraceResult r = mc.objectMouseOver;
+        Entity t = r == null ? null : r.entityHit;
+        String what = t == null ? "nothing" : t instanceof com.visceral2.server.CorpsePart ? "body part box " + ((com.visceral2.server.CorpsePart) t).slot
+                + String.format(" (%.2f wide)", t.getEntityBoundingBox().maxX - t.getEntityBoundingBox().minX) : t.getClass().getSimpleName();
+        note(tag + ": crosshair on " + what + ", aimed " + Aim.lastDescription);
+    }
+
     private static void heal() {
         server(() -> {
             Entity e = sworld().getEntityByID(mobId);
@@ -451,7 +535,7 @@ public final class AutoTest {
     private static void limbReport(String tag) {
         EntityLivingBase e = target();
         ClientGore.Living L = e == null ? null : ClientGore.LIVING.get(e.getEntityId());
-        note(tag + ": cuts on the living creature " + (L == null ? 0 : L.cuts.size()) + (e == null ? " (dead)" : "") + ", gibs " + ClientGore.GIBS.size());
+        note(tag + ": cuts on the living creature " + (L == null ? 0 : L.cuts.size()) + (e == null ? " (dead)" : "") + ", gibs " + gibCount());
         server(() -> note(tag + ": server severs " + (sworld().getEntityByID(mobId) == null ? "-" : String.valueOf(ServerGore.severs(sworld().getEntityByID(mobId)).size()))));
     }
 
@@ -592,7 +676,7 @@ public final class AutoTest {
             minY = Math.min(minY, r.x[1]); maxY = Math.max(maxY, r.x[1]);
         }
         b.append(String.format("ragdoll parts=%d joints=%d cut=%d crushed=%d loose=%d asleep=%s y=%.2f..%.2f (ground %d) severs=%d gibs=%d stains=%d",
-                bs.rd.bodies.size(), bs.rd.joints.size(), cut, crushed, loose, bs.rd.asleep, minY, maxY, baseY, c.severs.size(), ClientGore.GIBS.size(), Blood.stains()));
+                bs.rd.bodies.size(), bs.rd.joints.size(), cut, crushed, loose, bs.rd.asleep, minY, maxY, baseY, c.severs.size(), gibCount(), Blood.stains()));
         note(b.toString());
     }
 

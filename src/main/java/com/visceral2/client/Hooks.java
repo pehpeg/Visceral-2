@@ -2,20 +2,14 @@ package com.visceral2.client;
 
 import com.visceral2.Visceral2;
 import net.minecraft.client.model.ModelRenderer;
-import net.minecraft.client.renderer.BufferBuilder;
 import net.minecraft.client.renderer.GlStateManager;
-import net.minecraft.client.renderer.Tessellator;
-import net.minecraft.client.renderer.vertex.DefaultVertexFormats;
-import org.lwjgl.BufferUtils;
-import org.lwjgl.opengl.GL11;
 
-import java.nio.DoubleBuffer;
 import java.util.Map;
 
 /**
  * Called by every model part as it's drawn (see the core transformer). While a creature with gore is
- * being drawn, its parts get turned by their hit reactions and cut where a limb came off, with a
- * flesh cap over the cut. Anything else draws exactly as before.
+ * being drawn, its parts are pushed by hit reactions (turned about their joint and shoved), and a
+ * part that was cut is drawn cut (CutDraw) in place of the whole one. Anything else draws as before.
  */
 public final class Hooks {
     private Hooks() {}
@@ -24,49 +18,55 @@ public final class Hooks {
     static int suspend;
     /** The parts of the creature being drawn right now that need something done, or null. */
     static Map<ModelRenderer, Mod> mods;
+    /** While a rig is being read: every part the model really draws (models often keep spare parts they never draw). */
+    static java.util.Set<ModelRenderer> capture;
     private static boolean broken;
 
-    /** What to do to a part: turn it a bit, and/or cut it (plane in part space, pixels, keeping a.x+b.y+c.z+d >= 0). */
+    /** What to do to a part: turn it (radians), shove it (pixels), and/or draw it cut (plane in its space, pixels: a.x+b.y+c.z+d >= 0 is kept). */
     static final class Mod {
-        float rx, ry, rz;
+        float rx, ry, rz, tx, ty, tz;
         float[] plane;
-        Rig.Part part;
+        boolean caps = true;
     }
 
     private static final ModelRenderer[] STACK = new ModelRenderer[64];
-    private static final float[][] SAVED = new float[64][3];
-    private static final boolean[] CLIPPED = new boolean[64];
-    private static int depth, clips;
-    private static final DoubleBuffer DB = BufferUtils.createDoubleBuffer(4);
+    private static final float[][] SAVED = new float[64][7];
+    private static int depth;
 
-    /** While a rig is being read: every part the model really draws (models often keep spare parts they never draw). */
-    static java.util.Set<ModelRenderer> capture;
-    /** Set once the hook has been called at all (the core transformer worked). */
-    static boolean hooked;
+    private static boolean seen;
+
+    /** Has the core hook been called at all (it's in place)? */
+    static boolean installed() {
+        return seen;
+    }
+
+    /** The model parts of the creature being drawn whose texture we note (the one really used), once. */
+    static java.util.Set<ModelRenderer> watchRoots;
+    static int watchEntity;
 
     public static void pre(ModelRenderer mr, float scale) {
-        hooked = true;
+        seen = true;
         if (capture != null) capture.add(mr);
+        if (watchRoots != null && watchRoots.contains(mr)) {
+            ClientGore.TEX.put(watchEntity, org.lwjgl.opengl.GL11.glGetInteger(org.lwjgl.opengl.GL11.GL_TEXTURE_BINDING_2D));
+            watchRoots = null;
+        }
         if (mods == null || suspend > 0 || broken) return;
         try {
             Mod m = mods.get(mr);
             if (m == null || depth >= STACK.length) return;
             int d = depth++;
             STACK[d] = mr;
-            SAVED[d][0] = mr.rotateAngleX; SAVED[d][1] = mr.rotateAngleY; SAVED[d][2] = mr.rotateAngleZ;
+            float[] s = SAVED[d];
+            s[0] = mr.rotateAngleX; s[1] = mr.rotateAngleY; s[2] = mr.rotateAngleZ;
+            s[3] = mr.rotationPointX; s[4] = mr.rotationPointY; s[5] = mr.rotationPointZ;
+            s[6] = mr.showModel ? 1 : 0;
             mr.rotateAngleX += m.rx; mr.rotateAngleY += m.ry; mr.rotateAngleZ += m.rz;
-            CLIPPED[d] = false;
-            if (m.plane != null && clips < 5 && mr.showModel && !mr.isHidden) {
-                GlStateManager.pushMatrix();
-                partTransform(mr, scale);
-                DB.clear();
-                DB.put(m.plane[0]).put(m.plane[1]).put(m.plane[2]).put(m.plane[3] * scale);
-                DB.flip();
-                GL11.glClipPlane(GL11.GL_CLIP_PLANE0 + clips, DB);
-                GlStateManager.popMatrix();
-                GL11.glEnable(GL11.GL_CLIP_PLANE0 + clips);
-                clips++;
-                CLIPPED[d] = true;
+            mr.rotationPointX += m.tx; mr.rotationPointY += m.ty; mr.rotationPointZ += m.tz;
+            if (m.plane != null && mr.showModel && !mr.isHidden) {
+                // drawn cut here; the part's own drawing is skipped
+                CutDraw.render(mr, scale, m.plane, m.caps ? Tex.current : null);
+                mr.showModel = false;
             }
         } catch (Throwable t) {
             fail(t);
@@ -77,23 +77,10 @@ public final class Hooks {
         if (depth == 0 || STACK[depth - 1] != mr) return;
         int d = --depth;
         STACK[d] = null;
-        try {
-            if (CLIPPED[d]) {
-                clips--;
-                GL11.glDisable(GL11.GL_CLIP_PLANE0 + clips);
-                Mod m = mods == null ? null : mods.get(mr);
-                if (m != null && m.part != null && m.part.roots.get(0) == mr) {
-                    GlStateManager.pushMatrix();
-                    partTransform(mr, scale);
-                    cap(m.part, m.plane, scale, false);
-                    GlStateManager.popMatrix();
-                }
-            }
-        } catch (Throwable t) {
-            fail(t);
-        } finally {
-            mr.rotateAngleX = SAVED[d][0]; mr.rotateAngleY = SAVED[d][1]; mr.rotateAngleZ = SAVED[d][2];
-        }
+        float[] s = SAVED[d];
+        mr.rotateAngleX = s[0]; mr.rotateAngleY = s[1]; mr.rotateAngleZ = s[2];
+        mr.rotationPointX = s[3]; mr.rotationPointY = s[4]; mr.rotationPointZ = s[5];
+        mr.showModel = s[6] > 0.5f;
     }
 
     /** As ModelRenderer.render moves into a part: offset, joint, turn Z, Y, X. */
@@ -105,59 +92,27 @@ public final class Hooks {
         if (mr.rotateAngleX != 0f) GlStateManager.rotate(mr.rotateAngleX * (180f / (float) Math.PI), 1f, 0f, 0f);
     }
 
-    /**
-     * The flesh over a cut: a pixel-art slab of meat (and bone in the middle) across the part where
-     * the plane cuts it. far: the cap faces the other way (on the piece that flew off).
-     */
-    static void cap(Rig.Part p, float[] plane, float scale, boolean far) {
-        int k = p.axis;
-        int u = (k + 1) % 3, v = (k + 2) % 3;
-        float at = -plane[3] / plane[k];                  // where along the axis (pixels)
-        float s = plane[k] > 0 ? 1f : -1f;                // the kept side is where (x - at) * s >= 0
-        float face = far ? -s : s;
-        float u0 = p.minP[u] + 0.05f, u1 = p.maxP[u] - 0.05f, v0 = p.minP[v] + 0.05f, v1 = p.maxP[v] - 0.05f;
-        float a = (at + s * 0.01f) * scale;
-        if (far) a = (at - s * 0.01f) * scale;
-        int prev = GL11.glGetInteger(GL11.GL_TEXTURE_BINDING_2D);
-        Tex.bindMeat();
-        Tessellator t = Tessellator.getInstance();
-        BufferBuilder b = t.getBuffer();
-        b.begin(GL11.GL_QUADS, DefaultVertexFormats.POSITION_TEX_NORMAL);
-        float[] n = new float[3];
-        n[k] = -face;   // facing out of what's left
-        float[][] corners = {{u0, v0}, {u1, v0}, {u1, v1}, {u0, v1}};
-        if (face > 0) corners = new float[][]{{u0, v0}, {u0, v1}, {u1, v1}, {u1, v0}};
-        float cu = (u0 + u1) * 0.5f, cv = (v0 + v1) * 0.5f;
-        for (float[] c : corners) {
-            float[] pos = new float[3];
-            pos[k] = a;
-            pos[u] = c[0] * scale;
-            pos[v] = c[1] * scale;
-            float uu = 0.5f + (c[0] - cu) / 16f, vv = 0.5f + (c[1] - cv) / 16f;   // a pixel of the model is a pixel of meat, bone in the middle
-            b.pos(pos[0], pos[1], pos[2]).tex(uu, vv).normal(n[0], n[1], n[2]).endVertex();
-        }
-        t.draw();
-        GlStateManager.bindTexture(prev);
-    }
-
     private static void fail(Throwable t) {
         broken = true;
-        depth = 0;
-        for (int i = 0; i < clips; i++) GL11.glDisable(GL11.GL_CLIP_PLANE0 + i);
-        clips = 0;
+        reset();
         Visceral2.LOG.error("Visceral 2: drawing a part went wrong; hit reactions and cuts on living creatures are off until restart", t);
+        Debug.error("hook", t);
     }
 
-    /** After a creature is drawn: anything left open is closed. */
+    /** After a creature is drawn: anything left open is put back. */
     static void reset() {
-        for (int i = 0; i < clips; i++) GL11.glDisable(GL11.GL_CLIP_PLANE0 + i);
-        clips = 0;
         while (depth > 0) {
             int d = --depth;
             ModelRenderer mr = STACK[d];
-            if (mr != null) { mr.rotateAngleX = SAVED[d][0]; mr.rotateAngleY = SAVED[d][1]; mr.rotateAngleZ = SAVED[d][2]; }
+            if (mr != null) {
+                float[] s = SAVED[d];
+                mr.rotateAngleX = s[0]; mr.rotateAngleY = s[1]; mr.rotateAngleZ = s[2];
+                mr.rotationPointX = s[3]; mr.rotationPointY = s[4]; mr.rotationPointZ = s[5];
+                mr.showModel = s[6] > 0.5f;
+            }
             STACK[d] = null;
         }
         mods = null;
+        watchRoots = null;
     }
 }

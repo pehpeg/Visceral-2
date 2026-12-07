@@ -15,10 +15,7 @@ import java.util.Map;
 public final class Sounds {
     private Sounds() {}
 
-    private static final String[] NAMES = {"body.fall", "bone.clatter", "bone.crack", "bone.shatter", "ecto.burst", "ecto.hit",
-            "ember.burst", "ember.hit", "flesh.burst", "flesh.crit", "flesh.drip", "flesh.gush", "flesh.heavy", "flesh.hit",
-            "flesh.slice", "flesh.splat", "flesh.tear", "flesh.thud", "metal.burst", "metal.hit", "metal.land", "slime.burst",
-            "slime.hit", "slime.land"};
+    private static final String[] NAMES = {"body.fall", "bone.clatter", "bone.crack", "bone.shatter", "ecto.burst", "ecto.hit", "ember.burst", "ember.hit", "flesh.burst", "flesh.crit", "flesh.cut", "flesh.gush", "flesh.heavy", "flesh.hit", "flesh.slice", "flesh.splat", "flesh.tear", "flesh.thud", "metal.burst", "metal.hit", "metal.land", "slime.burst", "slime.hit", "slime.land"};
 
     private static final Map<String, SoundEvent> ALL = new HashMap<>();
 

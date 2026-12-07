@@ -95,7 +95,8 @@ public final class ServerGore {
     public static void onCrit(CriticalHitEvent e) {
         if (e.getEntityPlayer().world.isRemote) return;
         boolean crit = e.getResult() == Event.Result.ALLOW || (e.getResult() == Event.Result.DEFAULT && e.isVanillaCritical());
-        if (crit) CRITS.put(e.getEntityPlayer().getUniqueID(), new long[]{e.getTarget().getEntityId(), e.getEntityPlayer().world.getTotalWorldTime()});
+        Entity t = e.getTarget() instanceof CorpsePart ? ((CorpsePart) e.getTarget()).body : e.getTarget();
+        if (crit) CRITS.put(e.getEntityPlayer().getUniqueID(), new long[]{t.getEntityId(), e.getEntityPlayer().world.getTotalWorldTime()});
         else CRITS.remove(e.getEntityPlayer().getUniqueID());
     }
 
@@ -538,5 +539,21 @@ public final class ServerGore {
         sm.dx = (float) look.x; sm.dy = (float) look.y; sm.dz = (float) look.z; sm.force = 0.6f; sm.weapon = Gore.SHARP;
         sm.harvest = true;
         Net.toWatchers(sm, c);
+    }
+
+    /** "Clear gore": every body in the player's world goes (their loot drops). Operators, or the owner in single player. */
+    public static void clearBodies(EntityPlayerMP p) {
+        net.minecraft.server.MinecraftServer srv = p.getServer();
+        boolean allowed = srv != null && (!srv.isDedicatedServer() && srv.getServerOwner() != null && srv.getServerOwner().equals(p.getName())
+                || p.canUseCommand(2, "visceral2"));
+        if (!allowed) {
+            p.sendMessage(new net.minecraft.util.text.TextComponentString("[Visceral 2] blood and loose parts cleared; only operators can clear bodies"));
+            return;
+        }
+        int n = 0;
+        for (Entity e : new ArrayList<>(p.world.loadedEntityList)) {
+            if (e instanceof EntityCorpse && !e.isDead) { ((EntityCorpse) e).goAway(); n++; }
+        }
+        p.sendMessage(new net.minecraft.util.text.TextComponentString("[Visceral 2] gore cleared (" + n + " bodies)"));
     }
 }

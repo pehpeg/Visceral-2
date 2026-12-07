@@ -25,6 +25,7 @@ public final class Net {
         CH.registerMessage(SeverHandler.class, SeverMsg.class, 1, Side.CLIENT);
         CH.registerMessage(StateHandler.class, State.class, 2, Side.CLIENT);
         CH.registerMessage(AimHandler.class, Aim.class, 3, Side.SERVER);
+        CH.registerMessage(ClearHandler.class, Clear.class, 4, Side.SERVER);
     }
 
     /** To everyone who can see the entity, and the entity itself if it's a player. */
@@ -154,6 +155,27 @@ public final class Net {
         public IMessage onMessage(Aim m, MessageContext ctx) {
             EntityPlayerMP p = ctx.getServerHandler().player;
             p.getServerWorld().addScheduledTask(() -> com.visceral2.server.ServerGore.onAim(p, m));
+            return null;
+        }
+    }
+
+    // ------------------------------------------------------------------ "Clear gore" from the pause menu
+
+    public static class Clear implements IMessage {
+        @Override
+        public void toBytes(ByteBuf b) {
+        }
+
+        @Override
+        public void fromBytes(ByteBuf b) {
+        }
+    }
+
+    public static class ClearHandler implements IMessageHandler<Clear, IMessage> {
+        @Override
+        public IMessage onMessage(Clear m, MessageContext ctx) {
+            EntityPlayerMP p = ctx.getServerHandler().player;
+            p.getServerWorld().addScheduledTask(() -> com.visceral2.server.ServerGore.clearBodies(p));
             return null;
         }
     }

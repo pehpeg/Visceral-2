@@ -36,7 +36,7 @@ import java.util.List;
  * kept on this spot. Players walk straight through it but can hit it (it gets knocked about and cut
  * up) and right-click it to harvest its loot.
  */
-public class EntityCorpse extends Entity implements IEntityAdditionalSpawnData {
+public class EntityCorpse extends Entity implements IEntityAdditionalSpawnData, net.minecraft.entity.IEntityMultiPart {
     private static final DataParameter<Boolean> HARVESTED = EntityDataManager.createKey(EntityCorpse.class, DataSerializers.BOOLEAN);
 
     public String sourceId = "";
@@ -50,10 +50,36 @@ public class EntityCorpse extends Entity implements IEntityAdditionalSpawnData {
     public float hitLx, hitLy, hitLz, hitDx, hitDy, hitDz, hitStrength;
     private NBTTagCompound damage = new NBTTagCompound();
 
+    /** One hit box per body part (placed on each ragdoll part by the players' games). */
+    public static final int PARTS = 16;
+    public final CorpsePart[] parts = new CorpsePart[PARTS];
+
     public EntityCorpse(World w) {
         super(w);
         setSize(0.8f, 0.4f);
         noClip = false;
+        // made right after the body, so their ids follow its id on both sides
+        for (int i = 0; i < PARTS; i++) parts[i] = new CorpsePart(this, i);
+    }
+
+    @Override
+    public Entity[] getParts() {
+        return parts;
+    }
+
+    @Override
+    public World getWorld() {
+        return world;
+    }
+
+    @Override
+    public boolean attackEntityFromPart(net.minecraft.entity.MultiPartEntityPart part, DamageSource src, float amount) {
+        return attackEntityFrom(src, amount);
+    }
+
+    /** The parts' ids follow the body's on both sides (the server's are made that way; the player's game is put right). */
+    public void fixPartIds() {
+        for (int i = 0; i < PARTS; i++) if (parts[i].getEntityId() != getEntityId() + 1 + i) parts[i].setEntityId(getEntityId() + 1 + i);
     }
 
     @Override
@@ -132,7 +158,7 @@ public class EntityCorpse extends Entity implements IEntityAdditionalSpawnData {
         ALL.add(new WeakReference<>(c));
     }
 
-    void goAway() {
+    public void goAway() {
         if (!world.isRemote && V2Config.gameplay.dropLootWhenBodyGoes) {
             for (ItemStack st : loot) world.spawnEntity(new EntityItem(world, posX, posY + 0.3, posZ, st.copy()));
         }
@@ -177,6 +203,12 @@ public class EntityCorpse extends Entity implements IEntityAdditionalSpawnData {
             motionX *= 0.85; motionZ *= 0.85; motionY *= 0.85;
         }
         move(MoverType.SELF, motionX, motionY, motionZ);
+        if (!world.isRemote) {
+            for (CorpsePart p : parts) {
+                p.onUpdate();
+                p.setLocationAndAngles(posX, posY + 0.3, posZ, 0, 0);
+            }
+        }
         float fr = onGround ? 0.55f : 0.97f;
         motionX *= fr;
         motionZ *= fr;
@@ -209,7 +241,7 @@ public class EntityCorpse extends Entity implements IEntityAdditionalSpawnData {
     // ...but can aim at it, hit it and use it
     @Override
     public boolean canBeCollidedWith() {
-        return !isDead;
+        return false;   // its parts are what you aim at
     }
 
     @Override
@@ -256,9 +288,13 @@ public class EntityCorpse extends Entity implements IEntityAdditionalSpawnData {
         return d < 128 * 128;
     }
 
+    /** Set by the player's game: the box around the ragdoll as it lies now (null until it's built). */
+    public static java.util.function.Function<EntityCorpse, AxisAlignedBB> renderBox;
+
     @Override
     public AxisAlignedBB getRenderBoundingBox() {
-        return getEntityBoundingBox().grow(Math.max(srcW, srcH) + 1.5);
+        AxisAlignedBB b = renderBox == null ? null : renderBox.apply(this);
+        return b != null ? b : getEntityBoundingBox().grow(Math.max(srcW, srcH) * 0.5 + 0.5);
     }
 
     // ------------------------------------------------------------------ saving
