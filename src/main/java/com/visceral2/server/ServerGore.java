@@ -55,7 +55,7 @@ public final class ServerGore {
     private ServerGore() {}
 
     private static final Random RNG = new Random();
-    static final boolean DEBUG = Boolean.getBoolean("visceral2.autotest") || Boolean.getBoolean("visceral2.debug");
+    public static final boolean DEBUG = Boolean.getBoolean("visceral2.autotest") || Boolean.getBoolean("visceral2.debug");
     private static final UUID LEG_L = UUID.fromString("5b0e4a61-3f7c-4d0e-9a51-6f1e3c2a7b01");
     private static final UUID LEG_R = UUID.fromString("5b0e4a61-3f7c-4d0e-9a51-6f1e3c2a7b02");
 
