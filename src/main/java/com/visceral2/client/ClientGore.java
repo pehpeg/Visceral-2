@@ -701,7 +701,7 @@ public final class ClientGore {
         List<EntityLivingBase> near = w.getEntitiesWithinAABB(EntityLivingBase.class, all.grow(0.2));
         if (near.isEmpty()) return;
         for (EntityLivingBase e : near) {
-            if (e.isDead || e.isSpectator()) continue;
+            if (e.isDead || (e instanceof EntityPlayer && ((EntityPlayer) e).isSpectator())) continue;
             AxisAlignedBB eb = e.getEntityBoundingBox();
             double mvx = (e.posX - e.lastTickPosX) * 20, mvz = (e.posZ - e.lastTickPosZ) * 20;
             double speed = Math.sqrt(mvx * mvx + mvz * mvz);
