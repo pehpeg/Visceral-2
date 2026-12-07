@@ -423,17 +423,22 @@ public final class ClientGore {
             if (live) { vx = (src.posX - src.lastTickPosX) * 20; vy = (src.posY - src.lastTickPosY) * 20; vz = (src.posZ - src.lastTickPosZ) * 20; }
             else { vx = c.motionX * 20; vy = c.motionY * 20; vz = c.motionZ * 20; }
             rd.setVelocity(vx, Math.max(-5, vy), vz);
+            // it goes limp: legs buckle, the top tips over (the same way on every player's game)
+            Random r = new Random(c.getEntityId() * 7919L + c.sourceId.hashCode());
+            double a = c.hitStrength > 0 ? Math.atan2(c.hitDz, c.hitDx) + (r.nextDouble() - 0.5) * 1.2 : r.nextDouble() * Math.PI * 2;
+            Ragdoll.Body top = rd.bodies.get(0);
+            for (Ragdoll.Body b : rd.bodies) if (b.x[1] > top.x[1]) top = b;
+            if (rd.bodies.size() > 1) rd.impulse(top, top.x[0], top.x[1], top.x[2], Math.cos(a) * 2.2, 0.3, Math.sin(a) * 2.2);
+            for (Ragdoll.Body b : rd.bodies) {
+                if (b.part.role != Gore.LIMB) continue;
+                b.w[0] += r.nextGaussian() * 2.5; b.w[1] += r.nextGaussian() * 1.0; b.w[2] += r.nextGaussian() * 2.5;
+                b.v[0] += Math.cos(a) * 0.6; b.v[2] += Math.sin(a) * 0.6;
+            }
+            rd.limp = 30;
             if (c.hitStrength > 0 && live) {
                 Vec3d hp = Gore.toWorld(c.hitLx, c.hitLy, c.hitLz, src.posX, src.posY, src.posZ, c.bodyYaw);
                 double f = 2.5 + c.hitStrength * 2.5;
                 rd.impulse(hp.x, hp.y, hp.z, c.hitDx * f, c.hitDy * f + 1, c.hitDz * f);
-            } else if (rd.bodies.size() > 1) {
-                // nothing pushed it: it just crumples, tipping a little one way
-                Random r = new Random(c.getEntityId());
-                double a = r.nextDouble() * Math.PI * 2;
-                Ragdoll.Body top = rd.bodies.get(0);
-                for (Ragdoll.Body b : rd.bodies) if (b.x[1] > top.x[1]) top = b;
-                rd.impulse(top, top.x[0], top.x[1], top.x[2], Math.cos(a) * 1.5, 0, Math.sin(a) * 1.5);
             }
             bs.rd = rd;
             double[] ce = rd.centre();

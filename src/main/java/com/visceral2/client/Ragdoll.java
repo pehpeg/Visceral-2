@@ -81,6 +81,8 @@ final class Ragdoll {
     BloodType blood = BloodType.RED;
     int still;
     boolean asleep;
+    /** Ticks left of going limp: feet slide and it never settles standing. */
+    int limp;
     private final Map<Long, List<AxisAlignedBB>> blocks = new HashMap<>();
 
     // ------------------------------------------------------------------ building
@@ -209,6 +211,11 @@ final class Ragdoll {
         if (asleep) return;
         blocks.clear();
         for (int s = 0; s < SUB; s++) step(world);
+        if (limp > 0) {
+            limp--;
+            still = 0;
+            return;
+        }
         double maxV = 0;
         for (Body b : bodies) maxV = Math.max(maxV, Math.max(Math.abs(b.v[0]) + Math.abs(b.v[1]) + Math.abs(b.v[2]), (Math.abs(b.w[0]) + Math.abs(b.w[1]) + Math.abs(b.w[2])) * 0.3));
         if (maxV < 0.12) { if (++still > 25) asleep = true; } else still = 0;
@@ -317,7 +324,7 @@ final class Ragdoll {
             mx -= dn * nx; my -= dn * ny; mz -= dn * nz;
             double tl = Math.sqrt(mx * mx + my * my + mz * mz);
             if (tl < 1e-9) continue;
-            double lim = Math.min(tl, 0.9 * d + 0.0004);
+            double lim = Math.min(tl, (limp > 0 ? 0.25 : 0.9) * d + 0.0004);
             double wt = genMass(b, r2, mx / tl, my / tl, mz / tl);
             double lt = lim / wt;
             applyPos(b, r2, -mx / tl * lt, -my / tl * lt, -mz / tl * lt);

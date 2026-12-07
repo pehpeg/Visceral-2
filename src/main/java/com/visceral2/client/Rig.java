@@ -256,13 +256,11 @@ final class Rig {
         Part core = rig.parts.get(rig.core);
         core.role = Gore.CORE;
         rig.coreLocalY = core.restLocal[1];
-        boolean anyLimb = false;
-        for (Part p : rig.parts) if (p.role == Gore.LIMB) { anyLimb = true; break; }
-        if (!anyLimb) {
-            for (Part p : rig.parts) {
-                if (p.role == Gore.HEAD || p.role == Gore.CORE) continue;
-                if (p.vol <= core.vol * 0.6f && p.vol >= maxV * 0.04f) p.role = Gore.LIMB;
-            }
+        // parts that hold still when walking (a zombie's arms held out, a villager's folded arms, wings, tails)
+        // are limbs too if they're limb-sized
+        for (Part p : rig.parts) {
+            if (p.role != Gore.OTHER) continue;
+            if (p.vol <= core.vol * 0.9f && p.vol >= maxV * 0.04f) p.role = Gore.LIMB;
         }
         for (Part p : rig.parts) if (p.role == Gore.LIMB && p.vol < maxV * 0.03f) p.role = Gore.OTHER;
         // the head: the biggest of the parts that turn with the look

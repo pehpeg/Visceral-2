@@ -92,7 +92,7 @@ public final class AutoTest {
                 if (mc.currentScreen instanceof GuiMainMenu) {
                     launched = true;
                     out = new File(mc.gameDir, "visceral2-test");
-                    new File(out, "screenshots").mkdirs();
+                    out.mkdirs();
                     mc.getSaveLoader().deleteWorldDirectory("v2test");
                     WorldSettings ws = new WorldSettings(1234L, GameType.CREATIVE, false, false, WorldType.FLAT);
                     ws.enableCommands();
@@ -185,28 +185,30 @@ public final class AutoTest {
             final String tag = String.format("%02d_%s", i + 1, id.substring(id.indexOf(':') + 1));
             final int slot = i % 3 == 2 ? 0 : i % 3 == 1 ? 2 : 1;   // sword, axe, bare hands in turn
             at(t, () -> { spawn(id); hold(slot); });
-            at(t + 20, () -> { inspect(tag); shot(tag + "_0_standing"); });
+            at(t + 20, () -> { inspect(tag); shot(tag + "_0_standing"); side(tag + "_0_standing_side"); });
             // a hit to the head: it snaps back
             at(t + 22, () -> aimAt(Gore.HEAD, 0));
             at(t + 25, AutoTest::attack);
-            at(t + 27, () -> shot(tag + "_1_hit_head"));
-            at(t + 30, () -> shot(tag + "_1_hit_head_b"));
+            at(t + 27, () -> { side(tag + "_1_hit_head_side"); reaction(tag + " head hit +2"); });
+            at(t + 29, () -> { side(tag + "_1_hit_head_side_b"); reaction(tag + " head hit +4"); });
             // a hit to the body: it leans away
             at(t + 40, () -> aimAt(Gore.CORE, 0));
             at(t + 44, AutoTest::attack);
-            at(t + 46, () -> shot(tag + "_2_hit_body"));
-            // a heavy blow to its right arm (or a leg): off it comes
+            at(t + 46, () -> { side(tag + "_2_hit_body_side"); reaction(tag + " body hit +2"); });
+            // a critical hit on its right arm (or a leg): off it comes
+            at(t + 52, () -> heal());
             at(t + 55, () -> aimAt(Gore.LIMB, -1));
-            at(t + 58, () -> hurt(0.45f));
-            at(t + 60, () -> shot(tag + "_3_limb"));
-            at(t + 75, () -> shot(tag + "_3_limb_later"));
+            at(t + 58, AutoTest::critAttack);
+            at(t + 60, () -> hurt(0.42f));
+            at(t + 62, () -> { shot(tag + "_3_limb"); side(tag + "_3_limb_side"); });
+            at(t + 78, () -> { shot(tag + "_3_limb_later"); side(tag + "_3_limb_later_side"); limbReport(tag); });
             // the killing blow to the head
+            at(t + 80, () -> heal());
             at(t + 85, () -> aimAt(Gore.HEAD, 0));
             at(t + 88, () -> hurt(100f));
             at(t + 90, () -> shot(tag + "_4_kill"));
-            at(t + 100, () -> shot(tag + "_5_ragdoll"));
-            at(t + 130, () -> { shot(tag + "_6_ragdoll_settled"); bodyReport(tag); });
-            // hit the body, then harvest it
+            at(t + 100, () -> { shot(tag + "_5_ragdoll"); side(tag + "_5_ragdoll_side"); });
+            at(t + 130, () -> { shot(tag + "_6_ragdoll_settled"); side(tag + "_6_ragdoll_settled_side"); bodyReport(tag); });
             at(t + 135, AutoTest::lookAtBody);
             at(t + 138, AutoTest::attackBody);
             at(t + 141, () -> shot(tag + "_7_body_hit"));
@@ -404,6 +406,77 @@ public final class AutoTest {
         });
     }
 
+    private static void heal() {
+        server(() -> {
+            Entity e = sworld().getEntityByID(mobId);
+            if (e instanceof EntityLivingBase) ((EntityLivingBase) e).setHealth(((EntityLivingBase) e).getMaxHealth());
+        });
+    }
+
+    /** A real critical hit: you, falling, swinging at it with what you hold (the server's own attack code). */
+    private static void critAttack() {
+        server(() -> {
+            Entity e = sworld().getEntityByID(mobId);
+            if (e == null) return;
+            EntityPlayerMP p = splayer();
+            ((EntityLivingBase) e).hurtResistantTime = 0;
+            p.fallDistance = 1f;
+            p.onGround = false;
+            p.resetCooldown();
+            p.attackTargetEntityWithCurrentItem(e);
+            p.fallDistance = 0f;
+        });
+    }
+
+    private static void reaction(String what) {
+        EntityLivingBase e = target();
+        ClientGore.Living L = e == null ? null : ClientGore.LIVING.get(e.getEntityId());
+        if (L == null) { note(what + ": no reaction state"); return; }
+        Rig rig = Rig.of(e);
+        StringBuilder b = new StringBuilder(what).append(String.format(": lean=(%.2f %.2f %.2f)", L.lean[0], L.lean[1], L.lean[2]));
+        if (L.ang != null && rig != null) {
+            for (int i = 0; i < L.ang.length; i++) {
+                float m = Math.abs(L.ang[i][0]) + Math.abs(L.ang[i][1]) + Math.abs(L.ang[i][2]);
+                if (m > 0.02f) b.append(String.format(" part%d(%s)=(%.2f %.2f %.2f)", i, rig.parts.get(i).role, L.ang[i][0], L.ang[i][1], L.ang[i][2]));
+            }
+        }
+        note(b.toString());
+    }
+
+    private static void limbReport(String tag) {
+        EntityLivingBase e = target();
+        ClientGore.Living L = e == null ? null : ClientGore.LIVING.get(e.getEntityId());
+        note(tag + ": cuts on the living creature " + (L == null ? 0 : L.cuts.size()) + (e == null ? " (dead)" : "") + ", gibs " + ClientGore.GIBS.size());
+        server(() -> note(tag + ": server severs " + (sworld().getEntityByID(mobId) == null ? "-" : String.valueOf(ServerGore.severs(sworld().getEntityByID(mobId)).size()))));
+    }
+
+    // ------------------------------------------------------------------ a second camera, beside the creature
+
+    private static net.minecraft.entity.item.EntityArmorStand cam;
+    private static final List<String> SIDE = new ArrayList<>();
+
+    private static void side(String name) {
+        SIDE.add(name);
+    }
+
+    @SubscribeEvent
+    public static void onRenderStart(TickEvent.RenderTickEvent e) {
+        if (e.phase != TickEvent.Phase.START || SIDE.isEmpty()) return;
+        Minecraft mc = Minecraft.getMinecraft();
+        if (mc.world == null) return;
+        if (cam == null || cam.world != mc.world) cam = new net.minecraft.entity.item.EntityArmorStand(mc.world);
+        cam.setInvisible(true);
+        double x = 3.3, y = baseY - 0.4, z = 2.3;
+        cam.setLocationAndAngles(x, y, z, 90f, 12f);
+        cam.prevPosX = cam.lastTickPosX = x; cam.prevPosY = cam.lastTickPosY = y; cam.prevPosZ = cam.lastTickPosZ = z;
+        cam.prevRotationYaw = 90f; cam.prevRotationPitch = 12f;
+        cam.rotationYawHead = cam.prevRotationYawHead = 90f;
+        mc.setRenderViewEntity(cam);
+        sideActive = true;
+    }
+
+    private static boolean sideActive;
+
     private static EntityCorpse nearestBody() {
         Minecraft mc = Minecraft.getMinecraft();
         EntityCorpse best = null;
@@ -466,9 +539,17 @@ public final class AutoTest {
 
     @SubscribeEvent
     public static void onRenderTick(TickEvent.RenderTickEvent e) {
-        if (e.phase != TickEvent.Phase.END || SHOTS.isEmpty()) return;
+        if (e.phase != TickEvent.Phase.END) return;
         Minecraft mc = Minecraft.getMinecraft();
-        for (String name : SHOTS) ScreenShotHelper.saveScreenshot(new File(out, "screenshots"), name + ".png", mc.displayWidth, mc.displayHeight, mc.getFramebuffer());
+        if (sideActive) {
+            for (String name : SIDE) ScreenShotHelper.saveScreenshot(out, name + ".png", mc.displayWidth, mc.displayHeight, mc.getFramebuffer());
+            SIDE.clear();
+            sideActive = false;
+            mc.setRenderViewEntity(mc.player);
+            return;   // the front shots on the next frame
+        }
+        if (SHOTS.isEmpty()) return;
+        for (String name : SHOTS) ScreenShotHelper.saveScreenshot(out, name + ".png", mc.displayWidth, mc.displayHeight, mc.getFramebuffer());
         SHOTS.clear();
     }
 

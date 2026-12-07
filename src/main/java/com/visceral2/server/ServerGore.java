@@ -243,10 +243,8 @@ public final class ServerGore {
         Gore.guessRegion(at, target.width, target.height);
         Gore.Target aim = immediate == attacker ? freshAim(attacker, target) : null;
         if (aim != null) {
-            int g = aim.group, role = aim.role, side = aim.side;
-            boolean up = aim.upper;
-            at.group = g; at.role = role; at.side = side; at.upper = up;
-            at.lx = aim.lx; at.ly = aim.ly; at.lz = aim.lz;
+            at.copy(aim);
+            if (at.role == Gore.OTHER) at.role = Gore.LIMB;   // a tail, a wing, a fin: it can come off like a limb
         }
 
         boolean canSever = !Gore.keepsOwnBody(target) && target.isNonBoss()
@@ -417,6 +415,8 @@ public final class ServerGore {
     public static void onDeath(LivingDeathEvent e) {
         EntityLivingBase d = e.getEntityLiving();
         if (d.world.isRemote || !leavesBody(d)) return;
+        if (data(d).getBoolean("body")) return;   // one body per death
+        data(d).setBoolean("body", true);
         try {
             EntityCorpse c = EntityCorpse.of(d, LAST.get(d), severs(d));
             if (c == null) return;
@@ -466,7 +466,10 @@ public final class ServerGore {
         at.lx = l[0]; at.ly = l[1]; at.lz = l[2];
         at.role = Gore.OTHER; at.group = -1;
         Gore.Target aim = immediate == attacker ? freshAim(attacker, c) : null;
-        if (aim != null) at.copy(aim);
+        if (aim != null) {
+            at.copy(aim);
+            if (at.role == Gore.OTHER) at.role = Gore.LIMB;
+        }
 
         int seed = RNG.nextInt();
         Random r = new Random(seed);
