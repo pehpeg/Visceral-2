@@ -256,9 +256,9 @@ public final class AutoTest {
         at(t + 70, () -> Minecraft.getMinecraft().displayGuiScreen(new net.minecraft.client.gui.GuiIngameMenu()));
         at(t + 74, () -> shot("98_pause_menu"));
         at(t + 78, () -> {
-            Minecraft mc = Minecraft.getMinecraft();
+            Minecraft m = Minecraft.getMinecraft();
             note("before clear: bodies " + ClientGore.BODIES.size() + ", stains " + Blood.stains() + ", gibs " + gibCount());
-            for (net.minecraft.client.gui.GuiButton b : buttons(mc.currentScreen)) if ("Clear gore".equals(b.displayString)) click(mc.currentScreen, b);
+            for (net.minecraft.client.gui.GuiButton b : buttons(m.currentScreen)) if ("Clear gore".equals(b.displayString)) click(m.currentScreen, b);
         });
         at(t + 90, () -> { Minecraft.getMinecraft().displayGuiScreen(null); Minecraft.getMinecraft().gameSettings.hideGUI = true; });
         at(t + 100, () -> note("after clear: bodies " + ClientGore.BODIES.size() + ", stains " + Blood.stains() + ", gibs " + gibCount()));
