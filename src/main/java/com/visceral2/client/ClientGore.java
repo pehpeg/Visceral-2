@@ -174,7 +174,7 @@ public final class ClientGore {
         float hx = m.at.lx, hy = m.at.ly, hz = m.at.lz;
         // the whole body leans away
         float[] tl = cross(hx, hy, hz, d[0], d[1], d[2]);
-        float lk = 6.5f * s * k / Math.max(0.6f, e.height);
+        float lk = 1.8f * s * k / Math.max(0.6f, e.height);
         L.leanV[0] += tl[0] * lk; L.leanV[1] += tl[1] * lk * 0.5f; L.leanV[2] += tl[2] * lk;
         Rig rig = Rig.of(e);
         if (rig == null) return;
@@ -184,12 +184,12 @@ public final class ClientGore {
         Rig.Part p = rig.parts.get(i);
         float rx = hx - p.restJoint[0], ry = hy - p.restJoint[1], rz = hz - p.restJoint[2];
         float[] t = cross(rx, ry, rz, d[0], d[1], d[2]);
-        float pk = 75f * s * k * (p.role == Gore.CORE ? 0.25f : 1f);
+        float pk = 30f * s * k * (p.role == Gore.CORE ? 0.25f : 1f);
         // a rotation in the creature's frame (x left, y up, z forward) as model angles (x left, y down, z back)
         L.vel[i][0] += t[0] * pk; L.vel[i][1] -= t[1] * pk; L.vel[i][2] -= t[2] * pk;
         if (p.role == Gore.CORE && rig.head >= 0) {
             // the head snaps with a blow to the body
-            L.vel[rig.head][0] += t[0] * pk * 2f; L.vel[rig.head][2] -= t[2] * pk * 2f;
+            L.vel[rig.head][0] += t[0] * pk * 1.5f; L.vel[rig.head][2] -= t[2] * pk * 1.5f;
         }
         L.last = System.nanoTime();
     }
@@ -626,8 +626,8 @@ public final class ClientGore {
         long now = System.nanoTime();
         float dt = L.last == 0 ? 0f : Math.min(0.05f, (now - L.last) / 1e9f);
         L.last = now;
-        spring(L.lean, L.leanV, dt, 70f, 7f, 0.4f);
-        if (L.ang != null) for (int i = 0; i < L.ang.length; i++) spring(L.ang[i], L.vel[i], dt, 150f, 10f, 1.1f);
+        spring(L.lean, L.leanV, dt, 70f, 7f, 0.3f);
+        if (L.ang != null) for (int i = 0; i < L.ang.length; i++) spring(L.ang[i], L.vel[i], dt, 150f, 10f, 0.8f);
         if (L.cuts.isEmpty() && !L.moving()) return;
         Rig rig = Rig.of(en);
         Map<ModelRenderer, Hooks.Mod> mods = new IdentityHashMap<>();

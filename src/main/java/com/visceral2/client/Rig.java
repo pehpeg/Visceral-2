@@ -158,6 +158,14 @@ final class Rig {
         if (roots.isEmpty()) return null;
         Map<ModelRenderer, float[]> saved = new IdentityHashMap<>();
         for (ModelRenderer mr : roots) savePose(saved, mr);
+        // which parts does it really draw? (a skeleton's model still holds the zombie arms it replaced)
+        Set<ModelRenderer> drawn = drawnParts(model, e);
+        restore(saved);
+        if (!drawn.isEmpty()) {
+            List<ModelRenderer> keep = new ArrayList<>();
+            for (ModelRenderer mr : roots) if (drawn.contains(mr)) keep.add(mr);
+            if (!keep.isEmpty()) roots = keep;
+        }
         Set<ModelRenderer> heads = Collections.newSetFromMap(new IdentityHashMap<>());
         Set<ModelRenderer> limbs = Collections.newSetFromMap(new IdentityHashMap<>());
         try {
@@ -281,6 +289,28 @@ final class Rig {
         core.upper = true;
         restore(saved);
         return rig;
+    }
+
+    /** Draws the model once with nothing written to the screen, noting every part drawn. */
+    private static Set<ModelRenderer> drawnParts(ModelBase model, EntityLivingBase e) {
+        Set<ModelRenderer> set = Collections.newSetFromMap(new IdentityHashMap<>());
+        GlStateManager.pushMatrix();
+        GlStateManager.colorMask(false, false, false, false);
+        GlStateManager.depthMask(false);
+        Hooks.capture = set;
+        Hooks.suspend++;
+        try {
+            model.render(e, 0f, 0f, e.ticksExisted, 0f, 0f, S);
+        } catch (Throwable t) {
+            set.clear();
+        } finally {
+            Hooks.suspend--;
+            Hooks.capture = null;
+            GlStateManager.colorMask(true, true, true, true);
+            GlStateManager.depthMask(true);
+            GlStateManager.popMatrix();
+        }
+        return set;
     }
 
     // ------------------------------------------------------------------ posing a creature now

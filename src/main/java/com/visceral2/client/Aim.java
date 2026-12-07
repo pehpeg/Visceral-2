@@ -62,7 +62,19 @@ final class Aim {
             double tt = slab(o, d, p.minP[0] * M.S, p.minP[1] * M.S, p.minP[2] * M.S, p.maxP[0] * M.S, p.maxP[1] * M.S, p.maxP[2] * M.S);
             if (tt >= 0 && tt < best) { best = tt; bi = p.index; }
         }
-        if (bi < 0) return null;
+        if (bi < 0) {
+            // the crosshair is on the creature but between its parts: the part nearest the line of sight
+            double bd = Double.MAX_VALUE;
+            for (Rig.Part p : pose.rig.parts) {
+                if (L != null && L.cut(p.index)) continue;
+                float[] c = M.apply(pose.mats[p.index], p.cx, p.cy, p.cz);
+                Vec3d pc = new Vec3d(pose.x + c[0], pose.y + c[1], pose.z + c[2]);
+                double t = Math.max(0, pc.subtract(eye).dotProduct(look));
+                double d = eye.add(look.scale(t)).squareDistanceTo(pc) / Math.max(1e-3, p.vol);
+                if (d < bd) { bd = d; bi = p.index; best = t; }
+            }
+            if (bi < 0) return null;
+        }
         Vec3d hp = eye.add(look.scale(best));
         return target(pose.rig.parts.get(bi), hp, e.posX, e.posY, e.posZ, pose.yaw);
     }

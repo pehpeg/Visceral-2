@@ -39,7 +39,14 @@ public final class Hooks {
     private static int depth, clips;
     private static final DoubleBuffer DB = BufferUtils.createDoubleBuffer(4);
 
+    /** While a rig is being read: every part the model really draws (models often keep spare parts they never draw). */
+    static java.util.Set<ModelRenderer> capture;
+    /** Set once the hook has been called at all (the core transformer worked). */
+    static boolean hooked;
+
     public static void pre(ModelRenderer mr, float scale) {
+        hooked = true;
+        if (capture != null) capture.add(mr);
         if (mods == null || suspend > 0 || broken) return;
         try {
             Mod m = mods.get(mr);
