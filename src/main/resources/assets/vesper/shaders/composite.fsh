@@ -72,7 +72,14 @@ void main() {
         float mu = max(dot(normalize(W), lightDir), 0.0);
         vec3 fogC = mix(fogColor, vec3(0.42, 0.46, 0.52) * (0.35 + luma(fogColor)), mist * 0.75);
         vec3 hazeCol = fogC + lightColor * pow(mu, 6.0) * 0.35 * lightAmount;
-        col = mix(col, hazeCol, clamp(amount, 0.0, 0.65 + mist * 0.1));
+        col = mix(col, hazeCol, clamp(amount, 0.0, 0.65 - mist * 0.1));
+    }
+
+    // a heavy, overcast sky (and the far clouds with it) for the moodier looks
+    float skyW = sky ? 1.0 : smoothstep(90.0, 170.0, dist);
+    if (mist > 0.0 && skyW > 0.0) {
+        vec3 slate = vec3(luma(col)) * vec3(0.8, 0.85, 0.92);
+        col = mix(col, mix(col, slate, mist * 0.6) * (1.0 - mist * 0.18), skyW);
     }
 
     if (bloomStrength > 0.0) {
@@ -93,7 +100,8 @@ void main() {
     col *= vec3(1.0 + grade.w, 1.0 + grade.w * 0.2, 1.0 - grade.w);
     // cold shadows, warm light
     float lt = luma(clamp(col, 0.0, 1.0));
-    col *= mix(shadowTint, highlightTint, smoothstep(0.08, 0.75, lt));
+    vec3 hi = mix(highlightTint, vec3(1.0), skyW * 0.75);   // warm light on the land, not a cream sky
+    col *= mix(shadowTint, hi, smoothstep(0.08, 0.75, lt));
     if (vignette > 0.0) {
         vec2 c = uv - 0.5;
         float v = 1.0 - smoothstep(0.35, 0.85, length(c * vec2(1.0, 0.8)) * 1.2);
