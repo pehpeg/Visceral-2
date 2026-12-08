@@ -206,6 +206,8 @@ public class AutoTest {
             }
             if (e instanceof EntityLivingBase) {
                 EntityLivingBase lb = (EntityLivingBase) e;
+                // undead burn in daylight; a helmet stops that (and shows armour moving with the head)
+                if (lb.isEntityUndead()) lb.setItemStackToSlot(net.minecraft.inventory.EntityEquipmentSlot.HEAD, new ItemStack(Items.IRON_HELMET));
                 lb.getEntityAttribute(SharedMonsterAttributes.MAX_HEALTH).setBaseValue(4000);
                 lb.setHealth(4000);
             }
@@ -213,7 +215,8 @@ public class AutoTest {
             current = e;
             // the camera: from the front-left, far enough to see all of it
             float size = Math.max(e.width, e.height);
-            double dist = Math.max(2.6, size * 1.9);
+            if (id.contains("dragon")) size = Math.max(size, 6f);   // drawn far bigger than its hitbox
+            double dist = Math.max(2.4, size * 1.7);
             double cx = 0.5 + dist * 0.75, cz = 0.5 + dist * 0.66, cy = baseY + Math.max(1.0, e.height * 0.55) + dist * 0.12;
             EntityPlayerMP p = server().getPlayerList().getPlayers().get(0);
             p.capabilities.isFlying = true;
