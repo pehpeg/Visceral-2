@@ -139,7 +139,7 @@ void main() {
         // color and light it, the way Minecraft lights a block next to a torch. Daylight is left alone.
         vec3 albedo = clamp(col * 14.0, 0.0, 1.0);
         float dark = 1.0 - smoothstep(0.15, 0.7, luma(col));
-        col += albedo * min(dl, vec3(1.2)) * dark * 0.85;
+        col += albedo * min(dl, vec3(1.5)) * dark * 1.3;
     }
 
     // rim light: a soft outline where a block or creature stands in front of something far behind it
