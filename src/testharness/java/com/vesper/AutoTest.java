@@ -195,12 +195,26 @@ public class AutoTest {
 
         // the same torch placed, then held: they should light the room the same
         at(t, () -> { cmd("kill @e[type=zombie]"); cmd("kill @e[type=item]"); });
-        at(t + 4, () -> server(() -> Minecraft.getMinecraft().getIntegratedServer().getWorld(0).setBlockState(base.add(3, 0, 19), Blocks.TORCH.getDefaultState(), 3)));
+        at(t + 2, () -> {
+            place(3.5, 0, 18.5, 0, 22);
+            server(() -> {
+                EntityPlayerMP p = Minecraft.getMinecraft().getIntegratedServer().getPlayerList().getPlayers().get(0);
+                p.capabilities.isFlying = false;
+                p.sendPlayerAbilities();
+            });
+            Minecraft.getMinecraft().player.capabilities.isFlying = false;
+        });
+        // a torch on a block one step behind the player, at the height a held one is (chest)
+        at(t + 4, () -> server(() -> {
+            WorldServer w = Minecraft.getMinecraft().getIntegratedServer().getWorld(0);
+            w.setBlockState(base.add(3, 0, 17), Blocks.COBBLESTONE.getDefaultState(), 3);
+            w.setBlockState(base.add(3, 1, 17), Blocks.TORCH.getDefaultState(), 3);
+        }));
         at(t + 6, () -> VConfig.dynamicLights = false);
         at(t + 50, () -> shot("8_torch_placed"));
         at(t + 60, () -> {
             server(() -> {
-                Minecraft.getMinecraft().getIntegratedServer().getWorld(0).setBlockState(base.add(3, 0, 19), Blocks.AIR.getDefaultState(), 3);
+                Minecraft.getMinecraft().getIntegratedServer().getWorld(0).setBlockState(base.add(3, 1, 17), Blocks.AIR.getDefaultState(), 3);
                 Minecraft.getMinecraft().getIntegratedServer().getPlayerList().getPlayers().get(0)
                         .setHeldItem(net.minecraft.util.EnumHand.MAIN_HAND, new net.minecraft.item.ItemStack(Blocks.TORCH));
             });

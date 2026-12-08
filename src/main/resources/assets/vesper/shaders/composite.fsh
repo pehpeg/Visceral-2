@@ -152,7 +152,7 @@ void main() {
                 vec3 dv = abs(floor(lp) + 0.5 - wp);
                 float lvl = lightPos[i].w - (dv.x + dv.y + dv.z);
                 if (lvl <= max(dyn, b)) continue;
-                // walls in the way: light has to go around them, which costs it a few levels per wall
+                // walls in the way: light has to go around them, about two levels per block (as Minecraft's own does)
                 if (i < 4) {
                     vec3 seg = lp - wp;
                     float n = min(ceil(length(seg)), 15.0);
@@ -162,7 +162,7 @@ void main() {
                         float t = float(k) / n;
                         // the blocks right next to the surface or the light don't count: light wraps around those
                         if (t * d < 1.3 || (1.0 - t) * d < 1.3) continue;
-                        if (vol(floor(wp + seg * t)).b > 0.5) lvl -= 3.0;
+                        if (vol(floor(wp + seg * t)).b > 0.5) lvl -= 2.0;
                     }
                 }
                 if (lvl > dyn) { dyn = lvl; tint = lightCol[i].rgb; }
