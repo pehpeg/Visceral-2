@@ -8,19 +8,24 @@ uniform int samples;
 uniform vec2 texel;       // one pixel of the depth image
 varying vec2 uv;
 
+// always on the centre of a depth pixel, so the position matches the depth it was read with
+vec2 snap(vec2 p) { return (floor(p / texel) + 0.5) * texel; }
+
 vec3 viewPos(vec2 p) {
+    p = snap(p);
     float d = texture2D(depthTex, p).r;
     vec4 v = invProj * vec4(p * 2.0 - 1.0, d * 2.0 - 1.0, 1.0);
     return v.xyz / v.w;
 }
 
 void main() {
-    float d = texture2D(depthTex, uv).r;
+    vec2 c0 = snap(uv);
+    float d = texture2D(depthTex, c0).r;
     if (d >= 0.99999) { gl_FragColor = vec4(1.0); return; }
-    vec3 P = viewPos(uv);
+    vec3 P = viewPos(c0);
     // the surface direction from the closer neighbour on each side (no seams at block edges)
-    vec3 pr = viewPos(uv + vec2(texel.x, 0.0)), pl = viewPos(uv - vec2(texel.x, 0.0));
-    vec3 pu = viewPos(uv + vec2(0.0, texel.y)), pd = viewPos(uv - vec2(0.0, texel.y));
+    vec3 pr = viewPos(c0 + vec2(texel.x, 0.0)), pl = viewPos(c0 - vec2(texel.x, 0.0));
+    vec3 pu = viewPos(c0 + vec2(0.0, texel.y)), pd = viewPos(c0 - vec2(0.0, texel.y));
     vec3 dx = abs(pr.z - P.z) < abs(P.z - pl.z) ? pr - P : P - pl;
     vec3 dy = abs(pu.z - P.z) < abs(P.z - pd.z) ? pu - P : P - pd;
     vec3 N = normalize(cross(dx, dy));
@@ -40,7 +45,7 @@ void main() {
         float a = (fi + noise) * 2.3999632;            // golden angle spiral
         float s = sqrt((fi + 0.5) / n);
         vec2 o = vec2(cos(a), sin(a)) * r * s;
-        vec3 v = viewPos(uv + o) - P;
+        vec3 v = viewPos(c0 + o) - P;
         float vv = dot(v, v);
         // only geometry that really rises above the surface counts: the same flat wall never shades itself
         float c = max(dot(v, N) * inversesqrt(vv + 0.0001) - 0.18, 0.0) / 0.82;
