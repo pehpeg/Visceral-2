@@ -38,9 +38,11 @@ public class GuiResolution extends GuiScreen {
     static String label(String o) {
         if (o.equals("native")) {
             DisplayMode d = Display.getDesktopDisplayMode();
-            return "Native (desktop, " + d.getWidth() + "x" + d.getHeight() + " @ " + d.getFrequency() + " Hz)";
+            return "Native (desktop, " + d.getWidth() + "x" + d.getHeight() + (d.getFrequency() > 0 ? " @ " + d.getFrequency() + " Hz)" : ")");
         }
-        return o.replace("x", " x ").replace("@", "   @ ") + " Hz";
+        String size = o.contains("@") ? o.substring(0, o.indexOf('@')) : o;
+        String hz = o.contains("@") ? o.substring(o.indexOf('@') + 1) : "0";
+        return size.replace("x", " x ") + ("0".equals(hz) ? "" : "   @ " + hz + " Hz");
     }
 
     private void apply() {
