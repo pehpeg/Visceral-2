@@ -253,17 +253,17 @@ public final class Post {
                 bright.f("texel", tx, ty);
                 bright.f("threshold", (float) VConfig.bloomThreshold);
                 quad();
-                int passes = q == VConfig.Quality.HIGH ? 2 : 1;
+                int passes = q == VConfig.Quality.HIGH ? 3 : q == VConfig.Quality.MEDIUM ? 2 : 1;
                 blur.use();
                 blur.i("tex", 0);
                 for (int p = 0; p < passes; p++) {
                     target(bloomB);
                     bind(0, bloomA.color);
-                    blur.f("dir", 1f / bloomA.w, 0);
+                    blur.f("dir", (1.2f + p) / bloomA.w, 0);
                     quad();
                     target(bloomA);
                     bind(0, bloomB.color);
-                    blur.f("dir", 0, 1f / bloomA.h);
+                    blur.f("dir", 0, (1.2f + p) / bloomA.h);
                     quad();
                 }
             }

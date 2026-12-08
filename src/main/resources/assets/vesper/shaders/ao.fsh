@@ -40,7 +40,7 @@ void main() {
         float c = max(dot(v, N) - bias, 0.0) * inversesqrt(vv + 0.0001);
         occ += c * max(1.0 - vv / r2, 0.0);
     }
-    float ao = clamp(1.0 - 2.0 * occ / n, 0.0, 1.0);
+    float ao = clamp(1.0 - 2.6 * occ / n, 0.0, 1.0);
     ao = mix(ao, 1.0, smoothstep(48.0, 80.0, dist));   // far away it's lost in the haze anyway
     gl_FragColor = vec4(ao, ao, ao, 1.0);
 }

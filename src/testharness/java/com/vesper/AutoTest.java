@@ -138,7 +138,7 @@ public class AutoTest {
         t = scene(t, "3_noon_corner_ao", 6000, 5, 2.2, 5, 135, 25);
         t = scene(t, "4_sunset", 12100, 7, 6, 7, 90, -6);
         t = scene(t, "5_night_lights", 18000, 8, 3, 1, 10, 30);
-        t = scene(t, "6_trees_against_sun", 1500, 7, 4, -14, -60, -12);
+        t = scene(t, "6_trees_against_sun", 1500, 7, 11, 7, -90, -4);
 
         // cost of each quality, measured in the noon landscape
         at(t, () -> { cmd("time set 6000"); place(7, 30, 7, 0, 12); });

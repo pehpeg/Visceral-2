@@ -24,7 +24,7 @@ public class VConfig {
     @Config.Comment("Soft shadows where blocks meet (screen-space ambient occlusion).")
     public static boolean ambientOcclusion = true;
     @Config.RangeDouble(min = 0, max = 2)
-    public static double aoStrength = 0.8;
+    public static double aoStrength = 1.0;
     @Config.Comment("How far the shadow reaches, in blocks.")
     @Config.RangeDouble(min = 0.2, max = 4)
     public static double aoRadius = 1.0;
@@ -32,10 +32,10 @@ public class VConfig {
     @Config.Comment("A glow around bright things: torches, lava, glowstone, the sun.")
     public static boolean bloom = true;
     @Config.RangeDouble(min = 0, max = 2)
-    public static double bloomStrength = 0.45;
+    public static double bloomStrength = 0.7;
     @Config.Comment("How bright a pixel must be before it glows (0..1).")
     @Config.RangeDouble(min = 0, max = 1)
-    public static double bloomThreshold = 0.68;
+    public static double bloomThreshold = 0.62;
 
     @Config.Comment("Rays of light from the sun and moon through trees, clouds and terrain.")
     public static boolean lightShafts = true;
