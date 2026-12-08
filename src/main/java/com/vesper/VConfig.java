@@ -21,6 +21,10 @@ public class VConfig {
     @Config.Comment("Color style. DARK_FANTASY: muted colors, cold shadows, warm firelight, grey mist. CUSTOM uses the numbers in 'grading' below.")
     public static Look look = Look.DARK_FANTASY;
 
+    @Config.Comment("How strongly the look is applied: 0 none, 1 as designed, 1.5 heavier.")
+    @Config.RangeDouble(min = 0, max = 1.5)
+    public static double lookStrength = 1.0;
+
     @Config.Comment("Soft shadows where blocks meet (screen-space ambient occlusion).")
     public static boolean ambientOcclusion = true;
     @Config.RangeDouble(min = 0, max = 2)
@@ -50,7 +54,7 @@ public class VConfig {
     @Config.Comment("Color grading and vignette.")
     public static boolean colorGrading = true;
     @Config.RangeDouble(min = 0, max = 1)
-    public static double vignette = 0.35;
+    public static double vignette = 0.5;
     @Config.Comment("Fine film grain (0 = none).")
     @Config.RangeDouble(min = 0, max = 1)
     public static double filmGrain = 0.25;
@@ -79,19 +83,24 @@ public class VConfig {
         public double mist = 0;
     }
 
-    /** exposure, contrast, saturation, warmth, shadow tint rgb, highlight tint rgb, mist */
-    static final float[] NEUTRAL = {1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 0};
+    /** exposure, contrast, saturation, warmth, shadow tint rgb, highlight tint rgb, mist, green mute, sky darkening */
+    static final float[] NEUTRAL = {1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 0, 0, 0};
 
     public static float[] grade() {
+        float[] g;
         switch (look) {
-            case DARK_FANTASY: return new float[]{0.97f, 1.12f, 0.72f, 0.0f, 0.88f, 0.95f, 1.08f, 1.06f, 1.0f, 0.9f, 0.75f};
-            case WARM: return new float[]{1.03f, 1.08f, 1.12f, 0.09f, 1, 1, 1, 1, 1, 1, 0};
-            case GRIM: return new float[]{0.95f, 1.16f, 0.75f, -0.05f, 0.94f, 0.98f, 1.06f, 1.03f, 1.0f, 0.95f, 0.45f};
-            case VIVID: return new float[]{1.02f, 1.12f, 1.3f, 0.03f, 1, 1, 1, 1, 1, 1, 0};
-            case CUSTOM: return new float[]{(float) grading.exposure, (float) grading.contrast, (float) grading.saturation, (float) grading.warmth,
-                    1, 1, 1, 1, 1, 1, (float) grading.mist};
-            default: return new float[]{1.0f, 1.06f, 1.1f, 0.03f, 1, 1, 1, 1, 1, 1, 0};
+            case DARK_FANTASY: g = new float[]{0.84f, 1.22f, 0.5f, 0.0f, 0.82f, 0.94f, 1.06f, 1.1f, 0.97f, 0.8f, 1.0f, 0.7f, 0.38f}; break;
+            case WARM: g = new float[]{1.03f, 1.08f, 1.12f, 0.09f, 1, 1, 1, 1, 1, 1, 0, 0, 0}; break;
+            case GRIM: g = new float[]{0.95f, 1.16f, 0.75f, -0.05f, 0.94f, 0.98f, 1.06f, 1.03f, 1.0f, 0.95f, 0.45f, 0.3f, 0.15f}; break;
+            case VIVID: g = new float[]{1.02f, 1.12f, 1.3f, 0.03f, 1, 1, 1, 1, 1, 1, 0, 0, 0}; break;
+            case CUSTOM: g = new float[]{(float) grading.exposure, (float) grading.contrast, (float) grading.saturation, (float) grading.warmth,
+                    1, 1, 1, 1, 1, 1, (float) grading.mist, 0, 0}; break;
+            default: g = new float[]{1.0f, 1.06f, 1.1f, 0.03f, 1, 1, 1, 1, 1, 1, 0, 0, 0};
         }
+        // the look's strength: 0 is no grading at all, 1 as designed, up to 1.5 even heavier
+        float k = (float) lookStrength;
+        for (int i = 0; i < g.length; i++) g[i] = NEUTRAL[i] + (g[i] - NEUTRAL[i]) * k;
+        return g;
     }
 
     public static class Sync {

@@ -23,6 +23,8 @@ uniform vec4 grade;           // exposure, contrast, saturation, warmth
 uniform vec3 shadowTint;
 uniform vec3 highlightTint;
 uniform float mist;           // 0: haze takes the sky's color, 1: a cold grey mist
+uniform float greenMute;      // how much bright greens turn to olive and grey
+uniform float skyDark;        // how much darker the sky and clouds get
 uniform float vignette;
 uniform float grain;
 uniform float frame;
@@ -70,16 +72,17 @@ void main() {
         float low = exp(-max(y - seaLevel, 0.0) * (0.035 - mist * 0.012));   // thicker in valleys and over water
         float amount = 1.0 - exp(-dist * haze * 0.0035 * (0.35 + low * (1.0 + mist)));
         float mu = max(dot(normalize(W), lightDir), 0.0);
-        vec3 fogC = mix(fogColor, vec3(0.42, 0.46, 0.52) * (0.35 + luma(fogColor)), mist * 0.75);
+        vec3 fogC = mix(fogColor, vec3(0.36, 0.40, 0.45) * (0.3 + luma(fogColor)) * (1.0 - skyDark * 0.5), mist * 0.85);
         vec3 hazeCol = fogC + lightColor * pow(mu, 6.0) * 0.35 * lightAmount;
         col = mix(col, hazeCol, clamp(amount, 0.0, 0.65 - mist * 0.1));
     }
 
     // a heavy, overcast sky (and the far clouds with it) for the moodier looks
     float skyW = sky ? 1.0 : smoothstep(90.0, 170.0, dist);
+    if (!sky && camY + (mat3(invView) * P).y > 120.0 && dist > 24.0) skyW = 1.0;   // the clouds
     if (mist > 0.0 && skyW > 0.0) {
-        vec3 slate = vec3(luma(col)) * vec3(0.8, 0.85, 0.92);
-        col = mix(col, mix(col, slate, mist * 0.6) * (1.0 - mist * 0.18), skyW);
+        vec3 slate = vec3(luma(col)) * vec3(0.78, 0.84, 0.92);
+        col = mix(col, mix(col, slate, mist * 0.8) * (1.0 - skyDark), skyW);
     }
 
     if (bloomStrength > 0.0) {
@@ -95,6 +98,12 @@ void main() {
     col *= grade.x;
     float l = luma(col);
     col = mix(vec3(l), col, grade.z);
+    // vivid greens (grass, leaves) are what make it look like plain Minecraft: turn them olive and grey
+    if (greenMute > 0.0) {
+        float green = clamp((col.g - max(col.r, col.b)) * 5.0, 0.0, 1.0);
+        vec3 olive = vec3(l) * vec3(1.02, 1.0, 0.8);
+        col = mix(col, olive, green * greenMute);
+    }
     col = (col - 0.32) * grade.y + 0.32;
     col = max(col, col * 0.35 + 0.006 * grade.y);   // never crush the darks to pure black
     col *= vec3(1.0 + grade.w, 1.0 + grade.w * 0.2, 1.0 - grade.w);
