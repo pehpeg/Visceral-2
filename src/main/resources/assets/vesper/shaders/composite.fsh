@@ -40,6 +40,15 @@ vec3 viewPos(vec2 p, float d) {
 
 float luma(vec3 c) { return dot(c, vec3(0.2126, 0.7152, 0.0722)); }
 
+// in the cloud layer, read with the clouds' own depth range
+bool cloudAt(vec2 p) {
+    float d = texture2D(depthTex, p).r;
+    if (d >= 0.99999) return false;
+    vec4 cv = invCloudProj * vec4(p * 2.0 - 1.0, d * 2.0 - 1.0, 1.0);
+    float y = camY + (mat3(invView) * (cv.xyz / cv.w)).y;
+    return y > cloudY - 4.0 && y < cloudY + 9.0;
+}
+
 void main() {
     vec3 col = texture2D(sceneTex, uv).rgb;
     float d = texture2D(depthTex, uv).r;
@@ -53,6 +62,11 @@ void main() {
     if (!sky) {
         float sat = max(col.r, max(col.g, col.b)) - min(col.r, min(col.g, col.b));
         cloud = worldY > cloudY - 4.0 && worldY < cloudY + 9.0 && sat < 0.5;
+        // the thin lit edges of clouds: a cloud right next to a bright, pale pixel takes it in
+        if (!cloud && sat < 0.5 && luma(col) > 0.45) {
+            vec2 o = texel * 2.0;
+            cloud = cloudAt(uv + vec2(o.x, 0.0)) || cloudAt(uv - vec2(o.x, 0.0)) || cloudAt(uv + vec2(0.0, o.y)) || cloudAt(uv - vec2(0.0, o.y));
+        }
     }
     if (debugView == 4) { gl_FragColor = vec4(cloud ? 1.0 : 0.0, fract(worldY / 16.0), sky ? 1.0 : 0.0, 1.0); return; }
 
