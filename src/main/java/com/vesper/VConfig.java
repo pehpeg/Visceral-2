@@ -12,7 +12,7 @@ public class VConfig {
 
     public enum Look { DARK_FANTASY, NATURAL, WARM, GRIM, VIVID, CUSTOM }
 
-    @Config.Comment("Turn every effect on or off (also the toggle key, F7 by default).")
+    @Config.Comment("Turn every effect on or off (also the toggle key, F10 by default).")
     public static boolean enabled = true;
 
     @Config.Comment("LOW: cheapest, effects at reduced resolution with few samples. HIGH: sharper and smoother, costs more.")
@@ -45,6 +45,35 @@ public class VConfig {
     public static boolean lightShafts = true;
     @Config.RangeDouble(min = 0, max = 2)
     public static double shaftStrength = 0.4;
+
+    @Config.Comment("Moving light: a torch (or any light block) in a hand, dropped light items, burning mobs, fireballs, blazes.\n"
+            + "Done in the shader, so no chunk is ever rebuilt for it.")
+    public static boolean dynamicLights = true;
+    @Config.RangeDouble(min = 0, max = 3)
+    public static double dynamicLightStrength = 1.0;
+    @Config.Comment("How far away (blocks) a light source is still considered.")
+    @Config.RangeDouble(min = 8, max = 96)
+    public static double dynamicLightRange = 40;
+    @Config.Comment("At most this many lights at once (the nearest ones).")
+    @Config.RangeInt(min = 1, max = 16)
+    public static int dynamicLightMax = 12;
+    @Config.Comment("Extra light items: 'modid:item=level' or 'modid:item=level:RRGGBB' (hex color). '*' works as a wildcard.\n"
+            + "Blocks that give light (torches, lanterns, glowstone...) already work when held, modded ones too.")
+    public static String[] dynamicLightItems = {"minecraft:lava_bucket=15:FF6A1E"};
+
+    @Config.Comment("Light bouncing off nearby surfaces: a lit wall tints the floor next to it, colored blocks spill their color.")
+    public static boolean indirectLight = true;
+    @Config.RangeDouble(min = 0, max = 2)
+    public static double indirectStrength = 0.7;
+
+    @Config.Comment("A soft light outline on the edges of blocks and creatures against what's behind them.")
+    public static boolean rimLight = true;
+    @Config.RangeDouble(min = 0, max = 2)
+    public static double rimStrength = 0.4;
+
+    @Config.Comment("Monitor mode used in fullscreen: 'native' (your desktop's) or like '1920x1080@60'.\n"
+            + "Easiest to pick with the Resolution... button on the pause menu.")
+    public static String fullscreenResolution = "native";
 
     @Config.Comment("Haze in the distance and low valleys, tinted by the sun.")
     public static boolean atmosphere = true;
@@ -106,8 +135,24 @@ public class VConfig {
     public static class Sync {
         @SubscribeEvent
         public static void onChanged(ConfigChangedEvent.OnConfigChangedEvent e) {
-            if (e.getModID().equals(Vesper.MODID)) ConfigManager.sync(Vesper.MODID, Config.Type.INSTANCE);
+            if (e.getModID().equals(Vesper.MODID)) {
+                ConfigManager.sync(Vesper.MODID, Config.Type.INSTANCE);
+                Lights.clearCache();
+            }
         }
+    }
+
+    /** 'modid:name' against a pattern where '*' matches anything */
+    static boolean matches(String pattern, String id) {
+        if (pattern.equals(id)) return true;
+        if (!pattern.contains("*")) return false;
+        String[] parts = pattern.split("\\*", -1);
+        StringBuilder re = new StringBuilder();
+        for (int i = 0; i < parts.length; i++) {
+            if (i > 0) re.append(".*");
+            re.append(java.util.regex.Pattern.quote(parts[i]));
+        }
+        return id.matches(re.toString());
     }
 
     public static void save() {

@@ -30,7 +30,12 @@ uniform float skyDark;        // how much darker the sky and clouds get
 uniform float vignette;
 uniform float grain;
 uniform float frame;
-uniform int debugView;        // 0 off, 1 ambient occlusion, 2 depth contours, 3 raw ambient occlusion
+uniform int debugView;
+uniform vec4 lightPos[16];    // dynamic lights: position from the camera entity's feet, reach
+uniform vec4 lightCol[16];    // color, strength
+uniform int lightCount;
+uniform float indirect;       // bounce light strength
+uniform float rim;            // rim light strength        // 0 off, 1 ambient occlusion, 2 depth contours, 3 raw ambient occlusion
 varying vec2 uv;
 
 vec3 viewPos(vec2 p, float d) {
@@ -78,17 +83,21 @@ void main() {
     if (debugView == 4) { gl_FragColor = vec4(cloud ? 1.0 : 0.0, fract(worldY / 16.0), sky ? 1.0 : 0.0, 1.0); return; }
 
     if (debugView == 2) { gl_FragColor = vec4(vec3(sky ? 0.0 : fract(dist)), 1.0); return; }
-    if (debugView == 3) { gl_FragColor = vec4(texture2D(aoTex, uv).rrr, 1.0); return; }
-    if (useAo > 0.0 && !sky && !cloud) {
+    if (debugView == 3) { gl_FragColor = vec4(texture2D(aoTex, uv).aaa, 1.0); return; }
+    if (debugView == 5) { gl_FragColor = vec4(texture2D(aoTex, uv).rgb * 2.0, 1.0); return; }
+    if ((useAo > 0.0 || indirect > 0.0) && !sky && !cloud) {
         // a small blur that doesn't cross edges: neighbours at a different depth count less
         float z = -P.z;
         float sum = 0.0, wsum = 0.0;
+        vec3 bsum = vec3(0.0);
         for (int i = 0; i < 5; i++) {
             vec2 o = i == 0 ? vec2(0.0) : i == 1 ? vec2(1.0, 0.5) : i == 2 ? vec2(-1.0, -0.5) : i == 3 ? vec2(-0.5, 1.0) : vec2(0.5, -1.0);
             vec2 q = uv + o * aoTexel * 1.5;
             float zq = -viewPos(q, texture2D(depthTex, q).r).z;
             float w = 1.0 / (0.05 + abs(zq - z) * 4.0 / max(z, 1.0));
-            sum += texture2D(aoTex, q).r * w;
+            vec4 a = texture2D(aoTex, q);
+            sum += a.a * w;
+            bsum += a.rgb * w;
             wsum += w;
         }
         float ao = sum / wsum;
@@ -96,6 +105,54 @@ void main() {
         if (debugView == 1) { gl_FragColor = vec4(vec3(ao), 1.0); return; }
         // light sources and bright lit faces keep their light
         col *= mix(clamp(ao, 0.0, 1.0), 1.0, smoothstep(0.75, 1.0, luma(col)) * 0.6);
+        // light bounced from what's around, tinted by this surface's own color
+        vec3 bounce = bsum / wsum;
+        col += bounce * indirect * 0.55 * (0.25 + col) * (1.0 - luma(col) * 0.6);
+    }
+
+    // the surface direction, from the closer neighbour on each side (for the dynamic lights)
+    if (lightCount > 0 && !sky && !cloud) {
+        vec3 pr = viewPos(uv + vec2(texel.x, 0.0), texture2D(depthTex, uv + vec2(texel.x, 0.0)).r);
+        vec3 pl = viewPos(uv - vec2(texel.x, 0.0), texture2D(depthTex, uv - vec2(texel.x, 0.0)).r);
+        vec3 pu = viewPos(uv + vec2(0.0, texel.y), texture2D(depthTex, uv + vec2(0.0, texel.y)).r);
+        vec3 pd = viewPos(uv - vec2(0.0, texel.y), texture2D(depthTex, uv - vec2(0.0, texel.y)).r);
+        vec3 dx = abs(pr.z - P.z) < abs(P.z - pl.z) ? pr - P : P - pl;
+        vec3 dy = abs(pu.z - P.z) < abs(P.z - pd.z) ? pu - P : P - pd;
+        vec3 N = normalize(cross(dx, dy));
+        if (dot(N, P) > 0.0) N = -N;
+        vec3 Nw = mat3(invView) * N;
+        vec3 R = (invView * vec4(P, 1.0)).xyz;      // from the camera entity's feet, like the lights
+        vec3 dl = vec3(0.0);
+        for (int i = 0; i < 16; i++) {
+            if (i >= lightCount) break;
+            vec3 L = lightPos[i].xyz - R;
+            float dd = length(L);
+            float reach = lightPos[i].w;
+            if (dd >= reach) continue;
+            float f = 1.0 - dd / reach;
+            f *= f;
+            float ndl = clamp(dot(Nw, L / max(dd, 0.001)) * 0.8 + 0.2, 0.0, 1.0);
+            dl += lightCol[i].rgb * (lightCol[i].a * f * ndl);
+        }
+        if (debugView == 6) { gl_FragColor = vec4(dl, 1.0); return; }
+        // brightens what's dark (the texture is still there, just unlit); daylight is left alone
+        float dark = 1.0 - smoothstep(0.1, 0.6, luma(col));
+        col = col * (1.0 + dl * 5.0 * dark) + dl * 0.02;
+    }
+
+    // rim light: a soft outline where a block or creature stands in front of something far behind it
+    if (rim > 0.0 && !sky && !cloud) {
+        float z = -P.z;
+        float edge = 0.0;
+        for (int i = 0; i < 4; i++) {
+            vec2 o = (i == 0 ? vec2(1.0, 0.0) : i == 1 ? vec2(-1.0, 0.0) : i == 2 ? vec2(0.0, 1.0) : vec2(0.0, -1.0)) * texel * 2.0;
+            float dq = texture2D(depthTex, uv + o).r;
+            float zq = dq >= 0.99999 ? 1e4 : -viewPos(uv + o, dq).z;
+            edge = max(edge, clamp((zq - z) / (z * 0.2 + 0.6) - 0.2, 0.0, 1.0));
+        }
+        edge *= 1.0 - smoothstep(40.0, 90.0, z);
+        vec3 rimC = fogColor * 0.6 + lightColor * lightAmount * 0.5;
+        col += rimC * edge * rim * 0.35 * (0.4 + 0.6 * (1.0 - luma(col)));
     }
 
     if (haze > 0.0 && !sky && !cloud) {

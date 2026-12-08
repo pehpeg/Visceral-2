@@ -15,3 +15,14 @@ if (project.hasProperty('withRelictium')) {
         runtimeOnlyNonPublishable(modUtils.enableMixins("zone.rong:mixinbooter:10.6"))
     }
 }
+
+// And with Simplify (pehpeg/simplify, the render optimizer) on top of Relictium: its latest release jar,
+// downloaded by the workflow into libs/. Its coremod hands its mixins to MixinBooter.
+if (project.hasProperty('withSimplify')) {
+    dependencies {
+        runtimeOnlyNonPublishable(rfg.deobf(project.files('libs/simplify.jar')))
+    }
+    tasks.named('runClient').configure {
+        extraJvmArgs.add('-Dfml.coreMods.load=com.simplify.core.SimplifyLoadingPlugin')
+    }
+}

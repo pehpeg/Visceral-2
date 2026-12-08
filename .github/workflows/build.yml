@@ -81,7 +81,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        setup: [plain, relictium]
+        setup: [plain, relictium, simplify]
     runs-on: ubuntu-latest
     timeout-minutes: 40
     permissions:
@@ -112,12 +112,22 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y -qq xvfb x11-xserver-utils libgl1-mesa-dri libglu1-mesa mesa-utils > /dev/null
 
+      - name: Get Simplify's latest jar
+        if: matrix.setup == 'simplify'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p libs
+          gh release download latest -R pehpeg/simplify -p 'simplify-*.jar' -D /tmp/simplify --clobber
+          ls -la /tmp/simplify
+          cp "$(ls /tmp/simplify/*.jar | grep -vE -- '-(dev|sources)\.jar$' | head -1)" libs/simplify.jar
+
       - name: Run the in-game test
         env:
           LIBGL_ALWAYS_SOFTWARE: '1'
         run: |
           set +e
-          timeout 1800 xvfb-run -a -s "-screen 0 1280x720x24" ./gradlew runClient -PvesperTest $([ "${{ matrix.setup }}" = relictium ] && echo -PwithRelictium) --no-daemon -Porg.gradle.java.installations.fromEnv=JAVA_HOME_8_X64,JAVA_HOME_17_X64,JAVA_HOME_21_X64 > run.log 2>&1
+          timeout 1800 xvfb-run -a -s "-screen 0 1280x720x24" ./gradlew runClient -PvesperTest $([ "${{ matrix.setup }}" != plain ] && echo -PwithRelictium) $([ "${{ matrix.setup }}" = simplify ] && echo -PwithSimplify) --no-daemon -Porg.gradle.java.installations.fromEnv=JAVA_HOME_8_X64,JAVA_HOME_17_X64,JAVA_HOME_21_X64 > run.log 2>&1
           echo "exit code $?"
           grep -E '\.java:[0-9]+: error:' run.log | head -30 | sed -E 's#^.*/(src/[^:]+):([0-9]+): error: (.*)$#::error file=\1,line=\2::\3#'
           grep -h "\[autotest\]" run.log | sed 's/^.*\[autotest\] //' | head -60 | while IFS= read -r l; do echo "::notice title=autotest::$l"; done

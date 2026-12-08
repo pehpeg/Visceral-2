@@ -27,6 +27,7 @@ public class Vesper {
         MinecraftForge.EVENT_BUS.register(Keys.class);
         MinecraftForge.EVENT_BUS.register(VConfig.Sync.class);
         MinecraftForge.EVENT_BUS.register(Menu.class);
+        MinecraftForge.EVENT_BUS.register(Resolution.class);
         if (Boolean.getBoolean("vesper.autotest")) {
             try {
                 MinecraftForge.EVENT_BUS.register(Class.forName("com.vesper.AutoTest"));

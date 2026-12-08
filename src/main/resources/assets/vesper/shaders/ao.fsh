@@ -1,6 +1,8 @@
 #version 120
-// Ambient occlusion: how much nearby geometry hides each pixel from the open sky, from the depth image alone.
+// Ambient occlusion (alpha): how much nearby geometry hides each pixel from the open sky.
+// Indirect light (rgb): the color of that nearby geometry, bounced back onto this pixel.
 uniform sampler2D depthTex;
+uniform sampler2D sceneTex;   // for the light bouncing off what's nearby
 uniform mat4 invProj;
 uniform vec2 projScale;   // projection[0][0], projection[1][1]
 uniform float radius;     // blocks
@@ -21,7 +23,7 @@ vec3 viewPos(vec2 p) {
 void main() {
     vec2 c0 = snap(uv);
     float d = texture2D(depthTex, c0).r;
-    if (d >= 0.99999) { gl_FragColor = vec4(1.0); return; }
+    if (d >= 0.99999) { gl_FragColor = vec4(0.0, 0.0, 0.0, 1.0); return; }
     vec3 P = viewPos(c0);
     // the surface direction from the closer neighbour on each side (no seams at block edges)
     vec3 pr = viewPos(c0 + vec2(texel.x, 0.0)), pl = viewPos(c0 - vec2(texel.x, 0.0));
@@ -38,6 +40,7 @@ void main() {
     if (m > 0.12) r *= 0.12 / m;                        // very close: don't sample half the screen
     float r2 = radius * radius;
     float occ = 0.0;
+    vec3 bounce = vec3(0.0);
     float n = float(samples);
     for (int i = 0; i < 16; i++) {
         if (i >= samples) break;
@@ -45,14 +48,17 @@ void main() {
         float a = (fi + noise) * 2.3999632;            // golden angle spiral
         float s = sqrt((fi + 0.5) / n);
         vec2 o = vec2(cos(a), sin(a)) * r * s;
-        vec3 v = viewPos(c0 + o) - P;
+        vec2 q = c0 + o;
+        vec3 v = viewPos(q) - P;
         float vv = dot(v, v);
         // only geometry that really rises above the surface counts: the same flat wall never shades itself
         float c = max(dot(v, N) * inversesqrt(vv + 0.0001) - 0.18, 0.0) / 0.82;
         if (vv < 0.0004 + dist * dist * 0.000004) c = 0.0;
-        occ += c * max(1.0 - vv / r2, 0.0);
+        float w = c * max(1.0 - vv / r2, 0.0);
+        occ += w;
+        bounce += texture2D(sceneTex, snap(q)).rgb * w;
     }
     float ao = clamp(1.0 - 2.4 * occ / n, 0.0, 1.0);
     ao = mix(ao, 1.0, smoothstep(48.0, 80.0, dist));   // far away it's lost in the haze anyway
-    gl_FragColor = vec4(ao, ao, ao, 1.0);
+    gl_FragColor = vec4(min(bounce * 2.0 / n, vec3(1.0)), ao);
 }

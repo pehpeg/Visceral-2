@@ -35,8 +35,9 @@ public final class Post {
     private static boolean broken;          // something can't work on this machine: stay off
     public static String status = "starting";
     private static boolean loaded, warned;
-    private static Shader ao, bright, blur, shafts, composite;
-    private static Target scene, aoT, bloomA, bloomB, shaftT, shaftB;
+    private static Shader ao, bright, blur, shafts, composite, bloomDown, bloomUp;
+    private static Target scene, aoT, shaftT, shaftB;
+    private static Target[] bloomDownT = new Target[0], bloomUpT = new Target[0];
     private static int builtW = -1, builtH = -1, builtDepthFmt = -1;
     private static VConfig.Quality builtQuality;
     public static int depthFormat;
@@ -72,8 +73,10 @@ public final class Post {
         if (mc.gameSettings.anaglyph) { status = "off in 3D anaglyph mode"; return; }
         if (!net.minecraft.client.renderer.OpenGlHelper.isFramebufferEnabled()) { status = "off: turn on Use VBOs/FBOs (Video Settings > Framebuffers)"; return; }
         if (mc.world == null || mc.getRenderViewEntity() == null) return;
+        if (Compat.simplifyWireframe()) { status = "paused (Simplify wireframe)"; return; }
         try {
             if (!setup(mc)) return;
+            status = "on";
             frame(mc, e.getPartialTicks());
         } catch (Throwable t) {
             fail("error: " + t, t);
@@ -90,6 +93,8 @@ public final class Post {
             blur = Shader.load("blur", err);
             shafts = Shader.load("shafts", err);
             composite = Shader.load("composite", err);
+            bloomDown = Shader.load("bloom_down", err);
+            bloomUp = Shader.load("bloom_up", err);
             loaded = true;
             if (err.length() > 0) {
                 deleteShaders();
@@ -124,11 +129,20 @@ public final class Post {
             if (!scene.addDepth(Gl.DEPTH_COMPONENT24)) { fail("off: no depth texture on this driver", null); scene = null; return; }
         }
         aoT = new Target((int) (w * aoScale), (int) (h * aoScale), true);
-        bloomA = new Target(w / 4, h / 4, true);
-        bloomB = new Target(w / 4, h / 4, true);
+        // the bloom chain: half size, then halved again per level (wider and softer the deeper it goes)
+        int levels = q == VConfig.Quality.LOW ? 4 : q == VConfig.Quality.MEDIUM ? 5 : 6;
+        bloomDownT = new Target[levels];
+        bloomUpT = new Target[levels - 1];
+        for (int i = 0; i < levels; i++) {
+            bloomDownT[i] = new Target(w >> (i + 1), h >> (i + 1), true);
+            if (i < levels - 1) bloomUpT[i] = new Target(w >> (i + 1), h >> (i + 1), true);
+        }
         shaftT = new Target(w / shaftDiv, h / shaftDiv, true);
         shaftB = new Target(w / shaftDiv, h / shaftDiv, true);
-        for (Target t : new Target[]{aoT, bloomA, bloomB, shaftT, shaftB}) if (!t.complete()) { fail("off: framebuffer incomplete", null); deleteTargets(); return; }
+        java.util.List<Target> all = new java.util.ArrayList<>(java.util.Arrays.asList(aoT, shaftT, shaftB));
+        all.addAll(java.util.Arrays.asList(bloomDownT));
+        all.addAll(java.util.Arrays.asList(bloomUpT));
+        for (Target t : all) if (!t.complete()) { fail("off: framebuffer incomplete", null); deleteTargets(); return; }
         builtW = w; builtH = h; builtQuality = q; builtDepthFmt = depthFmt;
         status = "on";
     }
@@ -193,6 +207,12 @@ public final class Post {
         VConfig.Quality q = VConfig.quality;
         boolean doAo = VConfig.ambientOcclusion && VConfig.aoStrength > 0;
         boolean doBloom = VConfig.bloom && VConfig.bloomStrength > 0;
+        boolean doIndirect = VConfig.indirectLight && VConfig.indirectStrength > 0;
+        // the moving lights, from the camera entity's feet (where the world is drawn from)
+        double fx = cam.lastTickPosX + (cam.posX - cam.lastTickPosX) * pt;
+        double fy = cam.lastTickPosY + (cam.posY - cam.lastTickPosY) * pt;
+        double fz = cam.lastTickPosZ + (cam.posZ - cam.lastTickPosZ) * pt;
+        Lights.collect(mc, pt, fx, fy, fz);
         boolean doShafts = shaftAmount > 0.002f;
 
         // ---------------------------------------------------------- GL state we touch
@@ -240,12 +260,14 @@ public final class Post {
             }
             float tx = 1f / w, ty = 1f / h;
 
-            // 2. ambient occlusion
-            if (doAo) {
+            // 2. ambient occlusion and bounced light
+            if (doAo || doIndirect) {
                 target(aoT);
                 ao.use();
                 bind(0, scene.depth);
+                bind(1, scene.color);
                 ao.i("depthTex", 0);
+                ao.i("sceneTex", 1);
                 ao.mat("invProj", invProj);
                 ao.f("projScale", proj[0], proj[5]);
                 ao.f("radius", (float) VConfig.aoRadius);
@@ -254,9 +276,9 @@ public final class Post {
                 quad();
             }
 
-            // 3. bloom: bright parts, blurred twice
+            // 3. bloom: the bright parts, down a chain of ever smaller images and back up
             if (doBloom) {
-                target(bloomA);
+                target(bloomDownT[0]);
                 bright.use();
                 bind(0, scene.color);
                 bind(1, scene.depth);
@@ -265,17 +287,23 @@ public final class Post {
                 bright.f("texel", tx, ty);
                 bright.f("threshold", (float) VConfig.bloomThreshold);
                 quad();
-                int passes = q == VConfig.Quality.HIGH ? 3 : q == VConfig.Quality.MEDIUM ? 2 : 1;
-                blur.use();
-                blur.i("tex", 0);
-                for (int p = 0; p < passes; p++) {
-                    target(bloomB);
-                    bind(0, bloomA.color);
-                    blur.f("dir", (1.2f + p) / bloomA.w, 0);
+                bloomDown.use();
+                bloomDown.i("tex", 0);
+                for (int i = 1; i < bloomDownT.length; i++) {
+                    target(bloomDownT[i]);
+                    bind(0, bloomDownT[i - 1].color);
+                    bloomDown.f("texel", 1f / bloomDownT[i - 1].w, 1f / bloomDownT[i - 1].h);
                     quad();
-                    target(bloomA);
-                    bind(0, bloomB.color);
-                    blur.f("dir", 0, (1.2f + p) / bloomA.h);
+                }
+                bloomUp.use();
+                bloomUp.i("cur", 0);
+                bloomUp.i("low", 1);
+                for (int i = bloomUpT.length - 1; i >= 0; i--) {
+                    Target low = i == bloomUpT.length - 1 ? bloomDownT[i + 1] : bloomUpT[i + 1];
+                    target(bloomUpT[i]);
+                    bind(0, bloomDownT[i].color);
+                    bind(1, low.color);
+                    bloomUp.f("lowTexel", 1f / low.w, 1f / low.h);
                     quad();
                 }
             }
@@ -311,7 +339,7 @@ public final class Post {
             bind(0, scene.color);
             bind(1, scene.depth);
             bind(2, aoT.color);
-            bind(3, bloomA.color);
+            bind(3, bloomUpT.length > 0 ? bloomUpT[0].color : bloomDownT[0].color);
             bind(4, shaftT.color);
             composite.i("sceneTex", 0);
             composite.i("depthTex", 1);
@@ -328,7 +356,13 @@ public final class Post {
             boolean grade = VConfig.colorGrading;
             if (!grade) g = VConfig.NEUTRAL;
             composite.f("useAo", doAo ? (float) VConfig.aoStrength : 0);
-            composite.f("bloomStrength", doBloom ? (float) VConfig.bloomStrength : 0);
+            if (!doAo && doIndirect) composite.f("useAo", 0.0001f);
+            composite.f("bloomStrength", doBloom ? (float) VConfig.bloomStrength / bloomDownT.length * 1.6f : 0);
+            composite.f("indirect", doIndirect ? (float) VConfig.indirectStrength : 0);
+            composite.f("rim", VConfig.rimLight ? (float) VConfig.rimStrength : 0);
+            composite.i("lightCount", Lights.count);
+            composite.arr4("lightPos", Lights.POS, Lights.count);
+            composite.arr4("lightCol", Lights.COL, Lights.count);
             composite.f("shaftStrength", doShafts ? shaftAmount : 0);
             composite.f("haze", VConfig.atmosphere && surface && !submerged ? (float) VConfig.hazeDensity * (1f + rain) * (1f + g[10]) : 0);
             composite.f("camY", (float) camY);
@@ -402,13 +436,17 @@ public final class Post {
     }
 
     private static void deleteShaders() {
-        for (Shader s : new Shader[]{ao, bright, blur, shafts, composite}) if (s != null) s.delete();
-        ao = bright = blur = shafts = composite = null;
+        for (Shader s : new Shader[]{ao, bright, blur, shafts, composite, bloomDown, bloomUp}) if (s != null) s.delete();
+        ao = bright = blur = shafts = composite = bloomDown = bloomUp = null;
     }
 
     private static void deleteTargets() {
-        for (Target t : new Target[]{scene, aoT, bloomA, bloomB, shaftT, shaftB}) if (t != null) t.delete();
-        scene = aoT = bloomA = bloomB = shaftT = shaftB = null;
+        for (Target t : new Target[]{scene, aoT, shaftT, shaftB}) if (t != null) t.delete();
+        for (Target t : bloomDownT) if (t != null) t.delete();
+        for (Target t : bloomUpT) if (t != null) t.delete();
+        bloomDownT = new Target[0];
+        bloomUpT = new Target[0];
+        scene = aoT = shaftT = shaftB = null;
         builtW = -1;
     }
 
@@ -422,9 +460,11 @@ public final class Post {
         if (VConfig.enabled && !broken && "on".equals(status)) {
             b.append(", ").append(VConfig.quality);
             if (TIMER.avg >= 0) b.append(String.format(", %.2f ms/frame", TIMER.avg));
+            if (VConfig.dynamicLights) b.append(", ").append(Lights.count).append(" moving lights");
         }
         e.getRight().add("");
         e.getRight().add(b.toString());
-        if (scene != null) e.getRight().add("Vesper depth: " + Gl.name(depthFormat) + (blitDepth ? " (blit)" : " (copy)"));
+        if (scene != null) e.getRight().add("Vesper depth: " + Gl.name(depthFormat) + (blitDepth ? " (blit)" : " (copy)")
+                + (Compat.relictiumLoaded() ? ", Relictium" : "") + (Compat.simplifyLoaded() ? ", Simplify" : ""));
     }
 }

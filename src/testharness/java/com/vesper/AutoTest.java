@@ -96,7 +96,7 @@ public class AutoTest {
         Minecraft mc = Minecraft.getMinecraft();
         mc.gameSettings.hideGUI = true;
         note("GL: " + GL11.glGetString(GL11.GL_VERSION) + " | " + GL11.glGetString(GL11.GL_RENDERER));
-        note("Relictium (vintagium) loaded: " + Loader.isModLoaded("vintagium"));
+        note("Relictium (vintagium) loaded: " + Loader.isModLoaded("vintagium") + " | Simplify loaded: " + Loader.isModLoaded("simplify"));
         cmd("gamerule doDaylightCycle false");
         cmd("gamerule doWeatherCycle false");
         cmd("gamerule doMobSpawning false");
@@ -131,6 +131,22 @@ public class AutoTest {
             for (int x = 2; x < 5; x++) for (int z = 7; z < 10; z++) w.setBlockState(top.add(x, -1, z), Blocks.WATER.getDefaultState());
         });
 
+        // a roofed room for the moving lights (dark even at noon)
+        server(() -> {
+            WorldServer w = Minecraft.getMinecraft().getIntegratedServer().getWorld(0);
+            BlockPos o = base.add(-2, 0, 16);
+            for (int x = 0; x < 11; x++)
+                for (int z = 0; z < 11; z++)
+                    for (int y = -1; y < 6; y++) {
+                        boolean shell = x == 0 || z == 0 || x == 10 || z == 10 || y == -1 || y == 5;
+                        w.setBlockState(o.add(x, y, z), shell ? (y == -1 ? Blocks.PLANKS.getDefaultState() : Blocks.STONEBRICK.getDefaultState()) : Blocks.AIR.getDefaultState());
+                    }
+            w.setBlockState(o.add(3, 0, 7), Blocks.CRAFTING_TABLE.getDefaultState());
+            w.setBlockState(o.add(6, 0, 8), Blocks.WOOL.getStateFromMeta(14));
+            w.setBlockState(o.add(7, 0, 8), Blocks.WOOL.getStateFromMeta(14));
+            w.setBlockState(o.add(7, 1, 8), Blocks.WOOL.getStateFromMeta(14));
+        });
+
         int t = 40;
         // scene: time, where, look
         t = scene(t, "1_morning_sun", 1000, 7, 3, 7, -90, -20);
@@ -139,6 +155,38 @@ public class AutoTest {
         t = scene(t, "4_sunset", 12100, 7, 6, 7, 90, -6);
         t = scene(t, "5_night_lights", 18000, 8, 3, 1, 10, 30);
         t = scene(t, "6_trees_against_sun", 1500, 7, 11, 7, -90, -4);
+
+        // moving lights in the dark room: torch in hand, a dropped glowstone, a burning zombie
+        at(t, () -> {
+            cmd("time set 18000");
+            place(3, 1.2, 18.5, 0, 22);
+            server(() -> {
+                EntityPlayerMP p = Minecraft.getMinecraft().getIntegratedServer().getPlayerList().getPlayers().get(0);
+                p.setHeldItem(net.minecraft.util.EnumHand.MAIN_HAND, new net.minecraft.item.ItemStack(Blocks.TORCH));
+                WorldServer w = (WorldServer) p.world;
+                net.minecraft.entity.item.EntityItem gl = new net.minecraft.entity.item.EntityItem(w, base.getX() + 1.5, base.getY() + 0.2, base.getZ() + 23.5,
+                        new net.minecraft.item.ItemStack(Blocks.GLOWSTONE));
+                gl.setInfinitePickupDelay();
+                w.spawnEntity(gl);
+                net.minecraft.entity.monster.EntityZombie z = new net.minecraft.entity.monster.EntityZombie(w);
+                z.setPosition(base.getX() + 5.5, base.getY(), base.getZ() + 24.5);
+                z.setNoAI(true);
+                z.setFire(1000);
+                z.setEntityInvulnerable(true);
+                w.spawnEntity(z);
+            });
+        });
+        at(t + 60, () -> { VConfig.enabled = false; shot("7_moving_lights_a_off"); });
+        at(t + 64, () -> VConfig.enabled = true);
+        at(t + 70, () -> { shot("7_moving_lights_b_on"); note("moving lights found: " + Lights.count); });
+        at(t + 72, () -> Post.debugView = 6);
+        at(t + 76, () -> shot("debug_6_lights"));
+        at(t + 78, () -> Post.debugView = 5);
+        at(t + 82, () -> shot("debug_5_bounce"));
+        at(t + 84, () -> { Post.debugView = 0;
+            server(() -> Minecraft.getMinecraft().getIntegratedServer().getPlayerList().getPlayers().get(0)
+                    .setHeldItem(net.minecraft.util.EnumHand.MAIN_HAND, net.minecraft.item.ItemStack.EMPTY)); });
+        t += 90;
 
         // what the effects see, for finding artifacts
         at(t, () -> { cmd("time set 6000"); place(5, 2.2, 5, 135, 25); });
@@ -194,7 +242,10 @@ public class AutoTest {
             mc.displayGuiScreen(GuiFactory.screen(mc.currentScreen));
         });
         at(t + 38, () -> { shot("9_settings"); note("settings screen: " + (mc.currentScreen == null ? "none" : mc.currentScreen.getClass().getSimpleName())); });
-        at(t + 44, () -> { keepScreen = false; mc.displayGuiScreen(null); });
+        at(t + 40, () -> mc.displayGuiScreen(new GuiResolution(null)));
+        at(t + 43, () -> { shot("9_resolution"); note("display modes listed: " + Resolution.modes().size() + " " + Resolution.modes().keySet()); });
+        at(t + 46, () -> { keepScreen = false; mc.displayGuiScreen(null); });
+        at(t + 48, () -> note("resolution button on the pause menu checked with the menu: see 9_pause_menu"));
         at(t + 50, () -> note("frames with effects: " + Post.frames + " | final status: " + Post.status));
         at(t + 52, AutoTest::finish);
     }

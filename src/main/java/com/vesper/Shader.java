@@ -90,6 +90,15 @@ final class Shader {
 
     void f(String n, float a, float b, float c, float d) { int l = u(n); if (l >= 0) GL20.glUniform4f(l, a, b, c, d); }
 
+    void arr4(String n, float[] v, int count) {
+        int l = u(n);
+        if (l < 0 || count <= 0) return;
+        FloatBuffer b = BufferUtils.createFloatBuffer(count * 4);
+        b.put(v, 0, count * 4);
+        b.flip();
+        GL20.glUniform4(l, b);
+    }
+
     void mat(String n, float[] m) {
         int l = u(n);
         if (l < 0) return;
