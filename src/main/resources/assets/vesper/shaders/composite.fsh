@@ -87,17 +87,20 @@ void main() {
 
     if (bloomStrength > 0.0) {
         vec3 b = texture2D(bloomTex, uv).rgb;
-        col += b * bloomStrength * (1.0 - col * 0.5);
+        b *= mix(vec3(1.0), vec3(1.25, 0.95, 0.7), mist);          // firelight glows warmer in the gloom
+        col += b * bloomStrength * (1.0 + mist * 0.6) * (1.0 - col * 0.5) * (1.0 - skyW * 0.8);
     }
 
     if (shaftStrength > 0.0) {
-        col += texture2D(shaftTex, uv).r * lightColor * shaftStrength * (1.0 - luma(col) * 0.75);
+        col += texture2D(shaftTex, uv).r * lightColor * shaftStrength * (1.0 - luma(col) * 0.75) * (1.0 - skyW * mist * 0.8);
     }
 
     // color grade
     col *= grade.x;
     float l = luma(col);
-    col = mix(vec3(l), col, grade.z);
+    // fire, lava and glowstone keep their color while everything else goes grey
+    float fire = smoothstep(0.45, 0.85, max(col.r, col.g)) * clamp((col.r - col.b) * 2.5, 0.0, 1.0) * (1.0 - skyW);
+    col = mix(vec3(l), col, mix(grade.z, 1.15, fire));
     // vivid greens (grass, leaves) are what make it look like plain Minecraft: turn them olive and grey
     if (greenMute > 0.0) {
         float green = clamp((col.g - max(col.r, col.b)) * 5.0, 0.0, 1.0);
