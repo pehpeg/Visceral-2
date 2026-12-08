@@ -154,10 +154,10 @@ public class AutoTest {
             at(t + 100 + v * 6 + 4, () -> shot("debug_" + view + "_floor"));
         }
         at(t + 112, () -> { cmd("time set 1000"); place(7, 3, 7, -90, -20); });
-        at(t + 124, () -> Post.debugView = 4);
-        at(t + 128, () -> { shot("debug_4_clouds"); note("camera y " + Minecraft.getMinecraft().player.posY + ", cloud height " + Minecraft.getMinecraft().world.provider.getCloudHeight()); });
-        at(t + 130, () -> Post.debugView = 0);
-        t += 134;
+        at(t + 150, () -> Post.debugView = 4);
+        at(t + 154, () -> { shot("debug_4_clouds"); note("camera y " + Minecraft.getMinecraft().player.posY + ", cloud height " + Minecraft.getMinecraft().world.provider.getCloudHeight()); });
+        at(t + 158, () -> Post.debugView = 0);
+        t += 162;
 
         // cost of each quality, measured in the noon landscape
         at(t, () -> { cmd("time set 6000"); place(7, 30, 7, 0, 12); });

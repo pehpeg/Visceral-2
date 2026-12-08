@@ -52,7 +52,7 @@ void main() {
     bool cloud = false;
     if (!sky) {
         float sat = max(col.r, max(col.g, col.b)) - min(col.r, min(col.g, col.b));
-        cloud = worldY > cloudY - 1.0 && worldY < cloudY + 5.5 && sat < 0.35;
+        cloud = worldY > cloudY - 4.0 && worldY < cloudY + 9.0 && sat < 0.5;
     }
     if (debugView == 4) { gl_FragColor = vec4(cloud ? 1.0 : 0.0, fract(worldY / 16.0), sky ? 1.0 : 0.0, 1.0); return; }
 
