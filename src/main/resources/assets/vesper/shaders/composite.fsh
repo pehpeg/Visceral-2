@@ -34,6 +34,11 @@ uniform int debugView;
 uniform vec4 lightPos[16];    // dynamic lights: position from the camera entity's feet, reach
 uniform vec4 lightCol[16];    // color, strength
 uniform int lightCount;
+uniform sampler2D volTex;     // the world's light around the camera: r block, g sky, b solid (32-block cube, wrapping)
+uniform sampler2D lightmapTex;// Minecraft's lightmap: block level across, sky level down
+uniform int volReady;
+uniform vec3 feetMod;         // the camera entity's feet, modulo 32 (where the cube's wrap starts)
+uniform float lightTint;
 uniform float indirect;       // bounce light strength
 uniform float rim;            // rim light strength        // 0 off, 1 ambient occlusion, 2 depth contours, 3 raw ambient occlusion
 varying vec2 uv;
@@ -44,6 +49,15 @@ vec3 viewPos(vec2 p, float d) {
 }
 
 float luma(vec3 c) { return dot(c, vec3(0.2126, 0.7152, 0.0722)); }
+
+vec4 vol(vec3 cell) {
+    vec3 c = mod(cell, 32.0);
+    return texture2D(volTex, vec2((c.x + 0.5) / 32.0, (c.z * 32.0 + c.y + 0.5) / 1024.0));
+}
+
+vec3 lightmap(float block, float sky) {
+    return texture2D(lightmapTex, vec2((clamp(block, 0.0, 15.0) + 0.5) / 16.0, (clamp(sky, 0.0, 15.0) + 0.5) / 16.0)).rgb;
+}
 
 // in the cloud layer, read with the clouds' own depth range
 bool cloudAt(vec2 p) {
@@ -122,31 +136,63 @@ void main() {
         if (dot(N, P) > 0.0) N = -N;
         vec3 Nw = mat3(invView) * N;
         vec3 R = (invView * vec4(P, 1.0)).xyz;      // from the camera entity's feet, like the lights
-        vec3 dl = vec3(0.0);
-        for (int i = 0; i < 16; i++) {
-            if (i >= lightCount) break;
-            vec3 L = lightPos[i].xyz - R;
-            float dd = length(L);
-            float reach = lightPos[i].w;
-            if (dd >= reach) continue;
-            float f = 1.0 - dd / reach;
-            f *= f;
-            float ndl = clamp(dot(Nw, L / max(dd, 0.001)) * 0.8 + 0.2, 0.0, 1.0);
-            dl += lightCol[i].rgb * (lightCol[i].a * f * ndl);
+        vec3 F = R + Nw * 0.5;                       // the air just in front of the surface (what lights a face)
+        bool exact = volReady > 0 && max(abs(F.x), max(abs(F.y), abs(F.z))) < 14.5;
+        if (exact) {
+            // exactly as if each light were a placed block: its level, one less per block (counted like light
+            // spreads, along the axes), less again through solid blocks; then Minecraft's own lightmap
+            vec3 wp = F + feetMod;
+            vec4 here = vol(floor(wp));
+            float b = here.r * 15.0, s = here.g * 15.0;
+            float dyn = 0.0;
+            vec3 tint = vec3(1.0);
+            for (int i = 0; i < 16; i++) {
+                if (i >= lightCount) break;
+                vec3 lp = lightPos[i].xyz + feetMod;
+                vec3 dv = abs(floor(lp) + 0.5 - wp);
+                float lvl = lightPos[i].w - (dv.x + dv.y + dv.z);
+                if (lvl <= max(dyn, b)) continue;
+                // walls in the way: light has to go around them, which costs it a few levels per wall
+                if (i < 4) {
+                    vec3 seg = lp - wp;
+                    float n = min(ceil(length(seg)), 15.0);
+                    for (int k = 1; k < 15; k++) {
+                        if (float(k) >= n) break;
+                        if (vol(floor(wp + seg * (float(k) / n))).b > 0.5) lvl -= 3.0;
+                    }
+                }
+                if (lvl > dyn) { dyn = lvl; tint = lightCol[i].rgb; }
+            }
+            if (debugView == 6) { gl_FragColor = vec4(vec3(max(dyn, b) / 15.0), 1.0); return; }
+            if (dyn > b + 0.01) {
+                vec3 before = lightmap(b, s);
+                vec3 after = lightmap(dyn, s);
+                vec3 ratio = min(after / max(before, vec3(0.03)), vec3(16.0));
+                ratio *= mix(vec3(1.0), tint / max(tint.r, max(tint.g, tint.b)) * 1.15, lightTint * 0.6);
+                col *= ratio;
+            }
+        } else {
+            // farther than the light cube reaches: an estimate from the surroundings' brightness
+            vec3 dl = vec3(0.0);
+            for (int i = 0; i < 16; i++) {
+                if (i >= lightCount) break;
+                vec3 L = lightPos[i].xyz - R;
+                float dd = length(L);
+                float reach = lightPos[i].w * 0.62;
+                if (dd >= reach) continue;
+                float f = 1.0 - dd / reach;
+                f *= f;
+                float ndl = clamp(dot(Nw, L / max(dd, 0.001)) * 0.8 + 0.2, 0.0, 1.0);
+                dl += lightCol[i].rgb * (lightCol[i].a * f * ndl);
+            }
+            vec2 o = texel * 7.0;
+            float around = (luma(texture2D(sceneTex, uv).rgb) + luma(texture2D(sceneTex, uv + o).rgb) + luma(texture2D(sceneTex, uv - o).rgb)
+                    + luma(texture2D(sceneTex, uv + vec2(o.x, -o.y)).rgb) + luma(texture2D(sceneTex, uv + vec2(-o.x, o.y)).rgb)) * 0.2;
+            float L = min(max(dl.r, max(dl.g, dl.b)), 1.0);
+            float target = around + L * 0.5 * (1.0 - around);
+            float scale = clamp(target / max(around, 0.015), 1.0, 14.0);
+            col *= scale;
         }
-        if (debugView == 6) { gl_FragColor = vec4(dl, 1.0); return; }
-        // brighten by one factor per area (from the surroundings' average brightness, not each pixel's own), so the
-        // texture keeps its detail and color the way a block next to a torch does. Already lit places barely change.
-        vec2 o = texel * 7.0;
-        vec3 o0 = texture2D(sceneTex, uv).rgb;
-        float around = (luma(o0) + luma(texture2D(sceneTex, uv + o).rgb) + luma(texture2D(sceneTex, uv - o).rgb)
-                + luma(texture2D(sceneTex, uv + vec2(o.x, -o.y)).rgb) + luma(texture2D(sceneTex, uv + vec2(-o.x, o.y)).rgb)) * 0.2;
-        // the area is brought up toward a brightness set by the light, never past it: no washed-out walls
-        float L = min(max(dl.r, max(dl.g, dl.b)), 1.0);
-        float target = around + L * 0.5 * (1.0 - around);
-        float scale = clamp(target / max(around, 0.015), 1.0, 14.0);
-        vec3 tint = L > 0.001 ? mix(vec3(1.0), dl / max(dl.r, max(dl.g, dl.b)), 0.55) : vec3(1.0);
-        col *= scale * mix(vec3(1.0), tint, clamp((scale - 1.0) * 0.5, 0.0, 1.0));
     }
 
     // rim light: a soft outline where a block or creature stands in front of something far behind it

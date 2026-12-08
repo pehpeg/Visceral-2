@@ -193,6 +193,24 @@ public class AutoTest {
                     .setHeldItem(net.minecraft.util.EnumHand.MAIN_HAND, net.minecraft.item.ItemStack.EMPTY)); });
         t += 130;
 
+        // the same torch placed, then held: they should light the room the same
+        at(t, () -> { cmd("kill @e[type=zombie]"); cmd("kill @e[type=item]"); });
+        at(t + 4, () -> server(() -> Minecraft.getMinecraft().getIntegratedServer().getWorld(0).setBlockState(base.add(3, 2, 18), Blocks.TORCH.getDefaultState(), 2)));
+        at(t + 6, () -> VConfig.dynamicLights = false);
+        at(t + 50, () -> shot("8_torch_placed"));
+        at(t + 60, () -> {
+            server(() -> {
+                Minecraft.getMinecraft().getIntegratedServer().getWorld(0).setBlockState(base.add(3, 2, 18), Blocks.AIR.getDefaultState(), 2);
+                Minecraft.getMinecraft().getIntegratedServer().getPlayerList().getPlayers().get(0)
+                        .setHeldItem(net.minecraft.util.EnumHand.MAIN_HAND, new net.minecraft.item.ItemStack(Blocks.TORCH));
+            });
+            VConfig.dynamicLights = true;
+        });
+        at(t + 110, () -> { shot("8_torch_held"); note("held torch: lights " + Lights.count + ", exact (light cube) " + LightVolume.ready()); });
+        at(t + 116, () -> server(() -> Minecraft.getMinecraft().getIntegratedServer().getPlayerList().getPlayers().get(0)
+                .setHeldItem(net.minecraft.util.EnumHand.MAIN_HAND, net.minecraft.item.ItemStack.EMPTY)));
+        t += 120;
+
         // what the effects see, for finding artifacts
         at(t, () -> { cmd("time set 6000"); place(5, 2.2, 5, 135, 25); });
         for (int v = 1; v <= 3; v++) {

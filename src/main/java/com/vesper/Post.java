@@ -54,7 +54,7 @@ public final class Post {
     static final float[] proj = new float[16], view = new float[16];
     private static final float[] invProj = new float[16], invView = new float[16];
     private static final float[] cloudProj = new float[16], invCloudProj = new float[16];
-    private static final int[] savedTex = new int[5];
+    private static final int[] savedTex = new int[7];
 
     static void reload() {
         if (!loaded) return;     // compiled on first use
@@ -237,6 +237,13 @@ public final class Post {
             GL11.glColorMask(true, true, true, true);
             GL11.glPolygonMode(GL11.GL_FRONT_AND_BACK, GL11.GL_FILL);
 
+            // 0. the world's light levels around the camera (for held lights that match placed ones)
+            boolean volume = VConfig.dynamicLights && Lights.count > 0;
+            if (volume) {
+                GL13.glActiveTexture(GL13.GL_TEXTURE5);
+                LightVolume.update(mc.world, fx, fy, fz);
+            }
+
             // 1. copy the world image and its depth
             Gl.bind(Gl.READ_FRAMEBUFFER, main.framebufferObject);
             Gl.bind(Gl.DRAW_FRAMEBUFFER, scene.fbo);
@@ -363,6 +370,21 @@ public final class Post {
             composite.i("lightCount", Lights.count);
             composite.arr4("lightPos", Lights.POS, Lights.count);
             composite.arr4("lightCol", Lights.COL, Lights.count);
+            int lightmap = lightmapTexture(mc);
+            boolean exact = volume && LightVolume.ready() && lightmap != 0;
+            if (exact) {
+                bind(5, LightVolume.tex);
+                bind(6, lightmap);
+                GL11.glTexParameteri(GL11.GL_TEXTURE_2D, GL11.GL_TEXTURE_MIN_FILTER, GL11.GL_LINEAR);
+                GL11.glTexParameteri(GL11.GL_TEXTURE_2D, GL11.GL_TEXTURE_MAG_FILTER, GL11.GL_LINEAR);
+            }
+            composite.i("volTex", 5);
+            composite.i("lightmapTex", 6);
+            composite.i("volReady", exact ? 1 : 0);
+            composite.f("feetMod", (float) Math.floorMod((long) Math.floor(fx), LightVolume.N) + (float) (fx - Math.floor(fx)),
+                    (float) Math.floorMod((long) Math.floor(fy), LightVolume.N) + (float) (fy - Math.floor(fy)),
+                    (float) Math.floorMod((long) Math.floor(fz), LightVolume.N) + (float) (fz - Math.floor(fz)));
+            composite.f("lightTint", VConfig.coloredDynamicLights ? 1f : 0f);
             composite.f("shaftStrength", doShafts ? shaftAmount : 0);
             composite.f("haze", VConfig.atmosphere && surface && !submerged ? (float) VConfig.hazeDensity * (1f + rain) * (1f + g[10]) : 0);
             composite.f("camY", (float) camY);
@@ -399,6 +421,21 @@ public final class Post {
             if (++errorFrames > 30) fail("off: OpenGL error 0x" + Integer.toHexString(err), null);
             else if (errorFrames == 1) Vesper.LOG.warn("Vesper: OpenGL error 0x{} during the effects", Integer.toHexString(err));
         } else errorFrames = 0;
+    }
+
+    private static java.lang.reflect.Field lightmapField;
+
+    /** Minecraft's lightmap (light level -> brightness and color, with gamma, night vision and torch flicker). */
+    private static int lightmapTexture(Minecraft mc) {
+        try {
+            if (lightmapField == null) {
+                lightmapField = net.minecraftforge.fml.relauncher.ReflectionHelper.findField(net.minecraft.client.renderer.EntityRenderer.class, "lightmapTexture", "field_78513_d");
+            }
+            net.minecraft.client.renderer.texture.DynamicTexture t = (net.minecraft.client.renderer.texture.DynamicTexture) lightmapField.get(mc.entityRenderer);
+            return t == null ? 0 : t.getGlTextureId();
+        } catch (Throwable e) {
+            return 0;
+        }
     }
 
     private static void target(Target t) {
@@ -442,6 +479,7 @@ public final class Post {
 
     private static void deleteTargets() {
         for (Target t : new Target[]{scene, aoT, shaftT, shaftB}) if (t != null) t.delete();
+        LightVolume.reset();
         for (Target t : bloomDownT) if (t != null) t.delete();
         for (Target t : bloomUpT) if (t != null) t.delete();
         bloomDownT = new Target[0];

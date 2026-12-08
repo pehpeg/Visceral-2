@@ -49,8 +49,11 @@ public class VConfig {
     @Config.Comment("Moving light: a torch (or any light block) in a hand, dropped light items, burning mobs, fireballs, blazes.\n"
             + "Done in the shader, so no chunk is ever rebuilt for it.")
     public static boolean dynamicLights = true;
-    @Config.RangeDouble(min = 0, max = 3)
+    @Config.Comment("1 = as bright as the same item placed as a block.")
+    @Config.RangeDouble(min = 0, max = 1.5)
     public static double dynamicLightStrength = 1.0;
+    @Config.Comment("Tint held lights with the item's color (blue for sea lanterns, red for redstone...). Off: exactly like a placed block.")
+    public static boolean coloredDynamicLights = false;
     @Config.Comment("How far away (blocks) a light source is still considered.")
     @Config.RangeDouble(min = 8, max = 96)
     public static double dynamicLightRange = 40;

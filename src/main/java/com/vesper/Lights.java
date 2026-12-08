@@ -28,7 +28,7 @@ import java.util.Map;
 final class Lights {
 
     static final int MAX = 16;
-    /** per light: x, y, z (relative to the camera entity's feet), radius; then r, g, b, strength */
+    /** per light: x, y, z (relative to the camera entity's feet), light level; then r, g, b, strength */
     static final float[] POS = new float[MAX * 4], COL = new float[MAX * 4];
     static int count;
 
@@ -166,7 +166,7 @@ final class Lights {
             // a gentle flicker for flames
             float flick = l.r > l.b * 1.5f ? 0.93f + 0.07f * (float) Math.sin(t * 0.017 + i * 1.7) * (float) Math.sin(t * 0.0071 + i) : 1f;
             POS[i] = (float) l.x; POS[i + 1] = (float) l.y; POS[i + 2] = (float) l.z;
-            POS[i + 3] = l.level * 0.62f;                       // reach in blocks
+            POS[i + 3] = Math.min(15f, l.level * (float) VConfig.dynamicLightStrength);   // light level, like a placed block
             COL[i] = l.r; COL[i + 1] = l.g; COL[i + 2] = l.b;
             COL[i + 3] = l.level / 15f * flick * (float) VConfig.dynamicLightStrength;
             count++;
