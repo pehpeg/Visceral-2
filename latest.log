@@ -1,0 +1,847 @@
+[00:14:01] [main/INFO] [GradleStart]: userProperties: {}
+[00:14:01] [main/INFO] [GradleStart]: assetsDir: /home/runner/.gradle/caches/retro_futura_gradle/assets
+[00:14:01] [main/INFO] [GradleStart]: assetIndex: 1.12.2
+[00:14:01] [main/INFO] [GradleStart]: version: FML_DEV
+[00:14:01] [main/INFO] [GradleStart]: username: Developer
+[00:14:01] [main/INFO] [GradleStart]: Extra: [--gameDir, /home/runner/work/Visceral-2/Visceral-2/run, --uuid, 31c4910d-9b69-4725-8969-9ed53ac8a7dc, --width, 1280, --height, 720]
+[00:14:01] [main/INFO] [GradleStart]: Found and added coremod: com.visceral2.core.VisceralCore
+[00:14:01] [main/INFO] [GradleStart]: Running with arguments: [--userProperties, {}, --assetsDir, /home/runner/.gradle/caches/retro_futura_gradle/assets, --assetIndex, 1.12.2, --accessToken{REDACTED}, --version, FML_DEV, --username, Developer, --tweakClass, net.minecraftforge.fml.common.launcher.FMLTweaker, --gameDir, /home/runner/work/Visceral-2/Visceral-2/run, --uuid, 31c4910d-9b69-4725-8969-9ed53ac8a7dc, --width, 1280, --height, 720, --tweakClass, net.minecraftforge.gradle.tweakers.CoremodTweaker]
+[00:14:01] [main/INFO] [LaunchWrapper]: Loading tweak class name net.minecraftforge.fml.common.launcher.FMLTweaker
+[00:14:01] [main/INFO] [LaunchWrapper]: Using primary tweak class name net.minecraftforge.fml.common.launcher.FMLTweaker
+[00:14:01] [main/INFO] [LaunchWrapper]: Loading tweak class name net.minecraftforge.gradle.tweakers.CoremodTweaker
+[00:14:01] [main/INFO] [LaunchWrapper]: Calling tweak class net.minecraftforge.fml.common.launcher.FMLTweaker
+[00:14:01] [main/INFO] [FML]: Forge Mod Loader version 14.23.5.2847 for Minecraft 1.12.2 loading
+[00:14:01] [main/INFO] [FML]: Java is OpenJDK 64-Bit Server VM, version 1.8.0_514, running on Linux:amd64:7.0.0-1020-azure, installed at /opt/hostedtoolcache/Java_Zulu_jdk/8.0.514-1/x64/jre
+[00:14:01] [main/ERROR] [FML]: Apache Maven library folder was not in the format expected. Using default libraries directory.
+[00:14:01] [main/ERROR] [FML]: Full: /home/runner/.gradle/caches/modules-2/files-2.1/org.apache.maven/maven-artifact/3.5.3/7dc72b6d6d8a6dced3d294ed54c2cc3515ade9f4/maven-artifact-3.5.3.jar
+[00:14:01] [main/ERROR] [FML]: Trimmed: /home/runner/.gradle/caches/modules-2/files-2.1/org.apache.maven/maven-artifact/3.5.3/
+[00:14:01] [main/INFO] [FML]: Managed to load a deobfuscated Minecraft name- we are in a deobfuscated environment. Skipping runtime deobfuscation
+[00:14:01] [main/INFO] [FML]: Detected deobfuscated environment, loading log configs for colored console logs.
+[00:14:01] [main/INFO] [FML]: Ignoring missing certificate for coremod FMLCorePlugin (net.minecraftforge.fml.relauncher.FMLCorePlugin), we are in deobf and it's a forge core plugin
+[00:14:01] [main/INFO] [FML]: Ignoring missing certificate for coremod FMLForgePlugin (net.minecraftforge.classloading.FMLForgePlugin), we are in deobf and it's a forge core plugin
+[00:14:01] [main/INFO] [FML]: Found a command line coremod : com.visceral2.core.VisceralCore
+[00:14:01] [main/INFO] [FML]: Ignoring missing certificate for coremod Visceral 2 core (com.visceral2.core.VisceralCore), as this is probably a dev workspace
+[00:14:01] [main/INFO] [FML]: Searching /home/runner/work/Visceral-2/Visceral-2/run/mods for mods
+[00:14:01] [main/INFO] [LaunchWrapper]: Calling tweak class net.minecraftforge.gradle.tweakers.CoremodTweaker
+[00:14:01] [main/INFO] [GradleStart]: Injecting location in coremod net.minecraftforge.fml.relauncher.FMLCorePlugin
+[00:14:01] [main/INFO] [GradleStart]: Injecting location in coremod net.minecraftforge.classloading.FMLForgePlugin
+[00:14:01] [main/INFO] [GradleStart]: Injecting location in coremod com.visceral2.core.VisceralCore
+[00:14:01] [main/INFO] [LaunchWrapper]: Loading tweak class name net.minecraftforge.fml.common.launcher.FMLInjectionAndSortingTweaker
+[00:14:01] [main/INFO] [LaunchWrapper]: Loading tweak class name net.minecraftforge.fml.common.launcher.FMLDeobfTweaker
+[00:14:01] [main/INFO] [LaunchWrapper]: Loading tweak class name net.minecraftforge.gradle.tweakers.AccessTransformerTweaker
+[00:14:01] [main/INFO] [LaunchWrapper]: Calling tweak class net.minecraftforge.fml.common.launcher.FMLInjectionAndSortingTweaker
+[00:14:01] [main/INFO] [LaunchWrapper]: Calling tweak class net.minecraftforge.fml.common.launcher.FMLInjectionAndSortingTweaker
+[00:14:01] [main/INFO] [LaunchWrapper]: Calling tweak class net.minecraftforge.fml.relauncher.CoreModManager$FMLPluginWrapper
+[00:14:01] [main/ERROR] [FML]: FML appears to be missing any signature data. This is not a good thing
+[00:14:01] [main/INFO] [LaunchWrapper]: Calling tweak class net.minecraftforge.fml.relauncher.CoreModManager$FMLPluginWrapper
+[00:14:01] [main/INFO] [LaunchWrapper]: Calling tweak class net.minecraftforge.fml.common.launcher.FMLDeobfTweaker
+[00:14:02] [main/INFO] [LaunchWrapper]: Calling tweak class net.minecraftforge.fml.relauncher.CoreModManager$FMLPluginWrapper
+[00:14:02] [main/INFO] [LaunchWrapper]: Calling tweak class net.minecraftforge.gradle.tweakers.AccessTransformerTweaker
+[00:14:02] [main/INFO] [LaunchWrapper]: Loading tweak class name net.minecraftforge.fml.common.launcher.TerminalTweaker
+[00:14:02] [main/INFO] [LaunchWrapper]: Calling tweak class net.minecraftforge.fml.common.launcher.TerminalTweaker
+[00:14:02] [main/INFO] [LaunchWrapper]: Launching wrapped minecraft {net.minecraft.client.main.Main}
+[00:14:02] [main/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.opengl, but that path is defined and not secure
+[00:14:02] [main/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl, but that path is defined and not secure
+[00:14:02] [main/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl, but that path is defined and not secure
+[00:14:02] [main/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl, but that path is defined and not secure
+[00:14:02] [main/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl, but that path is defined and not secure
+[00:14:02] [main/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl, but that path is defined and not secure
+[00:14:02] [main/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl, but that path is defined and not secure
+[00:14:02] [main/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl, but that path is defined and not secure
+[00:14:02] [main/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl, but that path is defined and not secure
+[00:14:02] [main/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl, but that path is defined and not secure
+[00:14:02] [main/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl, but that path is defined and not secure
+[00:14:02] [main/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl, but that path is defined and not secure
+[00:14:02] [main/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl, but that path is defined and not secure
+[00:14:02] [Client thread/INFO] [net.minecraft.client.Minecraft]: Setting user: Developer
+[00:14:03] [Client thread/INFO] [net.minecraft.client.Minecraft]: LWJGL Version: 2.9.4
+[00:14:03] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.opengl, but that path is defined and not secure
+[00:14:03] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.opengl, but that path is defined and not secure
+[00:14:03] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.opengl, but that path is defined and not secure
+[00:14:03] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.opengl, but that path is defined and not secure
+[00:14:03] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.opengl, but that path is defined and not secure
+[00:14:03] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.opengl, but that path is defined and not secure
+[00:14:03] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.opengl, but that path is defined and not secure
+[00:14:03] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.opengl, but that path is defined and not secure
+[00:14:03] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.opengl, but that path is defined and not secure
+[00:14:03] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.opengl, but that path is defined and not secure
+[00:14:03] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.opengl, but that path is defined and not secure
+[00:14:03] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.opengl, but that path is defined and not secure
+[00:14:03] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.opengl, but that path is defined and not secure
+[00:14:03] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.opengl, but that path is defined and not secure
+[00:14:03] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.opengl, but that path is defined and not secure
+[00:14:03] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.opengl, but that path is defined and not secure
+[00:14:03] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.opengl, but that path is defined and not secure
+[00:14:03] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.opengl, but that path is defined and not secure
+[00:14:03] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.opengl, but that path is defined and not secure
+[00:14:03] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.opengl, but that path is defined and not secure
+[00:14:03] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.opengl, but that path is defined and not secure
+[00:14:03] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.opengl, but that path is defined and not secure
+[00:14:03] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.opengl, but that path is defined and not secure
+[00:14:03] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.opengl, but that path is defined and not secure
+[00:14:03] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.opengl, but that path is defined and not secure
+[00:14:03] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.opengl, but that path is defined and not secure
+[00:14:03] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.opengl, but that path is defined and not secure
+[00:14:03] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.opengl, but that path is defined and not secure
+[00:14:03] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.opengl, but that path is defined and not secure
+[00:14:03] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.opengl, but that path is defined and not secure
+[00:14:03] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.opengl, but that path is defined and not secure
+[00:14:03] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.opengl, but that path is defined and not secure
+[00:14:03] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.opengl, but that path is defined and not secure
+[00:14:03] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.opengl, but that path is defined and not secure
+[00:14:03] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl, but that path is defined and not secure
+[00:14:03] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl, but that path is defined and not secure
+[00:14:03] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl, but that path is defined and not secure
+[00:14:03] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl, but that path is defined and not secure
+[00:14:03] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl, but that path is defined and not secure
+[00:14:03] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl, but that path is defined and not secure
+[00:14:04] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.input, but that path is defined and not secure
+[00:14:04] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.input, but that path is defined and not secure
+[00:14:04] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.input, but that path is defined and not secure
+[00:14:04] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.input, but that path is defined and not secure
+[00:14:04] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.opengl, but that path is defined and not secure
+[00:14:04] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.opengles, but that path is defined and not secure
+[00:14:04] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.opengl, but that path is defined and not secure
+[00:14:04] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.opengl, but that path is defined and not secure
+[00:14:04] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.input, but that path is defined and not secure
+[00:14:04] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.input, but that path is defined and not secure
+[00:14:04] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.opengl, but that path is defined and not secure
+[00:14:04] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.opengl, but that path is defined and not secure
+[00:14:04] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.opengl, but that path is defined and not secure
+[00:14:04] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.opengl, but that path is defined and not secure
+[00:14:04] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.opengl, but that path is defined and not secure
+[00:14:04] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.opengl, but that path is defined and not secure
+[00:14:04] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.opengl, but that path is defined and not secure
+[00:14:04] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.opengl, but that path is defined and not secure
+[00:14:04] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.opengl, but that path is defined and not secure
+[00:14:04] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.opengl, but that path is defined and not secure
+[00:14:04] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.opengl, but that path is defined and not secure
+[00:14:04] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.opengl, but that path is defined and not secure
+[00:14:04] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.opengl, but that path is defined and not secure
+[00:14:04] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl, but that path is defined and not secure
+[00:14:04] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.opengl, but that path is defined and not secure
+[00:14:04] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.opengl, but that path is defined and not secure
+[00:14:04] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.opengl, but that path is defined and not secure
+[00:14:04] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.input, but that path is defined and not secure
+[00:14:04] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.opengl, but that path is defined and not secure
+[00:14:04] [Client thread/INFO] [FML]: Could not load splash.properties, will create a default one
+[00:14:04] [Client thread/INFO] [FML]: -- System Details --
+Details:
+	Minecraft Version: 1.12.2
+	Operating System: Linux (amd64) version 7.0.0-1020-azure
+	Java Version: 1.8.0_514, Azul Systems, Inc.
+	Java VM Version: OpenJDK 64-Bit Server VM (mixed mode), Azul Systems, Inc.
+	Memory: 1032903560 bytes (985 MB) / 1269301248 bytes (1210 MB) up to 5726797824 bytes (5461 MB)
+	JVM Flags: 2 total; -Xms1G -Xmx6G
+	IntCache: cache: 0, tcache: 0, allocated: 0, tallocated: 0
+	FML: 
+	Loaded coremods (and transformers): 
+Visceral 2 core (visceral2-1.0.0-dev.jar)
+  com.visceral2.core.ModelHookTransformer
+	GL info: ' Vendor: 'Mesa' Version: '4.6 (Compatibility Profile) Mesa 26.2.4-1ubuntu1~26.04.1' Renderer: 'llvmpipe (LLVM 22.1.2, 256 bits)'
+[00:14:04] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.opengl, but that path is defined and not secure
+[00:14:04] [Client thread/INFO] [FML]: MinecraftForge v14.23.5.2847 Initialized
+[00:14:04] [Client thread/INFO] [FML]: Starts to replace vanilla recipe ingredients with ore ingredients.
+[00:14:05] [Client thread/INFO] [FML]: Invalid recipe found with multiple oredict ingredients in the same ingredient...
+[00:14:05] [Client thread/INFO] [FML]: Replaced 1227 ore ingredients
+[00:14:05] [Client thread/INFO] [FML]: Searching /home/runner/work/Visceral-2/Visceral-2/run/mods for mods
+[00:14:05] [Thread-3/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.opengl, but that path is defined and not secure
+[00:14:05] [Thread-3/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.opengl, but that path is defined and not secure
+[00:14:05] [Client thread/INFO] [FML]: Forge Mod Loader has identified 6 mods to load
+[00:14:05] [Client thread/INFO] [FML]: Attempting connection with missing mods [minecraft, mcp, FML, forge, visceral2, srparasites] at CLIENT
+[00:14:05] [Client thread/INFO] [FML]: Attempting connection with missing mods [minecraft, mcp, FML, forge, visceral2, srparasites] at SERVER
+[00:14:06] [Client thread/INFO] [net.minecraft.client.resources.SimpleReloadableResourceManager]: Reloading ResourceManager: Default, FMLFileResourcePack:Forge Mod Loader, FMLFileResourcePack:Minecraft Forge, FMLFileResourcePack:Visceral 2, FMLFileResourcePack:Scape and Run Parasites
+[00:14:06] [Client thread/INFO] [FML]: Processing ObjectHolder annotations
+[00:14:06] [Client thread/INFO] [FML]: Found 1168 ObjectHolder annotations
+[00:14:06] [Client thread/INFO] [FML]: Identifying ItemStackHolder annotations
+[00:14:06] [Client thread/INFO] [FML]: Found 0 ItemStackHolder annotations
+[00:14:06] [Client thread/INFO] [FML]: Configured a dormant chunk cache size of 0
+[00:14:06] [Forge Version Check/INFO] [forge.VersionCheck]: [forge] Starting version check at http://files.minecraftforge.net/maven/net/minecraftforge/forge/promotions_slim.json
+[00:14:06] [Client thread/INFO] [visceral2]: Visceral 2: hooked 2 ModelRenderer method(s)
+[00:14:06] [Client thread/INFO] [visceral2]: [autotest] armed
+[00:14:07] [Forge Version Check/INFO] [forge.VersionCheck]: [forge] Found status: OUTDATED Target: 14.23.5.2859
+[00:14:07] [Client thread/INFO] [FML]: Applying holder lookups
+[00:14:07] [Client thread/INFO] [FML]: Holder lookups applied
+[00:14:07] [Client thread/INFO] [FML]: Applying holder lookups
+[00:14:07] [Client thread/INFO] [FML]: Holder lookups applied
+[00:14:07] [Client thread/INFO] [FML]: Applying holder lookups
+[00:14:07] [Client thread/INFO] [FML]: Holder lookups applied
+[00:14:07] [Client thread/INFO] [FML]: Applying holder lookups
+[00:14:07] [Client thread/INFO] [FML]: Holder lookups applied
+[00:14:07] [Client thread/INFO] [FML]: Injecting itemstacks
+[00:14:07] [Client thread/INFO] [FML]: Itemstack injection complete
+[00:14:07] [Thread-3/INFO] [FML]: Using sync timing. 200 frames of Display.update took 843894338 nanos
+[00:14:07] [Sound Library Loader/INFO] [net.minecraft.client.audio.SoundManager]: Starting up SoundSystem...
+[00:14:07] [Thread-4/INFO] [net.minecraft.client.audio.SoundManager]: Initializing LWJGL OpenAL
+[00:14:07] [Thread-4/INFO] [net.minecraft.client.audio.SoundManager]: (The LWJGL binding of OpenAL.  For more information, see http://www.lwjgl.org)
+[00:14:08] [Thread-4/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl, but that path is defined and not secure
+[00:14:08] [Thread-4/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.openal, but that path is defined and not secure
+[00:14:08] [Thread-4/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.openal, but that path is defined and not secure
+[00:14:08] [Thread-4/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.openal, but that path is defined and not secure
+[00:14:08] [Thread-4/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.openal, but that path is defined and not secure
+[00:14:08] [Thread-4/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.openal, but that path is defined and not secure
+[00:14:08] [Thread-4/ERROR] [net.minecraft.client.audio.SoundManager]: Error in class 'LibraryLWJGLOpenAL'
+[00:14:08] [Thread-4/ERROR] [net.minecraft.client.audio.SoundManager]: Unable to initialize OpenAL.  Probable cause: OpenAL not supported.
+[00:14:08] [Thread-4/WARN] [net.minecraft.client.audio.SoundManager]: ERROR MESSAGE:
+[00:14:08] [Thread-4/INFO] [net.minecraft.client.audio.SoundManager]: Could not locate OpenAL library.
+[00:14:08] [Thread-4/WARN] [net.minecraft.client.audio.SoundManager]: STACK TRACE:
+[00:14:08] [Thread-4/INFO] [net.minecraft.client.audio.SoundManager]: org.lwjgl.openal.AL.create(AL.java:156)
+[00:14:08] [Thread-4/INFO] [net.minecraft.client.audio.SoundManager]: org.lwjgl.openal.AL.create(AL.java:102)
+[00:14:08] [Thread-4/INFO] [net.minecraft.client.audio.SoundManager]: org.lwjgl.openal.AL.create(AL.java:206)
+[00:14:08] [Thread-4/INFO] [net.minecraft.client.audio.SoundManager]: paulscode.sound.libraries.LibraryLWJGLOpenAL.init(LibraryLWJGLOpenAL.java:164)
+[00:14:08] [Thread-4/INFO] [net.minecraft.client.audio.SoundManager]: paulscode.sound.SoundSystem.CommandNewLibrary(SoundSystem.java:1576)
+[00:14:08] [Thread-4/INFO] [net.minecraft.client.audio.SoundManager]: paulscode.sound.SoundSystem.CommandQueue(SoundSystem.java:2572)
+[00:14:08] [Thread-4/INFO] [net.minecraft.client.audio.SoundManager]: paulscode.sound.CommandThread.run(CommandThread.java:121)
+[00:14:08] [Sound Library Loader/WARN] [net.minecraft.client.audio.SoundManager]: ERROR MESSAGE:
+[00:14:08] [Sound Library Loader/INFO] [net.minecraft.client.audio.SoundManager]: Could not locate OpenAL library.
+[00:14:08] [Sound Library Loader/INFO] [net.minecraft.client.audio.SoundManager]: Starting up SoundSystem...
+[00:14:08] [Thread-6/INFO] [net.minecraft.client.audio.SoundManager]: Switching to No Sound
+[00:14:08] [Thread-6/INFO] [net.minecraft.client.audio.SoundManager]: (Silent Mode)
+[00:14:08] [Client thread/INFO] [FML]: Max texture size: 16384
+[00:14:08] [Sound Library Loader/INFO] [net.minecraft.client.audio.SoundManager]: Sound engine started
+[00:14:09] [Client thread/INFO] [net.minecraft.client.renderer.texture.TextureMap]: Created: 1024x512 textures-atlas
+[00:14:10] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.opengl, but that path is defined and not secure
+[00:14:10] [Client thread/INFO] [FML]: Applying holder lookups
+[00:14:10] [Client thread/INFO] [FML]: Holder lookups applied
+[00:14:10] [Client thread/INFO] [FML]: Injecting itemstacks
+[00:14:10] [Client thread/INFO] [FML]: Itemstack injection complete
+[00:14:10] [Client thread/INFO] [FML]: Forge Mod Loader has successfully loaded 6 mods
+[00:14:10] [Client thread/WARN] [com.mojang.text2speech.NarratorLinux]: ERROR : Couldn't load Narrator library : Unable to load library 'fliteWrapper': Can't obtain InputStream for linux-x86-64/libfliteWrapper.so
+[00:14:10] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.opengl, but that path is defined and not secure
+[00:14:10] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.opengl, but that path is defined and not secure
+[00:14:10] [Realms Notification Availability checker #1/INFO] [com.mojang.realmsclient.client.RealmsClient]: Could not authorize you against Realms server: java.lang.RuntimeException: Failed to parse into SignedJWT: 0
+[00:14:10] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.opengl, but that path is defined and not secure
+[00:14:11] [Server thread/INFO] [net.minecraft.server.integrated.IntegratedServer]: Starting integrated minecraft server version 1.12.2
+[00:14:11] [Server thread/INFO] [net.minecraft.server.integrated.IntegratedServer]: Generating keypair
+[00:14:11] [Server thread/INFO] [FML]: Injecting existing registry data into this server instance
+[00:14:11] [Server thread/INFO] [FML]: Applying holder lookups
+[00:14:11] [Server thread/INFO] [FML]: Holder lookups applied
+[00:14:11] [Server thread/INFO] [FML]: Loading dimension 0 (v2test) (net.minecraft.server.integrated.IntegratedServer@2987005a)
+[00:14:12] [Server thread/INFO] [net.minecraft.advancements.AdvancementList]: Loaded 488 advancements
+[00:14:12] [Server thread/INFO] [FML]: Loading dimension -1 (v2test) (net.minecraft.server.integrated.IntegratedServer@2987005a)
+[00:14:12] [Server thread/INFO] [FML]: Loading dimension 1 (v2test) (net.minecraft.server.integrated.IntegratedServer@2987005a)
+[00:14:12] [Server thread/INFO] [net.minecraft.server.MinecraftServer]: Preparing start region for level 0
+[00:14:12] [Server thread/INFO] [FML]: Unloading dimension -1
+[00:14:12] [Server thread/INFO] [FML]: Unloading dimension 1
+[00:14:12] [Server thread/INFO] [net.minecraft.server.integrated.IntegratedServer]: Changing view distance to 12, from 10
+[00:14:13] [Netty Local Client IO #0/INFO] [FML]: Server protocol version 2
+[00:14:13] [Netty Server IO #1/INFO] [FML]: Client protocol version 2
+[00:14:13] [Netty Server IO #1/INFO] [FML]: Client attempting to join with 6 mods : minecraft@1.12.2,visceral2@1.0.0,FML@8.0.99.99,forge@14.23.5.2847,srparasites@1.9.19,mcp@9.42
+[00:14:13] [Netty Local Client IO #0/INFO] [FML]: [Netty Local Client IO #0] Client side modded connection established
+[00:14:13] [Server thread/INFO] [FML]: [Server thread] Server side modded connection established
+[00:14:13] [Server thread/INFO] [net.minecraft.server.management.PlayerList]: Developer[local:E:79d17a9c] logged in with entity id 0 at (-1192.5, 4.0, -374.5)
+[00:14:13] [Server thread/INFO] [net.minecraft.server.MinecraftServer]: Developer joined the game
+[00:14:13] [Server thread/INFO] [STDOUT]: [com.dhanantry.scapeandrunparasites.world.SRPSaveData:get:79]: nanissss--------asdddddddddddddddddddddddddddddddddddddddd----
+[00:14:14] [Server thread/INFO] [net.minecraft.server.integrated.IntegratedServer]: Saving and pausing game...
+[00:14:14] [Server thread/INFO] [net.minecraft.server.MinecraftServer]: Saving chunks for level 'v2test'/overworld
+[00:14:17] [Server thread/INFO] [net.minecraft.server.MinecraftServer]: Game rule doMobSpawning has been updated to false
+[00:14:17] [Server thread/INFO] [net.minecraft.server.MinecraftServer]: Game rule doDaylightCycle has been updated to false
+[00:14:17] [Server thread/INFO] [net.minecraft.server.MinecraftServer]: Set the time to 6000
+[00:14:17] [Server thread/INFO] [net.minecraft.server.MinecraftServer]: Changing to clear weather
+[00:14:17] [Server thread/INFO] [visceral2]: [v2] hit minecraft:slime for 3.4028235E38 (16.0 of 16.0), crit false, weapon 0, aim false, part -1 role 1 key r1, lethal true, severs 1
+[00:14:17] [Server thread/INFO] [net.minecraft.server.MinecraftServer]: Killed Slime
+[00:14:17] [Server thread/INFO] [visceral2]: [v2] hit minecraft:slime for 3.4028235E38 (1.0 of 1.0), crit false, weapon 0, aim false, part -1 role 1 key r1, lethal true, severs 1
+[00:14:17] [Server thread/INFO] [net.minecraft.server.MinecraftServer]: Killed Slime
+[00:14:19] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16270 part 1 role 1 side 0
+[00:14:19] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16270 part 1 role 1 side 0
+[00:14:19] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16270 part 1 role 1 side 0
+[00:14:19] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16270 part 1 role 1 side 0
+[00:14:20] [Client thread/INFO] [visceral2]: [autotest] 01_zombie: blood=DARK parts=6 [H^>1 B^ Lr^>1 Ll^>1 Lrv>1 Llv>1 ]
+[00:14:20] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16270 part 1 role 1 side 0
+[00:14:20] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16270 part 0 role 0 side 0
+[00:14:20] [Client thread/INFO] [visceral2]: [autotest] 01_zombie head hit +2: lean=(0.00 0.00 0.00)
+[00:14:20] [Server thread/INFO] [visceral2]: [v2] hit minecraft:zombie for 5.9040003 (20.0 of 20.0), crit false, weapon 1, aim true, part 0 role 0 key g0, lethal false, severs 0
+[00:14:20] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16270 part 0 role 0 side 0
+[00:14:20] [Client thread/INFO] [visceral2]: [autotest] 01_zombie head hit +4: lean=(-0.03 0.00 0.00) part0(0)=(-0.10 0.00 0.00)
+[00:14:21] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16270 part 0 role 0 side 0
+[00:14:21] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16270 part 0 role 0 side 0
+[00:14:21] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16270 part 1 role 1 side 0
+[00:14:21] [Server thread/INFO] [visceral2]: [v2] hit minecraft:zombie for 5.9040003 (14.096 of 20.0), crit false, weapon 1, aim true, part 1 role 1 key g1, lethal false, severs 0
+[00:14:21] [Client thread/INFO] [visceral2]: [autotest] 01_zombie body hit +2: lean=(-0.05 0.00 0.00) part0(0)=(0.11 0.00 0.00) part1(1)=(0.11 0.00 0.00)
+[00:14:21] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16270 part 1 role 1 side 0
+[00:14:21] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16270 part 1 role 1 side 0
+[00:14:21] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16270 part 2 role 2 side -1
+[00:14:22] [Client thread/INFO] [visceral2]: [autotest] 01_zombie aim: mouse=ENTITY/16270 [0 0 t=-1.00] [1 1 t=-1.00] [2 2 t=2.00] [3 2 t=-1.00] [4 2 t=-1.00] [5 2 t=-1.00] eye=(0.5, 5.620000004768372, -0.19999999999999996) look=(0.1191474050283432, -0.11441396176815033, 0.9862512946128845)
+[00:14:22] [Server thread/INFO] [visceral2]: [v2] hit minecraft:zombie for 8.856 (20.0 of 20.0), crit true, weapon 1, aim true, part 2 role 2 key g2, lethal false, severs 1
+[00:14:22] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16270 part 1 role 1 side 0
+[00:14:22] [Server thread/INFO] [visceral2]: [v2] hit minecraft:zombie for 8.2656 (11.144 of 20.0), crit false, weapon 1, aim true, part 1 role 1 key g1, lethal false, severs 0
+[00:14:22] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16270 part 1 role 1 side 0
+[00:14:22] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16270 part 1 role 1 side 0
+[00:14:22] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16270 part 1 role 1 side 0
+[00:14:23] [Client thread/INFO] [visceral2]: [autotest] 01_zombie: cuts on the living creature 1, gibs 1
+[00:14:23] [Server thread/INFO] [visceral2]: [autotest] 01_zombie: server severs 1
+[00:14:23] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16270 part 1 role 1 side 0
+[00:14:23] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16270 part 1 role 1 side 0
+[00:14:23] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16270 part 0 role 0 side 0
+[00:14:23] [Server thread/INFO] [visceral2]: [v2] hit minecraft:zombie for 984.0 (20.0 of 20.0), crit false, weapon 1, aim true, part 0 role 0 key g0, lethal true, severs 1
+[00:14:23] [Server thread/INFO] [net.minecraft.server.MinecraftServer]: Developer has made the advancement [Monster Hunter]
+[00:14:23] [Client thread/INFO] [net.minecraft.advancements.AdvancementList]: Loaded 10 advancements
+[00:14:23] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16274 part 3 role 2 side 1
+[00:14:23] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16274 part 1 role 1 side 0
+[00:14:25] [Client thread/INFO] [visceral2]: [autotest] 01_zombie: ragdoll parts=6 joints=5 cut=2 crushed=0 loose=0 asleep=false y=4.12..4.29 (ground 4) severs=2 gibs=2 stains=41
+[00:14:25] [Client thread/INFO] [visceral2]: [autotest] 01_zombie: ragdoll jitter over 6 ticks after settling: 0.019 blocks (largest part movement)
+[00:14:26] [Client thread/INFO] [visceral2]: [autotest] 01_zombie: crosshair on nothing, aimed part 1 (body)
+[00:14:27] [Server thread/INFO] [visceral2]: [autotest] 01_zombie: after harvest items=0 [] bodies=3
+[00:14:27] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16315 part 1 role 1 side 0
+[00:14:28] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16315 part 1 role 1 side 0
+[00:14:28] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16315 part 1 role 1 side 0
+[00:14:28] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16315 part 1 role 1 side 0
+[00:14:28] [Client thread/INFO] [visceral2]: [autotest] 02_skeleton: blood=BONE parts=6 [H^>1 B^ Lr^>1 Ll^>1 Lrv>1 Llv>1 ]
+[00:14:29] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16315 part 1 role 1 side 0
+[00:14:29] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16315 part 0 role 0 side 0
+[00:14:29] [Server thread/INFO] [visceral2]: [v2] hit minecraft:skeleton for 9.0 (20.0 of 20.0), crit false, weapon 2, aim true, part 0 role 0 key g0, lethal false, severs 0
+[00:14:29] [Client thread/INFO] [visceral2]: [autotest] 02_skeleton head hit +2: lean=(-0.04 0.00 0.00) part0(0)=(-0.13 0.00 0.00)
+[00:14:29] [Client thread/INFO] [visceral2]: [autotest] 02_skeleton head hit +4: lean=(-0.11 0.00 0.00) part0(0)=(-0.30 0.00 0.00)
+[00:14:29] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16315 part 0 role 0 side 0
+[00:14:29] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16315 part 0 role 0 side 0
+[00:14:29] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16315 part 0 role 0 side 0
+[00:14:29] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16315 part 1 role 1 side 0
+[00:14:30] [Server thread/INFO] [visceral2]: [v2] hit minecraft:skeleton for 6.790006 (11.0 of 20.0), crit false, weapon 2, aim true, part 1 role 1 key g1, lethal false, severs 0
+[00:14:30] [Client thread/INFO] [visceral2]: [autotest] 02_skeleton body hit +2: lean=(-0.10 0.00 0.00) part0(0)=(0.11 0.00 0.00) part1(1)=(0.13 0.00 0.00)
+[00:14:30] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16315 part 1 role 1 side 0
+[00:14:30] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16315 part 1 role 1 side 0
+[00:14:30] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16315 part 2 role 2 side -1
+[00:14:30] [Client thread/INFO] [visceral2]: [autotest] 02_skeleton aim: mouse=ENTITY/16315 [0 0 t=-1.00] [1 1 t=-1.00] [2 2 t=2.64] [3 2 t=-1.00] [4 2 t=-1.00] [5 2 t=-1.00] eye=(0.5, 5.620000004768372, -0.19999999999999996) look=(0.10165144503116608, -0.18577253818511963, 0.9773026704788208)
+[00:14:30] [Server thread/INFO] [visceral2]: [v2] hit minecraft:skeleton for 4.865446 (20.0 of 20.0), crit false, weapon 2, aim true, part 2 role 2 key g2, lethal false, severs 0
+[00:14:30] [Server thread/INFO] [visceral2]: [v2] hit minecraft:skeleton for 8.4 (15.134554 of 20.0), crit false, weapon 2, aim true, part 2 role 2 key g2, lethal false, severs 1
+[00:14:30] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16315 part 1 role 1 side 0
+[00:14:31] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16315 part 1 role 1 side 0
+[00:14:31] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16315 part 1 role 1 side 0
+[00:14:31] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16315 part 1 role 1 side 0
+[00:14:31] [Client thread/INFO] [visceral2]: [autotest] 02_skeleton: cuts on the living creature 1, gibs 3
+[00:14:31] [Server thread/INFO] [visceral2]: [autotest] 02_skeleton: server severs 1
+[00:14:31] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16315 part 1 role 1 side 0
+[00:14:32] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16315 part 0 role 0 side 0
+[00:14:32] [Server thread/INFO] [visceral2]: [v2] hit minecraft:skeleton for 1000.0 (20.0 of 20.0), crit false, weapon 2, aim true, part 0 role 0 key g0, lethal true, severs 1
+[00:14:32] [Client thread/INFO] [net.minecraft.advancements.AdvancementList]: Loaded 10 advancements
+[00:14:32] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16318 part 0 role 0 side 0
+[00:14:32] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16318 part 1 role 1 side 0
+[00:14:34] [Client thread/INFO] [visceral2]: [autotest] 02_skeleton: ragdoll parts=6 joints=5 cut=2 crushed=0 loose=0 asleep=false y=4.25..4.73 (ground 4) severs=2 gibs=4 stains=41
+[00:14:34] [Client thread/INFO] [visceral2]: [autotest] 02_skeleton: ragdoll jitter over 6 ticks after settling: 0.265 blocks (largest part movement)
+[00:14:34] [Client thread/INFO] [visceral2]: [autotest] 02_skeleton: crosshair on nothing, aimed part 1 (body)
+[00:14:36] [Server thread/INFO] [visceral2]: [autotest] 02_skeleton: after harvest items=1 [Arrow] bodies=1
+[00:14:37] [Client thread/INFO] [visceral2]: [autotest] 03_pig: blood=RED parts=6 [H^>1 B^ Lrv>1 Llv>1 Lrv>1 Llv>1 ]
+[00:14:37] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16362 part 0 role 0 side 0
+[00:14:37] [Server thread/INFO] [visceral2]: [v2] hit minecraft:pig for 1.0 (10.0 of 10.0), crit false, weapon 0, aim true, part 0 role 0 key g0, lethal false, severs 0
+[00:14:38] [Client thread/INFO] [visceral2]: [autotest] 03_pig head hit +2: lean=(-0.02 0.00 0.00) part0(0)=(0.10 0.00 0.00)
+[00:14:38] [Client thread/INFO] [visceral2]: [autotest] 03_pig head hit +4: lean=(-0.06 0.00 0.00) part0(0)=(0.23 0.00 0.00)
+[00:14:38] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16362 part 0 role 0 side 0
+[00:14:38] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16362 part 0 role 0 side 0
+[00:14:38] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16362 part 0 role 0 side 0
+[00:14:38] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16362 part 0 role 0 side 0
+[00:14:38] [Server thread/INFO] [visceral2]: [v2] hit minecraft:pig for 1.0 (9.0 of 10.0), crit false, weapon 0, aim true, part 0 role 0 key g0, lethal false, severs 0
+[00:14:38] [Client thread/INFO] [visceral2]: [autotest] 03_pig body hit +2: lean=(-0.10 0.00 0.00) part0(0)=(-0.04 0.00 0.00)
+[00:14:39] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16362 part 0 role 0 side 0
+[00:14:39] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16362 part 0 role 0 side 0
+[00:14:39] [Client thread/INFO] [visceral2]: [autotest] 03_pig aim: mouse=ENTITY/16362 [0 0 t=1.85] [1 1 t=2.34] [2 2 t=3.24] [3 2 t=-1.00] [4 2 t=-1.00] [5 2 t=-1.00] eye=(0.5, 5.620000004768372, -0.19999999999999996) look=(0.04676220193505287, -0.4351666569709778, 0.899092972278595)
+[00:14:39] [Server thread/INFO] [visceral2]: [v2] hit minecraft:pig for 1.5 (10.0 of 10.0), crit true, weapon 0, aim true, part 0 role 0 key g0, lethal false, severs 0
+[00:14:39] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16362 part 0 role 0 side 0
+[00:14:39] [Server thread/INFO] [visceral2]: [v2] hit minecraft:pig for 4.2 (8.5 of 10.0), crit false, weapon 0, aim true, part 0 role 0 key g0, lethal true, severs 1
+[00:14:39] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16364 part 0 role 0 side 0
+[00:14:40] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16364 part 0 role 0 side 0
+[00:14:40] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16364 part 0 role 0 side 0
+[00:14:40] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16364 part 0 role 0 side 0
+[00:14:40] [Client thread/INFO] [visceral2]: [autotest] 03_pig: cuts on the living creature 0 (dead), gibs 5
+[00:14:40] [Server thread/INFO] [visceral2]: [autotest] 03_pig: server severs 1
+[00:14:40] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16364 part 0 role 0 side 0
+[00:14:41] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16364 part 0 role 0 side 0
+[00:14:41] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16364 part 0 role 0 side 0
+[00:14:41] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16364 part 0 role 0 side 0
+[00:14:41] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16364 part 0 role 0 side 0
+[00:14:42] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16364 part 0 role 0 side 0
+[00:14:42] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16364 part 0 role 0 side 0
+[00:14:42] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16364 part 0 role 0 side 0
+[00:14:42] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16364 part 0 role 0 side 0
+[00:14:43] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16364 part 0 role 0 side 0
+[00:14:43] [Client thread/INFO] [visceral2]: [autotest] 03_pig: ragdoll parts=6 joints=5 cut=1 crushed=0 loose=0 asleep=true y=4.13..4.39 (ground 4) severs=1 gibs=5 stains=47
+[00:14:43] [Client thread/INFO] [visceral2]: [autotest] 03_pig: ragdoll jitter over 6 ticks after settling: 0.000 blocks (largest part movement)
+[00:14:43] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16364 part 0 role 0 side 0
+[00:14:43] [Client thread/INFO] [visceral2]: [autotest] 03_pig: crosshair on body part box 0 (0.80 wide), aimed part 0 (head)
+[00:14:43] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16364 part 0 role 0 side 0
+[00:14:43] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16364 part 0 role 0 side 0
+[00:14:44] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16364 part 0 role 0 side 0
+[00:14:44] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16364 part 0 role 0 side 0
+[00:14:44] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16364 part 0 role 0 side 0
+[00:14:44] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16364 part 0 role 0 side 0
+[00:14:44] [Server thread/INFO] [visceral2]: [autotest] 03_pig: after harvest items=1 [Raw Porkchop] bodies=1
+[00:14:45] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16364 part 0 role 0 side 0
+[00:14:45] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16404 part 1 role 3 side 0
+[00:14:45] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16404 part 1 role 3 side 0
+[00:14:45] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16404 part 1 role 3 side 0
+[00:14:46] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16404 part 1 role 3 side 0
+[00:14:46] [Client thread/INFO] [visceral2]: [autotest] 04_villager: blood=RED parts=5 [H^>2 o^>2 B^ Lrv>2 Llv>2 ]
+[00:14:46] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16404 part 1 role 3 side 0
+[00:14:46] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16404 part 0 role 0 side 0
+[00:14:46] [Server thread/INFO] [visceral2]: [v2] hit minecraft:villager for 6.0 (20.0 of 20.0), crit false, weapon 1, aim true, part 0 role 0 key g0, lethal false, severs 0
+[00:14:46] [Client thread/INFO] [visceral2]: [autotest] 04_villager head hit +2: lean=(-0.07 0.00 0.00) part0(0)=(-0.20 0.00 0.00)
+[00:14:46] [Client thread/INFO] [visceral2]: [autotest] 04_villager head hit +4: lean=(-0.12 0.00 0.00) part0(0)=(-0.34 0.00 0.00)
+[00:14:46] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16404 part 0 role 0 side 0
+[00:14:47] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16404 part 0 role 0 side 0
+[00:14:47] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16404 part 0 role 0 side 0
+[00:14:47] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16404 part 2 role 1 side 0
+[00:14:47] [Server thread/INFO] [visceral2]: [v2] hit minecraft:villager for 6.0 (14.0 of 20.0), crit false, weapon 1, aim true, part 2 role 1 key g2, lethal false, severs 0
+[00:14:47] [Client thread/INFO] [visceral2]: [autotest] 04_villager body hit +2: lean=(-0.10 0.00 0.00) part0(0)=(0.07 0.00 0.00) part2(1)=(0.09 0.00 0.00)
+[00:14:47] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16404 part 2 role 1 side 0
+[00:14:47] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16404 part 2 role 1 side 0
+[00:14:48] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16404 part 1 role 3 side 0
+[00:14:48] [Client thread/INFO] [visceral2]: [autotest] 04_villager aim: mouse=ENTITY/16404 [0 0 t=-1.00] [1 3 t=2.70] [2 1 t=-1.00] [3 2 t=2.76] [4 2 t=-1.00] eye=(0.5, 5.620000004768372, -0.19999999999999996) look=(0.03325768560171127, -0.438099205493927, 0.8982691764831543)
+[00:14:48] [Server thread/INFO] [visceral2]: [v2] hit minecraft:villager for 9.0 (20.0 of 20.0), crit true, weapon 1, aim true, part 1 role 2 key g1, lethal false, severs 1
+[00:14:48] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16404 part 3 role 2 side -1
+[00:14:48] [Server thread/INFO] [visceral2]: [v2] hit minecraft:villager for 8.4 (11.0 of 20.0), crit false, weapon 1, aim true, part 3 role 2 key g3, lethal false, severs 1
+[00:14:48] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16404 part 4 role 2 side 1
+[00:14:48] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16404 part 4 role 2 side 1
+[00:14:48] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16404 part 4 role 2 side 1
+[00:14:49] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16404 part 4 role 2 side 1
+[00:14:49] [Client thread/INFO] [visceral2]: [autotest] 04_villager: cuts on the living creature 2, gibs 7
+[00:14:49] [Server thread/INFO] [visceral2]: [autotest] 04_villager: server severs 2
+[00:14:49] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16404 part 4 role 2 side 1
+[00:14:49] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16404 part 0 role 0 side 0
+[00:14:49] [Server thread/INFO] [visceral2]: [v2] hit minecraft:villager for 1000.0 (20.0 of 20.0), crit false, weapon 1, aim true, part 0 role 0 key g0, lethal true, severs 1
+[00:14:49] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16408 part 0 role 0 side 0
+[00:14:50] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16408 part 2 role 1 side 0
+[00:14:51] [Client thread/INFO] [visceral2]: [autotest] 04_villager: ragdoll parts=5 joints=4 cut=3 crushed=0 loose=0 asleep=true y=4.12..4.32 (ground 4) severs=3 gibs=8 stains=55
+[00:14:51] [Client thread/INFO] [visceral2]: [autotest] 04_villager: ragdoll jitter over 6 ticks after settling: 0.005 blocks (largest part movement)
+[00:14:52] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16408 part 4 role 2 side 1
+[00:14:52] [Client thread/INFO] [visceral2]: [autotest] 04_villager: crosshair on body part box 4 (0.76 wide), aimed part 4 (limb)
+[00:14:52] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16408 part 4 role 2 side 1
+[00:14:52] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16408 part 1 role 3 side 0
+[00:14:52] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16408 part 4 role 2 side 1
+[00:14:52] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16408 part 1 role 3 side 0
+[00:14:52] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16408 part 4 role 2 side 1
+[00:14:53] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16408 part 1 role 3 side 0
+[00:14:53] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16408 part 1 role 3 side 0
+[00:14:53] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16408 part 4 role 2 side 1
+[00:14:53] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16408 part 4 role 2 side 1
+[00:14:53] [Server thread/INFO] [visceral2]: [autotest] 04_villager: after harvest items=0 [] bodies=1
+[00:14:55] [Client thread/INFO] [visceral2]: [autotest] 05_spider: blood=GREEN parts=11 [Hv>1 B^ ov>1 Lrv>1 Llv>1 Lrv>1 Llv>1 Lrv>1 Llv>1 Lrv>1 Llv>1 ]
+[00:14:55] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16443 part 0 role 0 side 0
+[00:14:55] [Server thread/INFO] [visceral2]: [v2] hit minecraft:spider for 9.0 (16.0 of 16.0), crit false, weapon 2, aim true, part 0 role 0 key g0, lethal false, severs 0
+[00:14:55] [Client thread/INFO] [visceral2]: [autotest] 05_spider head hit +2: lean=(-0.02 0.00 0.00) part0(0)=(0.12 0.00 0.00)
+[00:14:55] [Client thread/INFO] [visceral2]: [autotest] 05_spider head hit +4: lean=(-0.04 0.00 0.00) part0(0)=(0.24 0.00 0.00)
+[00:14:55] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16443 part 0 role 0 side 0
+[00:14:55] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16443 part 0 role 0 side 0
+[00:14:56] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16443 part 0 role 0 side 0
+[00:14:56] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16443 part 0 role 0 side 0
+[00:14:56] [Server thread/INFO] [visceral2]: [v2] hit minecraft:spider for 6.790006 (7.0 of 16.0), crit false, weapon 2, aim true, part 0 role 0 key g0, lethal true, severs 1
+[00:14:56] [Client thread/INFO] [net.minecraft.advancements.AdvancementList]: Loaded 10 advancements
+[00:14:56] [Client thread/INFO] [visceral2]: [autotest] 05_spider body hit +2: no reaction state
+[00:14:56] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16445 part 0 role 0 side 0
+[00:14:56] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16445 part 0 role 0 side 0
+[00:14:56] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16445 part 0 role 0 side 0
+[00:14:57] [Server thread/INFO] [visceral2]: [v2] hit minecraft:spider for 4.865446 (16.0 of 16.0), crit false, weapon 2, aim false, part -1 role 0 key r0, lethal false, severs 0
+[00:14:57] [Server thread/INFO] [visceral2]: [v2] hit minecraft:spider for 6.72 (11.134554 of 16.0), crit false, weapon 2, aim false, part -1 role 0 key r0, lethal false, severs 0
+[00:14:57] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16445 part 0 role 0 side 0
+[00:14:57] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16445 part 0 role 0 side 0
+[00:14:57] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16445 part 0 role 0 side 0
+[00:14:57] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16445 part 0 role 0 side 0
+[00:14:58] [Client thread/INFO] [visceral2]: [autotest] 05_spider: cuts on the living creature 0 (dead), gibs 9
+[00:14:58] [Server thread/INFO] [visceral2]: [autotest] 05_spider: server severs 1
+[00:14:58] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16445 part 0 role 0 side 0
+[00:14:58] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16445 part 0 role 0 side 0
+[00:14:58] [Server thread/INFO] [visceral2]: [v2] hit minecraft:spider for 1000.0 (16.0 of 16.0), crit false, weapon 2, aim false, part -1 role 0 key r0, lethal true, severs 0
+[00:14:58] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16445 part 0 role 0 side 0
+[00:14:58] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16445 part 0 role 0 side 0
+[00:14:59] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16445 part 0 role 0 side 0
+[00:14:59] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16445 part 0 role 0 side 0
+[00:14:59] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16445 part 0 role 0 side 0
+[00:14:59] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16445 part 0 role 0 side 0
+[00:15:00] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16445 part 0 role 0 side 0
+[00:15:00] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16445 part 0 role 0 side 0
+[00:15:00] [Client thread/INFO] [visceral2]: [autotest] 05_spider: ragdoll parts=11 joints=10 cut=1 crushed=0 loose=0 asleep=false y=4.12..4.25 (ground 4) severs=1 gibs=9 stains=56
+[00:15:00] [Client thread/INFO] [visceral2]: [autotest] 05_spider: ragdoll jitter over 6 ticks after settling: 0.077 blocks (largest part movement)
+[00:15:00] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16445 part 0 role 0 side 0
+[00:15:00] [Client thread/INFO] [visceral2]: [autotest] 05_spider: crosshair on body part box 0 (0.58 wide), aimed part 0 (head)
+[00:15:01] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16445 part 0 role 0 side 0
+[00:15:01] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16445 part 0 role 0 side 0
+[00:15:01] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16445 part 0 role 0 side 0
+[00:15:01] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16445 part 0 role 0 side 0
+[00:15:01] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16445 part 0 role 0 side 0
+[00:15:02] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16445 part 0 role 0 side 0
+[00:15:02] [Server thread/INFO] [visceral2]: [autotest] 05_spider: after harvest items=2 [String Spider Eye] bodies=1
+[00:15:02] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16445 part 0 role 0 side 0
+[00:15:02] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16492 part 0 role 0 side 0
+[00:15:03] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16492 part 0 role 0 side 0
+[00:15:03] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16492 part 0 role 0 side 0
+[00:15:03] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16492 part 0 role 0 side 0
+[00:15:03] [Client thread/INFO] [visceral2]: [autotest] 06_creeper: blood=GREEN parts=6 [H^>1 B^ Lrv>1 Llv>1 Lrv>1 Llv>1 ]
+[00:15:04] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16492 part 0 role 0 side 0
+[00:15:04] [Server thread/INFO] [visceral2]: [v2] hit minecraft:creeper for 1.0 (20.0 of 20.0), crit false, weapon 0, aim true, part 0 role 0 key g0, lethal false, severs 0
+[00:15:04] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16492 part 0 role 0 side 0
+[00:15:04] [Client thread/INFO] [visceral2]: [autotest] 06_creeper head hit +2: lean=(-0.07 0.00 0.00) part0(0)=(-0.21 0.00 0.00)
+[00:15:04] [Client thread/INFO] [visceral2]: [autotest] 06_creeper head hit +4: lean=(-0.11 0.00 0.00) part0(0)=(-0.34 0.00 0.00)
+[00:15:04] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16492 part 0 role 0 side 0
+[00:15:04] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16492 part 0 role 0 side 0
+[00:15:04] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16492 part 1 role 1 side 0
+[00:15:05] [Server thread/INFO] [visceral2]: [v2] hit minecraft:creeper for 1.0 (19.0 of 20.0), crit false, weapon 0, aim true, part 1 role 1 key g1, lethal false, severs 0
+[00:15:05] [Client thread/INFO] [visceral2]: [autotest] 06_creeper body hit +2: lean=(-0.07 0.00 0.00) part0(0)=(0.11 0.00 0.00) part1(1)=(0.13 0.00 0.00)
+[00:15:05] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16492 part 1 role 1 side 0
+[00:15:05] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16492 part 1 role 1 side 0
+[00:15:05] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16492 part 4 role 2 side -1
+[00:15:05] [Client thread/INFO] [visceral2]: [autotest] 06_creeper aim: mouse=ENTITY/16492 [0 0 t=-1.00] [1 1 t=-1.00] [2 2 t=3.06] [3 2 t=-1.00] [4 2 t=2.74] [5 2 t=-1.00] eye=(0.5, 5.620000004768372, -0.19999999999999996) look=(0.03261549398303032, -0.4544004797935486, 0.890156626701355)
+[00:15:05] [Server thread/INFO] [visceral2]: [v2] hit minecraft:creeper for 1.5 (20.0 of 20.0), crit true, weapon 0, aim true, part 4 role 2 key g4, lethal false, severs 0
+[00:15:05] [Server thread/INFO] [visceral2]: [v2] hit minecraft:creeper for 8.4 (18.5 of 20.0), crit false, weapon 0, aim true, part 4 role 2 key g4, lethal false, severs 1
+[00:15:05] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16492 part 2 role 2 side -1
+[00:15:06] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16492 part 2 role 2 side -1
+[00:15:06] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16492 part 2 role 2 side -1
+[00:15:06] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16492 part 2 role 2 side -1
+[00:15:06] [Client thread/INFO] [visceral2]: [autotest] 06_creeper: cuts on the living creature 1, gibs 10
+[00:15:06] [Server thread/INFO] [visceral2]: [autotest] 06_creeper: server severs 1
+[00:15:07] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16492 part 2 role 2 side -1
+[00:15:07] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16492 part 0 role 0 side 0
+[00:15:07] [Server thread/INFO] [visceral2]: [v2] hit minecraft:creeper for 1000.0 (20.0 of 20.0), crit false, weapon 0, aim true, part 0 role 0 key g0, lethal true, severs 1
+[00:15:07] [Client thread/INFO] [net.minecraft.advancements.AdvancementList]: Loaded 10 advancements
+[00:15:07] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16495 part 0 role 0 side 0
+[00:15:07] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16495 part 1 role 1 side 0
+[00:15:09] [Client thread/INFO] [visceral2]: [autotest] 06_creeper: ragdoll parts=6 joints=5 cut=1 crushed=1 loose=0 asleep=false y=4.14..4.42 (ground 4) severs=2 gibs=10 stains=65
+[00:15:09] [Client thread/INFO] [visceral2]: [autotest] 06_creeper: ragdoll jitter over 6 ticks after settling: 0.015 blocks (largest part movement)
+[00:15:09] [Client thread/INFO] [visceral2]: [autotest] 06_creeper: crosshair on body part box 1 (0.78 wide), aimed part 1 (body)
+[00:15:09] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16495 part 1 role 1 side 0
+[00:15:09] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16495 part 1 role 1 side 0
+[00:15:10] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16495 part 1 role 1 side 0
+[00:15:10] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16495 part 1 role 1 side 0
+[00:15:10] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16495 part 1 role 1 side 0
+[00:15:10] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16495 part 1 role 1 side 0
+[00:15:11] [Server thread/INFO] [visceral2]: [autotest] 06_creeper: after harvest items=1 [Gunpowder] bodies=1
+[00:15:11] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16495 part 1 role 1 side 0
+[00:15:11] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16538 part 4 role 0 side 0
+[00:15:11] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16538 part 4 role 0 side 0
+[00:15:12] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16538 part 4 role 0 side 0
+[00:15:12] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16538 part 4 role 0 side 0
+[00:15:12] [Client thread/INFO] [visceral2]: [autotest] 07_cow: blood=RED parts=6 [Lrv>5 Llv>5 Lrv>5 Llv>5 H^>5 B^ ]
+[00:15:12] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16538 part 4 role 0 side 0
+[00:15:12] [Server thread/INFO] [visceral2]: [v2] hit minecraft:cow for 6.0 (10.0 of 10.0), crit false, weapon 1, aim true, part 4 role 0 key g4, lethal true, severs 1
+[00:15:12] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16538 part 4 role 0 side 0
+[00:15:13] [Client thread/INFO] [visceral2]: [autotest] 07_cow head hit +2: no reaction state
+[00:15:13] [Client thread/INFO] [visceral2]: [autotest] 07_cow head hit +4: no reaction state
+[00:15:13] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16540 part 4 role 0 side 0
+[00:15:13] [Client thread/INFO] [visceral2]: [autotest] 07_cow body hit +2: no reaction state
+[00:15:15] [Client thread/INFO] [visceral2]: [autotest] 07_cow: cuts on the living creature 0 (dead), gibs 11
+[00:15:15] [Server thread/INFO] [visceral2]: [autotest] 07_cow: server severs -
+[00:15:18] [Client thread/INFO] [visceral2]: [autotest] 07_cow: ragdoll parts=6 joints=5 cut=1 crushed=0 loose=0 asleep=true y=4.12..4.47 (ground 4) severs=1 gibs=11 stains=66
+[00:15:18] [Client thread/INFO] [visceral2]: [autotest] 07_cow: ragdoll jitter over 6 ticks after settling: 0.000 blocks (largest part movement)
+[00:15:18] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16540 part 4 role 0 side 0
+[00:15:18] [Client thread/INFO] [visceral2]: [autotest] 07_cow: crosshair on body part box 4 (0.67 wide), aimed part 4 (head)
+[00:15:18] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16540 part 4 role 0 side 0
+[00:15:18] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16540 part 4 role 0 side 0
+[00:15:19] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16540 part 4 role 0 side 0
+[00:15:19] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16540 part 4 role 0 side 0
+[00:15:19] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16540 part 4 role 0 side 0
+[00:15:19] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16540 part 4 role 0 side 0
+[00:15:19] [Server thread/INFO] [visceral2]: [autotest] 07_cow: after harvest items=1 [Raw Beef] bodies=1
+[00:15:20] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16540 part 4 role 0 side 0
+[00:15:21] [Client thread/INFO] [visceral2]: [autotest] 08_wolf: blood=RED parts=8 [Hv>2 ov>2 B^ Lrv>2 Llv>2 Lrv>2 Llv>2 L^>2 ]
+[00:15:21] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16582 part 0 role 0 side 0
+[00:15:21] [Server thread/INFO] [visceral2]: [v2] hit minecraft:wolf for 9.0 (8.0 of 8.0), crit false, weapon 2, aim true, part 0 role 0 key g0, lethal true, severs 1
+[00:15:21] [Client thread/INFO] [visceral2]: [autotest] 08_wolf head hit +2: no reaction state
+[00:15:21] [Client thread/INFO] [visceral2]: [autotest] 08_wolf head hit +4: no reaction state
+[00:15:21] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16584 part 0 role 0 side 0
+[00:15:22] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16584 part 0 role 0 side 0
+[00:15:22] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16584 part 0 role 0 side 0
+[00:15:22] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16584 part 0 role 0 side 0
+[00:15:22] [Client thread/INFO] [visceral2]: [autotest] 08_wolf body hit +2: no reaction state
+[00:15:22] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16584 part 0 role 0 side 0
+[00:15:23] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16584 part 0 role 0 side 0
+[00:15:23] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16584 part 0 role 0 side 0
+[00:15:23] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16584 part 0 role 0 side 0
+[00:15:23] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16584 part 0 role 0 side 0
+[00:15:24] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16584 part 0 role 0 side 0
+[00:15:24] [Client thread/INFO] [visceral2]: [autotest] 08_wolf: cuts on the living creature 0 (dead), gibs 10
+[00:15:24] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16584 part 0 role 0 side 0
+[00:15:24] [Server thread/INFO] [visceral2]: [autotest] 08_wolf: server severs -
+[00:15:24] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16584 part 0 role 0 side 0
+[00:15:24] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16584 part 0 role 0 side 0
+[00:15:25] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16584 part 0 role 0 side 0
+[00:15:25] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16584 part 0 role 0 side 0
+[00:15:25] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16584 part 0 role 0 side 0
+[00:15:25] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16584 part 0 role 0 side 0
+[00:15:26] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16584 part 0 role 0 side 0
+[00:15:26] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16584 part 0 role 0 side 0
+[00:15:26] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16584 part 0 role 0 side 0
+[00:15:26] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16584 part 0 role 0 side 0
+[00:15:26] [Client thread/INFO] [visceral2]: [autotest] 08_wolf: ragdoll parts=8 joints=7 cut=1 crushed=0 loose=0 asleep=false y=4.06..4.27 (ground 4) severs=1 gibs=10 stains=70
+[00:15:26] [Client thread/INFO] [visceral2]: [autotest] 08_wolf: ragdoll jitter over 6 ticks after settling: 0.045 blocks (largest part movement)
+[00:15:27] [Client thread/INFO] [visceral2]: [autotest] 08_wolf: crosshair on body part box 0 (0.62 wide), aimed part 0 (head)
+[00:15:27] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16584 part 0 role 0 side 0
+[00:15:27] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16584 part 0 role 0 side 0
+[00:15:27] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16584 part 0 role 0 side 0
+[00:15:27] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16584 part 0 role 0 side 0
+[00:15:28] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16584 part 0 role 0 side 0
+[00:15:28] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16584 part 0 role 0 side 0
+[00:15:28] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16584 part 0 role 0 side 0
+[00:15:28] [Server thread/INFO] [visceral2]: [autotest] 08_wolf: after harvest items=0 [] bodies=1
+[00:15:28] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16584 part 0 role 0 side 0
+[00:15:29] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16621 part 3 role 2 side 1
+[00:15:29] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16621 part 3 role 2 side 1
+[00:15:29] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16621 part 3 role 2 side 1
+[00:15:29] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16621 part 0 role 1 side 0
+[00:15:30] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16621 part 0 role 1 side 0
+[00:15:30] [Client thread/INFO] [visceral2]: [autotest] 09_test_nested: blood=DARK parts=6 [B^ H^>0 Lr^>0 Ll^>0 Lrv>0 Llv>0 ]
+[00:15:30] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16621 part 1 role 0 side 0
+[00:15:30] [Server thread/INFO] [visceral2]: [v2] hit visceral2:test_nested for 0.94 (20.0 of 20.0), crit false, weapon 0, aim true, part 1 role 0 key g1, lethal false, severs 0
+[00:15:30] [Client thread/INFO] [visceral2]: [autotest] 09_test_nested head hit +2: lean=(-0.07 0.00 0.00) part1(0)=(-0.21 0.00 0.00)
+[00:15:30] [Client thread/INFO] [visceral2]: [autotest] 09_test_nested head hit +4: lean=(-0.12 0.00 0.00) part1(0)=(-0.34 0.00 0.00)
+[00:15:30] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16621 part 1 role 0 side 0
+[00:15:30] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16621 part 1 role 0 side 0
+[00:15:31] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16621 part 1 role 0 side 0
+[00:15:31] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16621 part 0 role 1 side 0
+[00:15:31] [Server thread/INFO] [visceral2]: [v2] hit visceral2:test_nested for 0.94 (19.06 of 20.0), crit false, weapon 0, aim true, part 0 role 1 key g0, lethal false, severs 0
+[00:15:31] [Client thread/INFO] [visceral2]: [autotest] 09_test_nested body hit +2: lean=(-0.09 0.00 0.00) part0(1)=(-0.11 0.00 0.00) part1(0)=(-0.09 0.00 0.00)
+[00:15:31] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16621 part 0 role 1 side 0
+[00:15:31] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16621 part 0 role 1 side 0
+[00:15:31] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16621 part 2 role 2 side -1
+[00:15:32] [Client thread/INFO] [visceral2]: [autotest] 09_test_nested aim: mouse=ENTITY/16621 [0 1 t=-1.00] [1 0 t=-1.00] [2 2 t=2.54] [3 2 t=-1.00] [4 2 t=-1.00] [5 2 t=-1.00] eye=(0.5, 5.620000004768372, -0.19999999999999996) look=(0.11551429331302643, -0.18548992276191711, 0.9758150577545166)
+[00:15:32] [Server thread/INFO] [visceral2]: [v2] hit visceral2:test_nested for 1.425 (20.0 of 20.0), crit true, weapon 0, aim true, part 2 role 2 key g2, lethal false, severs 0
+[00:15:32] [Server thread/INFO] [visceral2]: [v2] hit visceral2:test_nested for 8.2656 (18.575 of 20.0), crit false, weapon 0, aim true, part 2 role 2 key g2, lethal false, severs 1
+[00:15:32] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16621 part 0 role 1 side 0
+[00:15:32] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16621 part 0 role 1 side 0
+[00:15:32] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16621 part 0 role 1 side 0
+[00:15:32] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16621 part 0 role 1 side 0
+[00:15:33] [Client thread/INFO] [visceral2]: [autotest] 09_test_nested: cuts on the living creature 1, gibs 9
+[00:15:33] [Server thread/INFO] [visceral2]: [autotest] 09_test_nested: server severs 1
+[00:15:33] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16621 part 0 role 1 side 0
+[00:15:33] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16621 part 1 role 0 side 0
+[00:15:33] [Server thread/INFO] [visceral2]: [v2] hit visceral2:test_nested for 984.0 (20.0 of 20.0), crit false, weapon 0, aim true, part 1 role 0 key g1, lethal true, severs 1
+[00:15:33] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16624 part 1 role 0 side 0
+[00:15:33] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16624 part 0 role 1 side 0
+[00:15:35] [Client thread/INFO] [visceral2]: [autotest] 09_test_nested: ragdoll parts=6 joints=5 cut=1 crushed=1 loose=0 asleep=true y=4.12..4.35 (ground 4) severs=2 gibs=9 stains=82
+[00:15:35] [Client thread/INFO] [visceral2]: [autotest] 09_test_nested: ragdoll jitter over 6 ticks after settling: 0.004 blocks (largest part movement)
+[00:15:35] [Client thread/INFO] [visceral2]: [autotest] 09_test_nested: crosshair on nothing, aimed part 0 (body)
+[00:15:37] [Server thread/INFO] [visceral2]: [autotest] 09_test_nested: after harvest items=0 [] bodies=1
+[00:15:37] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16664 part 1 role 1 side 0
+[00:15:38] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16664 part 1 role 1 side 0
+[00:15:38] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16664 part 1 role 1 side 0
+[00:15:38] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16664 part 1 role 1 side 0
+[00:15:38] [Client thread/INFO] [visceral2]: [autotest] 10_sim_human: blood=RED parts=9 [Bv>3 B^>0 Ll^>1 B^ Lv>1 Lv>4 H^>1 L^>6 L^>7 ]
+[00:15:39] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16664 part 1 role 1 side 0
+[00:15:39] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16664 part 8 role 2 side 0
+[00:15:39] [Server thread/INFO] [visceral2]: [v2] hit srparasites:sim_human for 5.52 (15.0 of 15.0), crit false, weapon 1, aim true, part 8 role 2 key g8, lethal false, severs 0
+[00:15:39] [Client thread/INFO] [visceral2]: [autotest] 10_sim_human head hit +2: lean=(-0.06 0.00 0.00) part8(2)=(0.18 0.00 0.00)
+[00:15:39] [Client thread/INFO] [visceral2]: [autotest] 10_sim_human head hit +4: lean=(-0.11 0.00 0.00) part8(2)=(0.29 0.00 0.00)
+[00:15:39] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16664 part 8 role 2 side 0
+[00:15:39] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16664 part 8 role 2 side 0
+[00:15:39] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16664 part 8 role 2 side 0
+[00:15:39] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16664 part 5 role 2 side 0
+[00:15:40] [Server thread/INFO] [visceral2]: [v2] hit srparasites:sim_human for 5.52 (9.48 of 15.0), crit false, weapon 1, aim true, part 5 role 2 key g5, lethal false, severs 0
+[00:15:40] [Client thread/INFO] [visceral2]: [autotest] 10_sim_human body hit +2: lean=(-0.01 0.00 0.00) part5(2)=(0.69 0.00 0.00)
+[00:15:40] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16664 part 5 role 2 side 0
+[00:15:40] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16664 part 5 role 2 side 0
+[00:15:40] [Client thread/INFO] [visceral2]: [autotest] 10_sim_human aim: mouse=MISS/- [0 1 t=-1.00] [1 1 t=-1.00] [2 2 t=2.58] [3 1 t=-1.00] [4 2 t=-1.00] [5 2 t=-1.00] [6 0 t=-1.00] [7 2 t=-1.00] [8 2 t=-1.00] eye=(0.5, 5.620000004768372, -0.19999999999999996) look=(-0.20855847001075745, -0.15308141708374023, 0.9659401774406433)
+[00:15:40] [Server thread/INFO] [visceral2]: [v2] hit srparasites:sim_human for 8.639999 (15.0 of 15.0), crit true, weapon 1, aim true, part 5 role 2 key g5, lethal false, severs 1
+[00:15:40] [Server thread/INFO] [visceral2]: [v2] hit srparasites:sim_human for 5.8338 (6.3600006 of 15.0), crit false, weapon 1, aim true, part 5 role 2 key g5, lethal false, severs 0
+[00:15:41] [Client thread/INFO] [visceral2]: [autotest] 10_sim_human: cuts on the living creature 1, gibs 9
+[00:15:41] [Server thread/INFO] [visceral2]: [autotest] 10_sim_human: server severs 1
+[00:15:42] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16664 part 8 role 2 side 0
+[00:15:42] [Server thread/INFO] [visceral2]: [v2] hit srparasites:sim_human for 960.0 (15.0 of 15.0), crit false, weapon 1, aim true, part 8 role 2 key g8, lethal true, severs 1
+[00:15:42] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16667 part 1 role 1 side 0
+[00:15:42] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16667 part 7 role 2 side 0
+[00:15:42] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16667 part 1 role 1 side 0
+[00:15:44] [Client thread/INFO] [visceral2]: [autotest] 10_sim_human: ragdoll parts=9 joints=8 cut=2 crushed=0 loose=0 asleep=false y=4.15..4.49 (ground 4) severs=2 gibs=10 stains=82
+[00:15:44] [Client thread/INFO] [visceral2]: [autotest] 10_sim_human: ragdoll jitter over 6 ticks after settling: 0.017 blocks (largest part movement)
+[00:15:44] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16704 part 3 role 2 side 0
+[00:15:44] [Client thread/INFO] [visceral2]: [autotest] 10_sim_human: crosshair on EntityInfHumanHead, aimed part 3 (limb)
+[00:15:44] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16704 part 3 role 2 side 0
+[00:15:45] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16704 part 3 role 2 side 0
+[00:15:45] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16704 part 3 role 2 side 0
+[00:15:45] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16704 part 3 role 2 side 0
+[00:15:45] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16704 part 3 role 2 side 0
+[00:15:46] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16704 part 3 role 2 side 0
+[00:15:46] [Server thread/INFO] [visceral2]: [autotest] 10_sim_human: after harvest items=0 [] bodies=1
+[00:15:46] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16704 part 3 role 2 side 0
+[00:15:47] [Client thread/INFO] [visceral2]: [autotest] 11_rupter: blood=RED parts=4 [B^ B^>0 H^>1 L^>0 ]
+[00:15:47] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16708 part 1 role 1 side 0
+[00:15:47] [Server thread/INFO] [visceral2]: [v2] hit srparasites:rupter for 8.639999 (10.0 of 10.0), crit false, weapon 2, aim true, part 1 role 1 key g1, lethal false, severs 0
+[00:15:48] [Client thread/INFO] [visceral2]: [autotest] 11_rupter head hit +2: lean=(-0.09 0.00 0.00) part1(1)=(-0.08 0.00 0.00) part2(0)=(-0.06 0.00 0.00)
+[00:15:48] [Client thread/INFO] [visceral2]: [autotest] 11_rupter head hit +4: lean=(-0.15 0.00 0.00) part1(1)=(-0.12 0.00 0.00) part2(0)=(-0.10 0.00 0.00)
+[00:15:48] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16708 part 1 role 1 side 0
+[00:15:48] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16708 part 1 role 1 side 0
+[00:15:48] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16708 part 1 role 1 side 0
+[00:15:48] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16708 part 0 role 1 side 0
+[00:15:48] [Server thread/INFO] [visceral2]: [v2] hit srparasites:rupter for 6.354089 (1.3600006 of 10.0), crit false, weapon 2, aim true, part 0 role 1 key g0, lethal true, severs 1
+[00:15:48] [Client thread/INFO] [visceral2]: [autotest] 11_rupter body hit +2: no reaction state
+[00:15:49] [Server thread/INFO] [visceral2]: [v2] hit srparasites:rupter for 4.3658085 (10.0 of 10.0), crit false, weapon 2, aim true, part 0 role 1 key g0, lethal false, severs 0
+[00:15:49] [Server thread/INFO] [visceral2]: [v2] hit srparasites:rupter for 3.7127998 (5.6341915 of 10.0), crit false, weapon 2, aim true, part 0 role 1 key g0, lethal false, severs 0
+[00:15:50] [Client thread/INFO] [visceral2]: [autotest] 11_rupter: cuts on the living creature 0 (dead), gibs 7
+[00:15:50] [Server thread/INFO] [visceral2]: [autotest] 11_rupter: server severs 1
+[00:15:51] [Server thread/INFO] [visceral2]: [v2] hit srparasites:rupter for 960.0 (10.0 of 10.0), crit false, weapon 2, aim false, part -1 role 0 key r0, lethal true, severs 1
+[00:15:53] [Client thread/INFO] [visceral2]: [autotest] 11_rupter: ragdoll parts=4 joints=3 cut=0 crushed=1 loose=0 asleep=false y=4.42..4.75 (ground 4) severs=1 gibs=7 stains=83
+[00:15:53] [Client thread/INFO] [visceral2]: [autotest] 11_rupter: ragdoll jitter over 6 ticks after settling: 0.184 blocks (largest part movement)
+[00:15:53] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16710 part 0 role 1 side 0
+[00:15:53] [Client thread/INFO] [visceral2]: [autotest] 11_rupter: crosshair on body part box 0 (1.65 wide), aimed part 0 (body)
+[00:15:53] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16710 part 0 role 1 side 0
+[00:15:54] [Server thread/INFO] [visceral2]: [autotest] 11_rupter: after harvest items=1 [Rupter Viscera] bodies=1
+[00:15:55] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16751 part 2 role 2 side -1
+[00:15:55] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16751 part 2 role 2 side -1
+[00:15:55] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16751 part 2 role 2 side -1
+[00:15:56] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16751 part 2 role 2 side -1
+[00:15:56] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16751 part 3 role 3 side 0
+[00:15:56] [Client thread/INFO] [visceral2]: [autotest] 12_pri_longarms: blood=RED parts=18 [Bv>5 orv>0 Lrv>1 ov>0 ov>3 B^ B^>5 B^>6 Bl^>7 Bl^>8 Hl^>9 Ll^>10 or^>7 or^>12 or^>13 Lr^>14 olv>0 Llv>16 ]
+[00:15:56] [Server thread/INFO] [visceral2]: [v2] hit srparasites:pri_longarms for 0.62605006 (45.0 of 45.0), crit false, weapon 0, aim true, part 3 role 2 key g3, lethal false, severs 0
+[00:15:56] [Client thread/INFO] [visceral2]: [autotest] 12_pri_longarms head hit +2: lean=(-0.02 -0.00 -0.00) part3(3)=(0.15 -0.00 -0.02)
+[00:15:56] [Client thread/INFO] [visceral2]: [autotest] 12_pri_longarms head hit +4: lean=(-0.04 -0.00 -0.01) part3(3)=(0.31 -0.01 -0.05)
+[00:15:57] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16751 part 3 role 3 side 0
+[00:15:57] [Server thread/INFO] [visceral2]: [v2] hit srparasites:pri_longarms for 0.62605006 (44.37395 of 45.0), crit false, weapon 0, aim true, part 3 role 2 key g3, lethal false, severs 0
+[00:15:57] [Client thread/INFO] [visceral2]: [autotest] 12_pri_longarms body hit +2: lean=(-0.06 -0.00 -0.00) part3(3)=(0.18 0.00 0.00)
+[00:15:57] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16751 part 3 role 3 side 0
+[00:15:58] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16751 part 3 role 3 side 0
+[00:15:58] [Client thread/INFO] [visceral2]: [autotest] 12_pri_longarms aim: mouse=MISS/- [0 1 t=-1.00] [1 3 t=-1.00] [2 2 t=-1.00] [3 3 t=-1.00] [4 3 t=-1.00] [5 1 t=-1.00] [6 1 t=-1.00] [7 1 t=-1.00] [8 1 t=-1.00] [9 1 t=-1.00] [10 0 t=-1.00] [11 2 t=-1.00] [12 3 t=-1.00] [13 3 t=-1.00] [14 3 t=-1.00] [15 2 t=2.68] [16 3 t=-1.00] [17 2 t=-1.00] eye=(0.5, 5.620000004768372, -0.19999999999999996) look=(0.4727220833301544, 0.25059863924980164, 0.8448278903961182)
+[00:15:58] [Server thread/INFO] [visceral2]: [v2] hit srparasites:pri_longarms for 0.90045 (45.0 of 45.0), crit true, weapon 0, aim true, part 3 role 2 key g3, lethal false, severs 0
+[00:15:58] [Server thread/INFO] [visceral2]: [v2] hit srparasites:pri_longarms for 15.0 (44.09955 of 45.0), crit false, weapon 0, aim true, part 3 role 2 key g3, lethal false, severs 0
+[00:15:59] [Client thread/INFO] [visceral2]: [autotest] 12_pri_longarms: cuts on the living creature 0, gibs 6
+[00:15:59] [Server thread/INFO] [visceral2]: [autotest] 12_pri_longarms: server severs 0
+[00:15:59] [Server thread/INFO] [visceral2]: [v2] hit srparasites:pri_longarms for 15.0 (45.0 of 45.0), crit false, weapon 0, aim true, part 3 role 2 key g3, lethal false, severs 1
+[00:16:01] [Client thread/INFO] [visceral2]: [autotest] 12_pri_longarms: NO BODY
+[00:16:01] [Client thread/INFO] [visceral2]: [autotest] 12_pri_longarms: ragdoll jitter over 6 ticks after settling: 0.000 blocks (largest part movement)
+[00:16:02] [Client thread/INFO] [visceral2]: [autotest] no body to look at
+[00:16:02] [Client thread/INFO] [visceral2]: [autotest] 12_pri_longarms: crosshair on nothing, aimed part 3 (other)
+[00:16:02] [Client thread/INFO] [visceral2]: [autotest] no body to look at
+[00:16:02] [Client thread/INFO] [visceral2]: [autotest] no body to look at
+[00:16:03] [Client thread/INFO] [visceral2]: [autotest] no body to harvest
+[00:16:03] [Server thread/INFO] [visceral2]: [autotest] 12_pri_longarms: after harvest items=0 [] bodies=0
+[00:16:03] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16751 part 4 role 3 side 0
+[00:16:04] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16754 part 1 role 1 side 0
+[00:16:04] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16754 part 1 role 1 side 0
+[00:16:04] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16754 part 1 role 1 side 0
+[00:16:04] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16754 part 1 role 1 side 0
+[00:16:05] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16754 part 5 role 2 side 0
+[00:16:05] [Client thread/INFO] [visceral2]: [autotest] 13_sim_cow: blood=RED parts=11 [ov>1 B^ Llv>1 B^>1 H^>3 L^>4 B^>1 B^>6 Lrv>7 Llv>7 Lrv>1 ]
+[00:16:05] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16754 part 5 role 2 side 0
+[00:16:05] [Server thread/INFO] [visceral2]: [v2] hit srparasites:sim_cow for 5.52 (18.0 of 18.0), crit false, weapon 1, aim true, part 5 role 2 key g5, lethal false, severs 0
+[00:16:05] [Client thread/INFO] [visceral2]: [autotest] 13_sim_cow head hit +2: lean=(-0.11 0.00 -0.00) part4(0)=(-0.06 0.00 0.01) part5(2)=(-0.07 -0.06 0.01)
+[00:16:05] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16754 part 5 role 2 side 0
+[00:16:05] [Client thread/INFO] [visceral2]: [autotest] 13_sim_cow head hit +4: lean=(-0.14 0.00 -0.00) part4(0)=(-0.07 0.00 0.01) part5(2)=(-0.09 -0.07 0.01)
+[00:16:05] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16754 part 5 role 2 side 0
+[00:16:06] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16754 part 5 role 2 side 0
+[00:16:06] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16754 part 5 role 2 side 0
+[00:16:06] [Server thread/INFO] [visceral2]: [v2] hit srparasites:sim_cow for 5.52 (12.48 of 18.0), crit false, weapon 1, aim true, part 5 role 2 key g5, lethal false, severs 1
+[00:16:06] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16754 part 3 role 1 side 0
+[00:16:06] [Client thread/INFO] [visceral2]: [autotest] 13_sim_cow body hit +2: lean=(-0.11 -0.00 0.00) part4(0)=(0.29 0.00 -0.01) part5(2)=(0.37 0.06 -0.01)
+[00:16:06] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16754 part 3 role 1 side 0
+[00:16:06] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16754 part 3 role 1 side 0
+[00:16:06] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16754 part 1 role 1 side 0
+[00:16:07] [Client thread/INFO] [visceral2]: [autotest] 13_sim_cow aim: mouse=ENTITY/16754 [0 3 t=-1.00] [1 1 t=2.18] [2 2 t=-1.00] [3 1 t=-1.00] [4 0 t=-1.00] [5 2 t=1.74] [6 1 t=-1.00] [7 1 t=-1.00] [8 2 t=3.18] [9 2 t=-1.00] [10 2 t=2.28] eye=(0.5, 5.620000004768372, -0.19999999999999996) look=(0.06522008031606674, -0.39169973134994507, 0.9177410006523132)
+[00:16:07] [Server thread/INFO] [visceral2]: [v2] hit srparasites:sim_cow for 8.639999 (18.0 of 18.0), crit true, weapon 1, aim true, part 1 role 1 key g1, lethal false, severs 0
+[00:16:07] [Server thread/INFO] [visceral2]: [v2] hit srparasites:sim_cow for 7.191072 (9.360001 of 18.0), crit false, weapon 1, aim true, part 1 role 1 key g1, lethal false, severs 0
+[00:16:07] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16754 part 1 role 1 side 0
+[00:16:07] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16754 part 1 role 1 side 0
+[00:16:07] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16754 part 1 role 1 side 0
+[00:16:07] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16754 part 1 role 1 side 0
+[00:16:08] [Client thread/INFO] [visceral2]: [autotest] 13_sim_cow: cuts on the living creature 1, gibs 7
+[00:16:08] [Server thread/INFO] [visceral2]: [autotest] 13_sim_cow: server severs 1
+[00:16:08] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16754 part 1 role 1 side 0
+[00:16:08] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16754 part 3 role 1 side 0
+[00:16:08] [Server thread/INFO] [visceral2]: [v2] hit srparasites:sim_cow for 960.0 (18.0 of 18.0), crit false, weapon 1, aim true, part 3 role 1 key g3, lethal true, severs 1
+[00:16:08] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16754 part 5 role 2 side 0
+[00:16:08] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16757 part 5 role 2 side 0
+[00:16:10] [Client thread/INFO] [visceral2]: [autotest] 13_sim_cow: ragdoll parts=11 joints=10 cut=1 crushed=1 loose=0 asleep=false y=4.13..4.55 (ground 4) severs=2 gibs=7 stains=83
+[00:16:10] [Client thread/INFO] [visceral2]: [autotest] 13_sim_cow: ragdoll jitter over 6 ticks after settling: 0.041 blocks (largest part movement)
+[00:16:10] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16797 part 5 role 1 side 0
+[00:16:10] [Client thread/INFO] [visceral2]: [autotest] 13_sim_cow: crosshair on nothing, aimed part 5 (body)
+[00:16:12] [Server thread/INFO] [visceral2]: [autotest] 13_sim_cow: after harvest items=1 [Infected Flesh] bodies=1
+[00:16:12] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16814 part 0 role 1 side 0
+[00:16:13] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16814 part 0 role 1 side 0
+[00:16:13] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16814 part 0 role 1 side 0
+[00:16:13] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16814 part 0 role 1 side 0
+[00:16:13] [Client thread/INFO] [visceral2]: [autotest] 14_pri_reeker: blood=RED parts=7 [B^ B^>0 or^>1 B^>1 H^>3 o^>1 ol^>1 ]
+[00:16:14] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16814 part 0 role 1 side 0
+[00:16:14] [Server thread/INFO] [visceral2]: [v2] hit srparasites:pri_reeker for 5.90805 (40.0 of 40.0), crit false, weapon 2, aim true, part 0 role 1 key g0, lethal false, severs 0
+[00:16:14] [Client thread/INFO] [visceral2]: [autotest] 14_pri_reeker head hit +2: lean=(-0.10 0.00 0.00) part0(1)=(-0.06 0.00 0.00) part4(0)=(-0.04 0.00 0.00)
+[00:16:14] [Client thread/INFO] [visceral2]: [autotest] 14_pri_reeker head hit +4: lean=(-0.10 0.00 0.00) part0(1)=(-0.05 0.00 0.00) part4(0)=(-0.04 0.00 0.00)
+[00:16:15] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16814 part 0 role 1 side 0
+[00:16:15] [Server thread/INFO] [visceral2]: [v2] hit srparasites:pri_reeker for 4.601486 (34.09195 of 40.0), crit false, weapon 2, aim true, part 0 role 1 key g0, lethal false, severs 0
+[00:16:15] [Client thread/INFO] [visceral2]: [autotest] 14_pri_reeker body hit +2: lean=(-0.05 0.00 -0.00) part0(1)=(0.30 -0.01 -0.00) part4(0)=(0.24 0.00 -0.00)
+[00:16:15] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16814 part 0 role 1 side 0
+[00:16:15] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16814 part 0 role 1 side 0
+[00:16:15] [Client thread/INFO] [visceral2]: [autotest] 14_pri_reeker aim: mouse=ENTITY/16814 [0 1 t=1.73] [1 1 t=2.35] [2 3 t=-1.00] [3 1 t=2.04] [4 0 t=-1.00] [5 3 t=-1.00] [6 3 t=-1.00] eye=(0.5, 5.620000004768372, -0.19999999999999996) look=(-1.224319950807087E-16, -0.023007681593298912, 0.9997330904006958)
+[00:16:15] [Server thread/INFO] [visceral2]: [v2] hit srparasites:pri_reeker for 2.6605244 (40.0 of 40.0), crit false, weapon 2, aim true, part 0 role 1 key g0, lethal false, severs 0
+[00:16:15] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16814 part 0 role 1 side 0
+[00:16:15] [Server thread/INFO] [visceral2]: [v2] hit srparasites:pri_reeker for 13.833333 (37.339478 of 40.0), crit false, weapon 2, aim true, part 0 role 1 key g0, lethal false, severs 0
+[00:16:16] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16814 part 0 role 1 side 0
+[00:16:16] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16814 part 0 role 1 side 0
+[00:16:16] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16814 part 0 role 1 side 0
+[00:16:16] [Client thread/INFO] [visceral2]: [autotest] 14_pri_reeker: cuts on the living creature 0, gibs 6
+[00:16:16] [Server thread/INFO] [visceral2]: [autotest] 14_pri_reeker: server severs 0
+[00:16:16] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16814 part 0 role 1 side 0
+[00:16:17] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16814 part 0 role 1 side 0
+[00:16:17] [Server thread/INFO] [visceral2]: [v2] hit srparasites:pri_reeker for 13.833333 (40.0 of 40.0), crit false, weapon 2, aim true, part 0 role 1 key g0, lethal false, severs 0
+[00:16:19] [Client thread/INFO] [visceral2]: [autotest] 14_pri_reeker: NO BODY
+[00:16:19] [Client thread/INFO] [visceral2]: [autotest] 14_pri_reeker: ragdoll jitter over 6 ticks after settling: 0.000 blocks (largest part movement)
+[00:16:19] [Client thread/INFO] [visceral2]: [autotest] no body to look at
+[00:16:19] [Client thread/INFO] [visceral2]: [autotest] 14_pri_reeker: crosshair on nothing, aimed part 0 (body)
+[00:16:19] [Client thread/INFO] [visceral2]: [autotest] no body to look at
+[00:16:20] [Client thread/INFO] [visceral2]: [autotest] no body to look at
+[00:16:20] [Client thread/INFO] [visceral2]: [autotest] no body to harvest
+[00:16:21] [Server thread/INFO] [visceral2]: [autotest] 14_pri_reeker: after harvest items=0 [] bodies=0
+[00:16:21] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16816 part 1 role 1 side 0
+[00:16:21] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16816 part 1 role 1 side 0
+[00:16:22] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16816 part 1 role 1 side 0
+[00:16:22] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16816 part 1 role 1 side 0
+[00:16:22] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16816 part 0 role 0 side 0
+[00:16:22] [Server thread/INFO] [visceral2]: [v2] hit minecraft:zombie for 984.0 (20.0 of 20.0), crit false, weapon 0, aim true, part 0 role 0 key g0, lethal true, severs 1
+[00:16:22] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16818 part 1 role 1 side 0
+[00:16:23] [Client thread/INFO] [visceral2]: [autotest] skull crush: ragdoll parts=6 joints=5 cut=0 crushed=1 loose=0 asleep=false y=4.12..4.34 (ground 4) severs=1 gibs=5 stains=96
+[00:16:25] [Server thread/INFO] [visceral2]: [v2] hit minecraft:pig for 1.0 (10.0 of 10.0), crit false, weapon 4, aim false, part -1 role 1 key r1, lethal false, severs 0
+[00:16:26] [Client thread/INFO] [visceral2]: [autotest] explosion: NO BODY
+[00:16:27] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16857 part 1 role 1 side 0
+[00:16:27] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16857 part 1 role 1 side 0
+[00:16:27] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16857 part 1 role 1 side 0
+[00:16:27] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16857 part 1 role 1 side 0
+[00:16:28] [Server thread/INFO] [visceral2]: [v2] hit minecraft:skeleton for 8.0 (2.0 of 20.0), crit false, weapon 3, aim false, part -1 role 0 key r0, lethal true, severs 1
+[00:16:28] [Server thread/INFO] [net.minecraft.server.MinecraftServer]: Developer has made the advancement [Take Aim]
+[00:16:28] [Client thread/INFO] [net.minecraft.advancements.AdvancementList]: Loaded 10 advancements
+[00:16:28] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16857 part 1 role 1 side 0
+[00:16:28] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16861 part 1 role 1 side 0
+[00:16:28] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16861 part 5 role 2 side 1
+[00:16:28] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16861 part 4 role 2 side -1
+[00:16:29] [Client thread/INFO] [visceral2]: [autotest] arrow: ragdoll parts=6 joints=5 cut=0 crushed=1 loose=0 asleep=false y=4.09..4.25 (ground 4) severs=1 gibs=5 stains=96
+[00:16:30] [Server thread/INFO] [visceral2]: [v2] hit minecraft:zombie for 984.0 (20.0 of 20.0), crit false, weapon 0, aim false, part -1 role 2 key l-1u, lethal true, severs 1
+[00:16:30] [Server thread/INFO] [visceral2]: [v2] hit minecraft:zombie for 984.0 (20.0 of 20.0), crit false, weapon 0, aim false, part -1 role 2 key l-1u, lethal true, severs 1
+[00:16:30] [Server thread/INFO] [visceral2]: [v2] hit minecraft:zombie for 984.0 (20.0 of 20.0), crit false, weapon 0, aim false, part -1 role 2 key l1u, lethal true, severs 1
+[00:16:30] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 16926 part 2 role 2 side -1
+[00:16:33] [Server thread/INFO] [visceral2]: [autotest] pile: bodies on the server 3
+[00:16:35] [Client thread/INFO] [visceral2]: [autotest] walked through: player now at z=5.70 (bodies at z~3); bodies moved by walking: 0.00 0.00 0.18 
+[00:16:36] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 17026 part 4 role 0 side 0
+[00:16:36] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 17026 part 4 role 0 side 0
+[00:16:36] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 17026 part 4 role 0 side 0
+[00:16:36] [Server thread/INFO] [visceral2]: [v2] hit minecraft:cow for 1000.0 (10.0 of 10.0), crit false, weapon 0, aim true, part 4 role 0 key g4, lethal true, severs 1
+[00:16:36] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 17026 part 4 role 0 side 0
+[00:16:37] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 17028 part 4 role 0 side 0
+[00:16:37] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 17028 part 4 role 0 side 0
+[00:16:37] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 17028 part 5 role 1 side 0
+[00:16:43] [Server thread/INFO] [visceral2]: [autotest] timeout: bodies left 0, loot dropped as items 2
+[00:16:44] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 17072 part 4 role 0 side 0
+[00:16:44] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 17072 part 4 role 0 side 0
+[00:16:44] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 17072 part 4 role 0 side 0
+[00:16:44] [Server thread/INFO] [visceral2]: [v2] hit minecraft:cow for 1000.0 (10.0 of 10.0), crit false, weapon 0, aim true, part 4 role 0 key g4, lethal true, severs 1
+[00:16:44] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 17072 part 4 role 0 side 0
+[00:16:45] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 17074 part 4 role 0 side 0
+[00:16:45] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 17074 part 4 role 0 side 0
+[00:16:45] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 17074 part 5 role 1 side 0
+[00:16:45] [Server thread/INFO] [visceral2]: [autotest] harvest off: loot on the ground right away 2
+[00:16:49] [Client thread/INFO] [visceral2]: [autotest] end: stains=107 droplets=10 gibs=6 bodies=0
+[00:16:50] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 17113 part 1 role 1 side 0
+[00:16:50] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 17113 part 1 role 1 side 0
+[00:16:50] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 17113 part 1 role 1 side 0
+[00:16:50] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 17113 part 1 role 1 side 0
+[00:16:51] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 17113 part 1 role 1 side 0
+[00:16:52] [Client thread/INFO] [visceral2]: [autotest] report written: true
+[00:16:52] [Server thread/INFO] [visceral2]: [v2] hit minecraft:zombie for 984.0 (20.0 of 20.0), crit false, weapon 0, aim true, part 1 role 1 key g1, lethal true, severs 1
+[00:16:52] [Server thread/INFO] [visceral2]: [v2] hit minecraft:pig for 1000.0 (10.0 of 10.0), crit false, weapon 0, aim false, part -1 role 0 key r0, lethal true, severs 1
+[00:16:52] [Server thread/INFO] [visceral2]: [v2] aim from Developer: entity 17135 part 0 role 0 side 0
+[00:16:53] [Server thread/INFO] [net.minecraft.server.integrated.IntegratedServer]: Saving and pausing game...
+[00:16:53] [Server thread/INFO] [net.minecraft.server.MinecraftServer]: Saving chunks for level 'v2test'/overworld
+[00:16:54] [Client thread/INFO] [visceral2]: [autotest] before clear: bodies 2, stains 106, gibs 6
+[00:16:54] [Client thread/INFO] [visceral2]: [autotest] clicked Gore cleared
+[00:16:55] [Client thread/INFO] [visceral2]: [autotest] after clear: bodies 0, stains 0, gibs 0
+[00:16:55] [Client thread/INFO] [visceral2]: [autotest] done
+[00:16:55] [Client thread/INFO] [net.minecraft.client.Minecraft]: Stopping!
+[00:16:55] [Server thread/INFO] [net.minecraft.server.MinecraftServer]: Stopping server
+[00:16:55] [Server thread/INFO] [net.minecraft.server.MinecraftServer]: Saving players
+[00:16:55] [Server thread/INFO] [net.minecraft.server.MinecraftServer]: Saving worlds
+[00:16:55] [Server thread/INFO] [net.minecraft.server.MinecraftServer]: Saving chunks for level 'v2test'/overworld
+[00:16:55] [Server thread/INFO] [FML]: Unloading dimension 0
+[00:16:55] [Server thread/INFO] [FML]: Applying holder lookups
+[00:16:55] [Server thread/INFO] [FML]: Holder lookups applied
+[00:16:55] [Client thread/INFO] [net.minecraft.client.audio.SoundManager]: SoundSystem shutting down...
+[00:16:55] [Client thread/WARN] [net.minecraft.client.audio.SoundManager]: Author: Paul Lamb, www.paulscode.com
+[00:16:55] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.opengl, but that path is defined and not secure
+[00:16:55] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.opengl, but that path is defined and not secure

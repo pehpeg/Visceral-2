@@ -1,0 +1,170 @@
+01_zombie: blood=DARK parts=6 [H^>1 B^ Lr^>1 Ll^>1 Lrv>1 Llv>1 ]
+01_zombie head hit +2: lean=(0.00 0.00 0.00)
+01_zombie head hit +4: lean=(-0.03 0.00 0.00) part0(0)=(-0.10 0.00 0.00)
+01_zombie body hit +2: lean=(-0.05 0.00 0.00) part0(0)=(0.11 0.00 0.00) part1(1)=(0.11 0.00 0.00)
+01_zombie aim: mouse=ENTITY/16270 [0 0 t=-1.00] [1 1 t=-1.00] [2 2 t=2.00] [3 2 t=-1.00] [4 2 t=-1.00] [5 2 t=-1.00] eye=(0.5, 5.620000004768372, -0.19999999999999996) look=(0.1191474050283432, -0.11441396176815033, 0.9862512946128845)
+01_zombie: cuts on the living creature 1, gibs 1
+01_zombie: server severs 1
+01_zombie: ragdoll parts=6 joints=5 cut=2 crushed=0 loose=0 asleep=false y=4.12..4.29 (ground 4) severs=2 gibs=2 stains=41
+01_zombie: ragdoll jitter over 6 ticks after settling: 0.019 blocks (largest part movement)
+01_zombie: crosshair on nothing, aimed part 1 (body)
+01_zombie: after harvest items=0 [] bodies=3
+02_skeleton: blood=BONE parts=6 [H^>1 B^ Lr^>1 Ll^>1 Lrv>1 Llv>1 ]
+02_skeleton head hit +2: lean=(-0.04 0.00 0.00) part0(0)=(-0.13 0.00 0.00)
+02_skeleton head hit +4: lean=(-0.11 0.00 0.00) part0(0)=(-0.30 0.00 0.00)
+02_skeleton body hit +2: lean=(-0.10 0.00 0.00) part0(0)=(0.11 0.00 0.00) part1(1)=(0.13 0.00 0.00)
+02_skeleton aim: mouse=ENTITY/16315 [0 0 t=-1.00] [1 1 t=-1.00] [2 2 t=2.64] [3 2 t=-1.00] [4 2 t=-1.00] [5 2 t=-1.00] eye=(0.5, 5.620000004768372, -0.19999999999999996) look=(0.10165144503116608, -0.18577253818511963, 0.9773026704788208)
+02_skeleton: cuts on the living creature 1, gibs 3
+02_skeleton: server severs 1
+02_skeleton: ragdoll parts=6 joints=5 cut=2 crushed=0 loose=0 asleep=false y=4.25..4.73 (ground 4) severs=2 gibs=4 stains=41
+02_skeleton: ragdoll jitter over 6 ticks after settling: 0.265 blocks (largest part movement)
+02_skeleton: crosshair on nothing, aimed part 1 (body)
+02_skeleton: after harvest items=1 [Arrow] bodies=1
+03_pig: blood=RED parts=6 [H^>1 B^ Lrv>1 Llv>1 Lrv>1 Llv>1 ]
+03_pig head hit +2: lean=(-0.02 0.00 0.00) part0(0)=(0.10 0.00 0.00)
+03_pig head hit +4: lean=(-0.06 0.00 0.00) part0(0)=(0.23 0.00 0.00)
+03_pig body hit +2: lean=(-0.10 0.00 0.00) part0(0)=(-0.04 0.00 0.00)
+03_pig aim: mouse=ENTITY/16362 [0 0 t=1.85] [1 1 t=2.34] [2 2 t=3.24] [3 2 t=-1.00] [4 2 t=-1.00] [5 2 t=-1.00] eye=(0.5, 5.620000004768372, -0.19999999999999996) look=(0.04676220193505287, -0.4351666569709778, 0.899092972278595)
+03_pig: cuts on the living creature 0 (dead), gibs 5
+03_pig: server severs 1
+03_pig: ragdoll parts=6 joints=5 cut=1 crushed=0 loose=0 asleep=true y=4.13..4.39 (ground 4) severs=1 gibs=5 stains=47
+03_pig: ragdoll jitter over 6 ticks after settling: 0.000 blocks (largest part movement)
+03_pig: crosshair on body part box 0 (0.80 wide), aimed part 0 (head)
+03_pig: after harvest items=1 [Raw Porkchop] bodies=1
+04_villager: blood=RED parts=5 [H^>2 o^>2 B^ Lrv>2 Llv>2 ]
+04_villager head hit +2: lean=(-0.07 0.00 0.00) part0(0)=(-0.20 0.00 0.00)
+04_villager head hit +4: lean=(-0.12 0.00 0.00) part0(0)=(-0.34 0.00 0.00)
+04_villager body hit +2: lean=(-0.10 0.00 0.00) part0(0)=(0.07 0.00 0.00) part2(1)=(0.09 0.00 0.00)
+04_villager aim: mouse=ENTITY/16404 [0 0 t=-1.00] [1 3 t=2.70] [2 1 t=-1.00] [3 2 t=2.76] [4 2 t=-1.00] eye=(0.5, 5.620000004768372, -0.19999999999999996) look=(0.03325768560171127, -0.438099205493927, 0.8982691764831543)
+04_villager: cuts on the living creature 2, gibs 7
+04_villager: server severs 2
+04_villager: ragdoll parts=5 joints=4 cut=3 crushed=0 loose=0 asleep=true y=4.12..4.32 (ground 4) severs=3 gibs=8 stains=55
+04_villager: ragdoll jitter over 6 ticks after settling: 0.005 blocks (largest part movement)
+04_villager: crosshair on body part box 4 (0.76 wide), aimed part 4 (limb)
+04_villager: after harvest items=0 [] bodies=1
+05_spider: blood=GREEN parts=11 [Hv>1 B^ ov>1 Lrv>1 Llv>1 Lrv>1 Llv>1 Lrv>1 Llv>1 Lrv>1 Llv>1 ]
+05_spider head hit +2: lean=(-0.02 0.00 0.00) part0(0)=(0.12 0.00 0.00)
+05_spider head hit +4: lean=(-0.04 0.00 0.00) part0(0)=(0.24 0.00 0.00)
+05_spider body hit +2: no reaction state
+05_spider: cuts on the living creature 0 (dead), gibs 9
+05_spider: server severs 1
+05_spider: ragdoll parts=11 joints=10 cut=1 crushed=0 loose=0 asleep=false y=4.12..4.25 (ground 4) severs=1 gibs=9 stains=56
+05_spider: ragdoll jitter over 6 ticks after settling: 0.077 blocks (largest part movement)
+05_spider: crosshair on body part box 0 (0.58 wide), aimed part 0 (head)
+05_spider: after harvest items=2 [String Spider Eye] bodies=1
+06_creeper: blood=GREEN parts=6 [H^>1 B^ Lrv>1 Llv>1 Lrv>1 Llv>1 ]
+06_creeper head hit +2: lean=(-0.07 0.00 0.00) part0(0)=(-0.21 0.00 0.00)
+06_creeper head hit +4: lean=(-0.11 0.00 0.00) part0(0)=(-0.34 0.00 0.00)
+06_creeper body hit +2: lean=(-0.07 0.00 0.00) part0(0)=(0.11 0.00 0.00) part1(1)=(0.13 0.00 0.00)
+06_creeper aim: mouse=ENTITY/16492 [0 0 t=-1.00] [1 1 t=-1.00] [2 2 t=3.06] [3 2 t=-1.00] [4 2 t=2.74] [5 2 t=-1.00] eye=(0.5, 5.620000004768372, -0.19999999999999996) look=(0.03261549398303032, -0.4544004797935486, 0.890156626701355)
+06_creeper: cuts on the living creature 1, gibs 10
+06_creeper: server severs 1
+06_creeper: ragdoll parts=6 joints=5 cut=1 crushed=1 loose=0 asleep=false y=4.14..4.42 (ground 4) severs=2 gibs=10 stains=65
+06_creeper: ragdoll jitter over 6 ticks after settling: 0.015 blocks (largest part movement)
+06_creeper: crosshair on body part box 1 (0.78 wide), aimed part 1 (body)
+06_creeper: after harvest items=1 [Gunpowder] bodies=1
+07_cow: blood=RED parts=6 [Lrv>5 Llv>5 Lrv>5 Llv>5 H^>5 B^ ]
+07_cow head hit +2: no reaction state
+07_cow head hit +4: no reaction state
+07_cow body hit +2: no reaction state
+07_cow: cuts on the living creature 0 (dead), gibs 11
+07_cow: server severs -
+07_cow: ragdoll parts=6 joints=5 cut=1 crushed=0 loose=0 asleep=true y=4.12..4.47 (ground 4) severs=1 gibs=11 stains=66
+07_cow: ragdoll jitter over 6 ticks after settling: 0.000 blocks (largest part movement)
+07_cow: crosshair on body part box 4 (0.67 wide), aimed part 4 (head)
+07_cow: after harvest items=1 [Raw Beef] bodies=1
+08_wolf: blood=RED parts=8 [Hv>2 ov>2 B^ Lrv>2 Llv>2 Lrv>2 Llv>2 L^>2 ]
+08_wolf head hit +2: no reaction state
+08_wolf head hit +4: no reaction state
+08_wolf body hit +2: no reaction state
+08_wolf: cuts on the living creature 0 (dead), gibs 10
+08_wolf: server severs -
+08_wolf: ragdoll parts=8 joints=7 cut=1 crushed=0 loose=0 asleep=false y=4.06..4.27 (ground 4) severs=1 gibs=10 stains=70
+08_wolf: ragdoll jitter over 6 ticks after settling: 0.045 blocks (largest part movement)
+08_wolf: crosshair on body part box 0 (0.62 wide), aimed part 0 (head)
+08_wolf: after harvest items=0 [] bodies=1
+09_test_nested: blood=DARK parts=6 [B^ H^>0 Lr^>0 Ll^>0 Lrv>0 Llv>0 ]
+09_test_nested head hit +2: lean=(-0.07 0.00 0.00) part1(0)=(-0.21 0.00 0.00)
+09_test_nested head hit +4: lean=(-0.12 0.00 0.00) part1(0)=(-0.34 0.00 0.00)
+09_test_nested body hit +2: lean=(-0.09 0.00 0.00) part0(1)=(-0.11 0.00 0.00) part1(0)=(-0.09 0.00 0.00)
+09_test_nested aim: mouse=ENTITY/16621 [0 1 t=-1.00] [1 0 t=-1.00] [2 2 t=2.54] [3 2 t=-1.00] [4 2 t=-1.00] [5 2 t=-1.00] eye=(0.5, 5.620000004768372, -0.19999999999999996) look=(0.11551429331302643, -0.18548992276191711, 0.9758150577545166)
+09_test_nested: cuts on the living creature 1, gibs 9
+09_test_nested: server severs 1
+09_test_nested: ragdoll parts=6 joints=5 cut=1 crushed=1 loose=0 asleep=true y=4.12..4.35 (ground 4) severs=2 gibs=9 stains=82
+09_test_nested: ragdoll jitter over 6 ticks after settling: 0.004 blocks (largest part movement)
+09_test_nested: crosshair on nothing, aimed part 0 (body)
+09_test_nested: after harvest items=0 [] bodies=1
+10_sim_human: blood=RED parts=9 [Bv>3 B^>0 Ll^>1 B^ Lv>1 Lv>4 H^>1 L^>6 L^>7 ]
+10_sim_human head hit +2: lean=(-0.06 0.00 0.00) part8(2)=(0.18 0.00 0.00)
+10_sim_human head hit +4: lean=(-0.11 0.00 0.00) part8(2)=(0.29 0.00 0.00)
+10_sim_human body hit +2: lean=(-0.01 0.00 0.00) part5(2)=(0.69 0.00 0.00)
+10_sim_human aim: mouse=MISS/- [0 1 t=-1.00] [1 1 t=-1.00] [2 2 t=2.58] [3 1 t=-1.00] [4 2 t=-1.00] [5 2 t=-1.00] [6 0 t=-1.00] [7 2 t=-1.00] [8 2 t=-1.00] eye=(0.5, 5.620000004768372, -0.19999999999999996) look=(-0.20855847001075745, -0.15308141708374023, 0.9659401774406433)
+10_sim_human: cuts on the living creature 1, gibs 9
+10_sim_human: server severs 1
+10_sim_human: ragdoll parts=9 joints=8 cut=2 crushed=0 loose=0 asleep=false y=4.15..4.49 (ground 4) severs=2 gibs=10 stains=82
+10_sim_human: ragdoll jitter over 6 ticks after settling: 0.017 blocks (largest part movement)
+10_sim_human: crosshair on EntityInfHumanHead, aimed part 3 (limb)
+10_sim_human: after harvest items=0 [] bodies=1
+11_rupter: blood=RED parts=4 [B^ B^>0 H^>1 L^>0 ]
+11_rupter head hit +2: lean=(-0.09 0.00 0.00) part1(1)=(-0.08 0.00 0.00) part2(0)=(-0.06 0.00 0.00)
+11_rupter head hit +4: lean=(-0.15 0.00 0.00) part1(1)=(-0.12 0.00 0.00) part2(0)=(-0.10 0.00 0.00)
+11_rupter body hit +2: no reaction state
+11_rupter: cuts on the living creature 0 (dead), gibs 7
+11_rupter: server severs 1
+11_rupter: ragdoll parts=4 joints=3 cut=0 crushed=1 loose=0 asleep=false y=4.42..4.75 (ground 4) severs=1 gibs=7 stains=83
+11_rupter: ragdoll jitter over 6 ticks after settling: 0.184 blocks (largest part movement)
+11_rupter: crosshair on body part box 0 (1.65 wide), aimed part 0 (body)
+11_rupter: after harvest items=1 [§bRupter Viscera] bodies=1
+12_pri_longarms: blood=RED parts=18 [Bv>5 orv>0 Lrv>1 ov>0 ov>3 B^ B^>5 B^>6 Bl^>7 Bl^>8 Hl^>9 Ll^>10 or^>7 or^>12 or^>13 Lr^>14 olv>0 Llv>16 ]
+12_pri_longarms head hit +2: lean=(-0.02 -0.00 -0.00) part3(3)=(0.15 -0.00 -0.02)
+12_pri_longarms head hit +4: lean=(-0.04 -0.00 -0.01) part3(3)=(0.31 -0.01 -0.05)
+12_pri_longarms body hit +2: lean=(-0.06 -0.00 -0.00) part3(3)=(0.18 0.00 0.00)
+12_pri_longarms aim: mouse=MISS/- [0 1 t=-1.00] [1 3 t=-1.00] [2 2 t=-1.00] [3 3 t=-1.00] [4 3 t=-1.00] [5 1 t=-1.00] [6 1 t=-1.00] [7 1 t=-1.00] [8 1 t=-1.00] [9 1 t=-1.00] [10 0 t=-1.00] [11 2 t=-1.00] [12 3 t=-1.00] [13 3 t=-1.00] [14 3 t=-1.00] [15 2 t=2.68] [16 3 t=-1.00] [17 2 t=-1.00] eye=(0.5, 5.620000004768372, -0.19999999999999996) look=(0.4727220833301544, 0.25059863924980164, 0.8448278903961182)
+12_pri_longarms: cuts on the living creature 0, gibs 6
+12_pri_longarms: server severs 0
+12_pri_longarms: NO BODY
+12_pri_longarms: ragdoll jitter over 6 ticks after settling: 0.000 blocks (largest part movement)
+no body to look at
+12_pri_longarms: crosshair on nothing, aimed part 3 (other)
+no body to look at
+no body to look at
+no body to harvest
+12_pri_longarms: after harvest items=0 [] bodies=0
+13_sim_cow: blood=RED parts=11 [ov>1 B^ Llv>1 B^>1 H^>3 L^>4 B^>1 B^>6 Lrv>7 Llv>7 Lrv>1 ]
+13_sim_cow head hit +2: lean=(-0.11 0.00 -0.00) part4(0)=(-0.06 0.00 0.01) part5(2)=(-0.07 -0.06 0.01)
+13_sim_cow head hit +4: lean=(-0.14 0.00 -0.00) part4(0)=(-0.07 0.00 0.01) part5(2)=(-0.09 -0.07 0.01)
+13_sim_cow body hit +2: lean=(-0.11 -0.00 0.00) part4(0)=(0.29 0.00 -0.01) part5(2)=(0.37 0.06 -0.01)
+13_sim_cow aim: mouse=ENTITY/16754 [0 3 t=-1.00] [1 1 t=2.18] [2 2 t=-1.00] [3 1 t=-1.00] [4 0 t=-1.00] [5 2 t=1.74] [6 1 t=-1.00] [7 1 t=-1.00] [8 2 t=3.18] [9 2 t=-1.00] [10 2 t=2.28] eye=(0.5, 5.620000004768372, -0.19999999999999996) look=(0.06522008031606674, -0.39169973134994507, 0.9177410006523132)
+13_sim_cow: cuts on the living creature 1, gibs 7
+13_sim_cow: server severs 1
+13_sim_cow: ragdoll parts=11 joints=10 cut=1 crushed=1 loose=0 asleep=false y=4.13..4.55 (ground 4) severs=2 gibs=7 stains=83
+13_sim_cow: ragdoll jitter over 6 ticks after settling: 0.041 blocks (largest part movement)
+13_sim_cow: crosshair on nothing, aimed part 5 (body)
+13_sim_cow: after harvest items=1 [Infected Flesh] bodies=1
+14_pri_reeker: blood=RED parts=7 [B^ B^>0 or^>1 B^>1 H^>3 o^>1 ol^>1 ]
+14_pri_reeker head hit +2: lean=(-0.10 0.00 0.00) part0(1)=(-0.06 0.00 0.00) part4(0)=(-0.04 0.00 0.00)
+14_pri_reeker head hit +4: lean=(-0.10 0.00 0.00) part0(1)=(-0.05 0.00 0.00) part4(0)=(-0.04 0.00 0.00)
+14_pri_reeker body hit +2: lean=(-0.05 0.00 -0.00) part0(1)=(0.30 -0.01 -0.00) part4(0)=(0.24 0.00 -0.00)
+14_pri_reeker aim: mouse=ENTITY/16814 [0 1 t=1.73] [1 1 t=2.35] [2 3 t=-1.00] [3 1 t=2.04] [4 0 t=-1.00] [5 3 t=-1.00] [6 3 t=-1.00] eye=(0.5, 5.620000004768372, -0.19999999999999996) look=(-1.224319950807087E-16, -0.023007681593298912, 0.9997330904006958)
+14_pri_reeker: cuts on the living creature 0, gibs 6
+14_pri_reeker: server severs 0
+14_pri_reeker: NO BODY
+14_pri_reeker: ragdoll jitter over 6 ticks after settling: 0.000 blocks (largest part movement)
+no body to look at
+14_pri_reeker: crosshair on nothing, aimed part 0 (body)
+no body to look at
+no body to look at
+no body to harvest
+14_pri_reeker: after harvest items=0 [] bodies=0
+skull crush: ragdoll parts=6 joints=5 cut=0 crushed=1 loose=0 asleep=false y=4.12..4.34 (ground 4) severs=1 gibs=5 stains=96
+explosion: NO BODY
+arrow: ragdoll parts=6 joints=5 cut=0 crushed=1 loose=0 asleep=false y=4.09..4.25 (ground 4) severs=1 gibs=5 stains=96
+pile: bodies on the server 3
+walked through: player now at z=5.70 (bodies at z~3); bodies moved by walking: 0.00 0.00 0.18 
+timeout: bodies left 0, loot dropped as items 2
+harvest off: loot on the ground right away 2
+end: stains=107 droplets=10 gibs=6 bodies=0
+report written: true
+before clear: bodies 2, stains 106, gibs 6
+clicked Gore cleared
+after clear: bodies 0, stains 0, gibs 0

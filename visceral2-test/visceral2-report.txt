@@ -1,0 +1,105 @@
+Visceral 2 1.0.0 report, Tue Dec 08 00:16:52 UTC 2026
+single player: true, hook installed: true
+
+== what you're looking at
+nothing (look at a creature or a body and run it again)
+
+== counts
+bodies 0, loose parts 6, stains 106, drops 8
+last hit: minecraft:cow#17072 part 4 role 0 dmg 1000.0 weapon 0 lethal
+
+== recent events
+00:15:21 sever minecraft:wolf#16582 part 0 mode 0 at 0.03
+00:15:21 body of minecraft:wolf: ragdoll from its model, 8 parts
+00:15:27 hit body of minecraft:wolf part 0 role 0 dmg 9.0 weapon 2
+00:15:29 rig for visceral2:test_nested#16621: 6 parts
+00:15:30 hit visceral2:test_nested#16621 part 1 role 0 dmg 0.9 weapon 0
+00:15:31 hit visceral2:test_nested#16621 part 0 role 1 dmg 0.9 weapon 0
+00:15:32 hit visceral2:test_nested#16621 part 2 role 2 dmg 1.4 CRIT weapon 0
+00:15:32 hit visceral2:test_nested#16621 part 2 role 2 dmg 8.3 weapon 0
+00:15:32 sever visceral2:test_nested#16621 part 2 mode 1 at 0.16
+00:15:33 hit visceral2:test_nested#16621 part 1 role 0 dmg 984.0 weapon 0 lethal
+00:15:33 sever visceral2:test_nested#16621 part 1 mode 2 at 0.50
+00:15:33 body of visceral2:test_nested: ragdoll from its model, 6 parts
+00:15:36 hit body of visceral2:test_nested part -1 role 3 dmg 1.0 weapon 0
+00:15:37 rig for srparasites:sim_human#16664: 9 parts
+00:15:39 hit srparasites:sim_human#16664 part 8 role 2 dmg 5.5 weapon 1
+00:15:40 hit srparasites:sim_human#16664 part 5 role 2 dmg 5.5 weapon 1
+00:15:40 hit srparasites:sim_human#16664 part 5 role 2 dmg 8.6 CRIT weapon 1
+00:15:40 sever srparasites:sim_human#16664 part 5 mode 0 at 0.56
+00:15:40 hit srparasites:sim_human#16664 part 5 role 2 dmg 5.8 weapon 1
+00:15:42 hit srparasites:sim_human#16664 part 8 role 2 dmg 960.0 weapon 1 lethal
+00:15:42 sever srparasites:sim_human#16664 part 8 mode 0 at 0.50
+00:15:42 body of srparasites:sim_human: ragdoll from its model, 9 parts
+00:15:43 rig for srparasites:sim_humanhead#16704: 4 parts
+00:15:44 hit body of srparasites:sim_human part -1 role 3 dmg 6.0 weapon 1
+00:15:46 rig for srparasites:rupter#16708: 4 parts
+00:15:48 hit srparasites:rupter#16708 part 1 role 1 dmg 8.6 weapon 2
+00:15:48 hit srparasites:rupter#16708 part 0 role 1 dmg 6.4 weapon 2 lethal
+00:15:48 sever srparasites:rupter#16708 part 0 mode 2 at 0.50
+00:15:48 body of srparasites:rupter: ragdoll from its model, 4 parts
+00:15:53 hit body of srparasites:rupter part 0 role 1 dmg 9.0 weapon 2
+00:15:54 sever body of srparasites:rupter part 0 mode 2 (harvest)
+00:15:55 rig for srparasites:pri_longarms#16751: 18 parts
+00:15:56 hit srparasites:pri_longarms#16751 part 3 role 2 dmg 0.6 weapon 0
+00:15:57 hit srparasites:pri_longarms#16751 part 3 role 2 dmg 0.6 weapon 0
+00:15:58 hit srparasites:pri_longarms#16751 part 3 role 2 dmg 0.9 CRIT weapon 0
+00:15:58 hit srparasites:pri_longarms#16751 part 3 role 2 dmg 15.0 weapon 0
+00:15:59 hit srparasites:pri_longarms#16751 part 3 role 2 dmg 15.0 weapon 0
+00:15:59 sever srparasites:pri_longarms#16751 part 3 mode 1 at 0.13
+00:16:04 rig for srparasites:sim_cow#16754: 11 parts
+00:16:05 hit srparasites:sim_cow#16754 part 5 role 2 dmg 5.5 weapon 1
+00:16:06 hit srparasites:sim_cow#16754 part 5 role 2 dmg 5.5 weapon 1
+00:16:06 sever srparasites:sim_cow#16754 part 5 mode 0 at 0.31
+00:16:07 hit srparasites:sim_cow#16754 part 1 role 1 dmg 8.6 CRIT weapon 1
+00:16:07 hit srparasites:sim_cow#16754 part 1 role 1 dmg 7.2 weapon 1
+00:16:08 hit srparasites:sim_cow#16754 part 3 role 1 dmg 960.0 weapon 1 lethal
+00:16:08 sever srparasites:sim_cow#16754 part 3 mode 2 at 0.50
+00:16:08 body of srparasites:sim_cow: ragdoll from its model, 11 parts
+00:16:10 rig for srparasites:buglin#16797: 11 parts
+00:16:11 hit body of srparasites:sim_cow part -1 role 3 dmg 6.0 weapon 1
+00:16:11 sever body of srparasites:sim_cow part 1 mode 2 (harvest)
+00:16:12 rig for srparasites:pri_reeker#16814: 7 parts
+00:16:14 hit srparasites:pri_reeker#16814 part 0 role 1 dmg 5.9 weapon 2
+00:16:15 hit srparasites:pri_reeker#16814 part 0 role 1 dmg 4.6 weapon 2
+00:16:15 hit srparasites:pri_reeker#16814 part 0 role 1 dmg 2.7 weapon 2
+00:16:15 hit srparasites:pri_reeker#16814 part 0 role 1 dmg 13.8 weapon 2
+00:16:17 hit srparasites:pri_reeker#16814 part 0 role 1 dmg 13.8 weapon 2
+00:16:22 hit minecraft:zombie#16816 part 0 role 0 dmg 984.0 weapon 0 lethal
+00:16:22 sever minecraft:zombie#16816 part 0 mode 2 at 0.50
+00:16:22 body of minecraft:zombie: ragdoll from its model, 6 parts
+00:16:25 hit minecraft:pig#16855 part -1 role 1 dmg 1.0 weapon 4
+00:16:28 hit minecraft:skeleton#16857 part -1 role 0 dmg 8.0 weapon 3 lethal
+00:16:28 sever minecraft:skeleton#16857 part 0 mode 2 at 0.50
+00:16:28 body of minecraft:skeleton: ragdoll from its model, 6 parts
+00:16:30 hit minecraft:zombie#16903 part -1 role 2 dmg 984.0 weapon 0 lethal
+00:16:30 sever minecraft:zombie#16903 part 2 mode 1 at 0.17
+00:16:30 hit minecraft:zombie#16904 part -1 role 2 dmg 984.0 weapon 0 lethal
+00:16:30 sever minecraft:zombie#16904 part 2 mode 1 at 0.09
+00:16:30 hit minecraft:zombie#16905 part -1 role 2 dmg 984.0 weapon 0 lethal
+00:16:30 sever minecraft:zombie#16905 part 3 mode 1 at 0.17
+00:16:30 body of minecraft:zombie: ragdoll from its model, 6 parts
+00:16:30 body of minecraft:zombie: ragdoll from its model, 6 parts
+00:16:30 body of minecraft:zombie: ragdoll from its model, 6 parts
+00:16:33 hit body of minecraft:zombie part -1 role 3 dmg 1.0 weapon 0
+00:16:33 hit body of minecraft:zombie part -1 role 3 dmg 0.4 weapon 0
+00:16:36 hit minecraft:cow#17026 part 4 role 0 dmg 1000.0 weapon 0 lethal
+00:16:36 sever minecraft:cow#17026 part 4 mode 2 at 0.50
+00:16:36 body of minecraft:cow: ragdoll from its model, 6 parts
+00:16:44 hit minecraft:cow#17072 part 4 role 0 dmg 1000.0 weapon 0 lethal
+00:16:44 sever minecraft:cow#17072 part 4 mode 1 at 0.03
+00:16:44 body of minecraft:cow: ragdoll from its model, 6 parts
+
+== errors
+
+== settings
+gameplay: harvestBodies=true bodies=true bodySeconds=90 limbDamage=0.4 headDamage=0.6
+visuals: bloodAmount=1.0 hitReactions=1.0 gibSeconds=60
+
+== mods
+minecraft 1.12.2
+mcp 9.42
+FML 8.0.99.99
+forge 14.23.5.2847
+visceral2 1.0.0
+srparasites 1.9.19
