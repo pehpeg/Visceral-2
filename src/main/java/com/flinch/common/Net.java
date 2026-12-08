@@ -27,7 +27,8 @@ public final class Net {
     /** Sends a hit to everyone tracking the creature, and to the creature itself if it's a player. */
     public static void send(Entity target, Hit hit) {
         if (!(target.world instanceof WorldServer)) return;
-        for (EntityPlayerMP p : ((WorldServer) target.world).getEntityTracker().getTrackingPlayers(target)) CHANNEL.sendTo(hit, p);
+        for (net.minecraft.entity.player.EntityPlayer p : ((WorldServer) target.world).getEntityTracker().getTrackingPlayers(target))
+            if (p instanceof EntityPlayerMP) CHANNEL.sendTo(hit, (EntityPlayerMP) p);
         if (target instanceof EntityPlayerMP) CHANNEL.sendTo(hit, (EntityPlayerMP) target);
     }
 
