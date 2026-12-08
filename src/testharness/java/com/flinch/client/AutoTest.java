@@ -72,6 +72,15 @@ public class AutoTest {
     }
 
     /** test only: hold the creature in frame (vanilla knockback flings it out of the shot); the mod itself never touches knockback */
+    /** test only: the creature is put back on its spot between blows, which vanilla reads as walking (leg swing) */
+    @SubscribeEvent
+    public static void noWalk(net.minecraftforge.client.event.RenderLivingEvent.Pre<?> e) {
+        if (current != null && e.getEntity().getEntityId() == current.getEntityId()) {
+            e.getEntity().limbSwingAmount = 0;
+            e.getEntity().prevLimbSwingAmount = 0;
+        }
+    }
+
     @SubscribeEvent
     public static void noFling(net.minecraftforge.event.entity.living.LivingKnockBackEvent e) {
         if (!(e.getEntity() instanceof net.minecraft.entity.player.EntityPlayer)) e.setCanceled(true);
