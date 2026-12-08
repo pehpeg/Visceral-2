@@ -140,6 +140,22 @@ public class AutoTest {
         t = scene(t, "5_night_lights", 18000, 8, 3, 1, 10, 30);
         t = scene(t, "6_trees_against_sun", 1500, 7, 11, 7, -90, -4);
 
+        // what the effects see, for finding artifacts
+        at(t, () -> { cmd("time set 6000"); place(5, 2.2, 5, 135, 25); });
+        for (int v = 1; v <= 3; v++) {
+            final int view = v;
+            at(t + 50 + v * 6, () -> Post.debugView = view);
+            at(t + 50 + v * 6 + 4, () -> shot("debug_" + view + "_corner"));
+        }
+        at(t + 50 + 4 * 6, () -> { cmd("time set 18000"); place(8, 3, 1, 10, 30); });
+        for (int v = 1; v <= 3; v++) {
+            final int view = v;
+            at(t + 100 + v * 6, () -> Post.debugView = view);
+            at(t + 100 + v * 6 + 4, () -> shot("debug_" + view + "_floor"));
+        }
+        at(t + 130, () -> Post.debugView = 0);
+        t += 134;
+
         // cost of each quality, measured in the noon landscape
         at(t, () -> { cmd("time set 6000"); place(7, 30, 7, 0, 12); });
         t += 40;

@@ -46,6 +46,8 @@ public final class Post {
     private static int errorFrames;
     public static final Gl.Timer TIMER = new Gl.Timer();
     public static int frames;
+    /** 0 off, 1 ambient occlusion, 2 depth contours, 3 raw ambient occlusion (for the test and bug reports) */
+    public static int debugView;
 
     private static final FloatBuffer BUF = BufferUtils.createFloatBuffer(16);
     private static final float[] proj = new float[16], view = new float[16];
@@ -332,6 +334,7 @@ public final class Post {
             composite.f("vignette", grade ? (float) VConfig.vignette : 0);
             composite.f("grain", grade ? (float) VConfig.filmGrain * 0.06f : 0);
             composite.f("frame", frames % 1000);
+            composite.i("debugView", debugView);
             quad();
         } finally {
             TIMER.end();

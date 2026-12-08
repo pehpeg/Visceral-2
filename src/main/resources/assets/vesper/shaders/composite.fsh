@@ -26,6 +26,7 @@ uniform float mist;           // 0: haze takes the sky's color, 1: a cold grey m
 uniform float vignette;
 uniform float grain;
 uniform float frame;
+uniform int debugView;        // 0 off, 1 ambient occlusion, 2 depth contours, 3 raw ambient occlusion
 varying vec2 uv;
 
 vec3 viewPos(vec2 p, float d) {
@@ -42,6 +43,8 @@ void main() {
     vec3 P = viewPos(uv, d);
     float dist = length(P);
 
+    if (debugView == 2) { gl_FragColor = vec4(vec3(sky ? 0.0 : fract(dist)), 1.0); return; }
+    if (debugView == 3) { gl_FragColor = vec4(texture2D(aoTex, uv).rrr, 1.0); return; }
     if (useAo > 0.0 && !sky) {
         // a small blur that doesn't cross edges: neighbours at a different depth count less
         float z = -P.z;
@@ -56,6 +59,7 @@ void main() {
         }
         float ao = sum / wsum;
         ao = 1.0 - (1.0 - ao) * useAo;
+        if (debugView == 1) { gl_FragColor = vec4(vec3(ao), 1.0); return; }
         // light sources and bright lit faces keep their light
         col *= mix(clamp(ao, 0.0, 1.0), 1.0, smoothstep(0.75, 1.0, luma(col)) * 0.6);
     }
@@ -77,14 +81,15 @@ void main() {
     }
 
     if (shaftStrength > 0.0) {
-        col += texture2D(shaftTex, uv).r * lightColor * shaftStrength;
+        col += texture2D(shaftTex, uv).r * lightColor * shaftStrength * (1.0 - luma(col) * 0.75);
     }
 
     // color grade
     col *= grade.x;
     float l = luma(col);
     col = mix(vec3(l), col, grade.z);
-    col = (col - 0.5) * grade.y + 0.5;
+    col = (col - 0.32) * grade.y + 0.32;
+    col = max(col, col * 0.35 + 0.006 * grade.y);   // never crush the darks to pure black
     col *= vec3(1.0 + grade.w, 1.0 + grade.w * 0.2, 1.0 - grade.w);
     // cold shadows, warm light
     float lt = luma(clamp(col, 0.0, 1.0));

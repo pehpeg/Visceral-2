@@ -40,7 +40,7 @@ public class VConfig {
     @Config.Comment("Rays of light from the sun and moon through trees, clouds and terrain.")
     public static boolean lightShafts = true;
     @Config.RangeDouble(min = 0, max = 2)
-    public static double shaftStrength = 0.5;
+    public static double shaftStrength = 0.4;
 
     @Config.Comment("Haze in the distance and low valleys, tinted by the sun.")
     public static boolean atmosphere = true;
@@ -50,7 +50,7 @@ public class VConfig {
     @Config.Comment("Color grading and vignette.")
     public static boolean colorGrading = true;
     @Config.RangeDouble(min = 0, max = 1)
-    public static double vignette = 0.45;
+    public static double vignette = 0.35;
     @Config.Comment("Fine film grain (0 = none).")
     @Config.RangeDouble(min = 0, max = 1)
     public static double filmGrain = 0.25;
@@ -84,7 +84,7 @@ public class VConfig {
 
     public static float[] grade() {
         switch (look) {
-            case DARK_FANTASY: return new float[]{0.92f, 1.2f, 0.7f, 0.0f, 0.86f, 0.95f, 1.1f, 1.1f, 1.0f, 0.84f, 0.75f};
+            case DARK_FANTASY: return new float[]{1.0f, 1.12f, 0.7f, 0.0f, 0.86f, 0.95f, 1.1f, 1.1f, 1.0f, 0.84f, 0.75f};
             case WARM: return new float[]{1.03f, 1.08f, 1.12f, 0.09f, 1, 1, 1, 1, 1, 1, 0};
             case GRIM: return new float[]{0.95f, 1.16f, 0.75f, -0.05f, 0.94f, 0.98f, 1.06f, 1.03f, 1.0f, 0.95f, 0.45f};
             case VIVID: return new float[]{1.02f, 1.12f, 1.3f, 0.03f, 1, 1, 1, 1, 1, 1, 0};
