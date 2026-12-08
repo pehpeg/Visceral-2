@@ -35,6 +35,33 @@ public final class ClientHits {
 
     static final Map<Integer, Reaction> REACTIONS = new HashMap<>();
     private static final Map<Integer, List<Pending>> PENDING = new HashMap<>();
+    /** creatures whose models aren't made of Minecraft's parts: the whole creature tilts away from the blow */
+    static final Map<Integer, Tilt> TILTS = new HashMap<>();
+    private static int tiltPushed = Integer.MIN_VALUE;
+
+    static final class Tilt {
+        float ax, az, vx, vz;
+        long last = System.nanoTime();
+
+        void advance() {
+            long now = System.nanoTime();
+            float dt = Math.min(0.05f, (now - last) / 1e9f);
+            last = now;
+            float k = (float) FConfig.recovery * 0.6f, c = 2 * (float) Math.sqrt(k) * 0.6f;
+            for (int i = 0; i < 4; i++) {
+                float h = dt / 4;
+                vx += (-k * ax - c * vx) * h;
+                vz += (-k * az - c * vz) * h;
+                ax = Math.max(-0.4f, Math.min(0.4f, ax + vx * h));
+                az = Math.max(-0.4f, Math.min(0.4f, az + vz * h));
+            }
+        }
+
+        boolean settled() {
+            return Math.abs(ax) + Math.abs(az) + Math.abs(vx) + Math.abs(vz) < 1e-3f;
+        }
+    }
+
     /** the last hits placed, for the debug screen and the test */
     static final List<String> LOG = new ArrayList<>();
 
@@ -72,9 +99,22 @@ public final class ClientHits {
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onPre(RenderLivingEvent.Pre<?> ev) {
         Parts.ctx = null;
+        tiltPushed = Integer.MIN_VALUE;
         if (!FConfig.enabled || Parts.broken()) return;
         EntityLivingBase e = ev.getEntity();
         int id = e.getEntityId();
+        Tilt tilt = TILTS.get(id);
+        if (tilt != null) {
+            tilt.advance();
+            float ang = (float) Math.sqrt(tilt.ax * tilt.ax + tilt.az * tilt.az);
+            if (ang > 1e-4f) {
+                net.minecraft.client.renderer.GlStateManager.pushMatrix();
+                net.minecraft.client.renderer.GlStateManager.translate(ev.getX(), ev.getY(), ev.getZ());
+                net.minecraft.client.renderer.GlStateManager.rotate((float) Math.toDegrees(ang), tilt.ax / ang, 0, tilt.az / ang);
+                net.minecraft.client.renderer.GlStateManager.translate(-ev.getX(), -ev.getY(), -ev.getZ());
+                tiltPushed = id;
+            }
+        }
         Reaction r = REACTIONS.get(id);
         List<Pending> pend = PENDING.get(id);
         if (r == null && pend == null) return;
@@ -84,7 +124,8 @@ public final class ClientHits {
         Rig rig = Rig.of(rl.getMainModel(), e);
         if (rig == null) {
             REACTIONS.remove(id);
-            PENDING.remove(id);
+            List<Pending> left = PENDING.remove(id);
+            if (left != null) for (Pending p : left) tiltFor(e, p.hit);
             return;
         }
         if (r != null && r.rig != rig) {
@@ -105,8 +146,26 @@ public final class ClientHits {
         Parts.ctx = c;
     }
 
+    /** A hit on a creature without a model of parts: it tilts away from the blow, about its feet. */
+    private static void tiltFor(EntityLivingBase e, Net.Hit h) {
+        Tilt t = TILTS.computeIfAbsent(e.getEntityId(), k -> new Tilt());
+        float hl = (float) Math.sqrt(h.dx * h.dx + h.dz * h.dz);
+        if (hl < 1e-4f) return;
+        Weapon w = Weapon.of(h.weapon);
+        float mass = Math.max(0.3f, e.width * e.width * e.height / 0.65f);
+        float push = h.force * w.lean * 0.12f * (float) FConfig.bodyFollow * (float) FConfig.strength / (float) Math.sqrt(mass);
+        // the top goes the way the blow travels: turn about up x direction
+        t.vx += h.dz / hl * push;
+        t.vz += -h.dx / hl * push;
+        LOG.add(String.format("%s: whole body tilted by %s, force %.1f (its model isn't made of parts)", e.getName(), w.name().toLowerCase(), h.force));
+    }
+
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onPost(RenderLivingEvent.Post<?> ev) {
+        if (tiltPushed == ev.getEntity().getEntityId()) {
+            net.minecraft.client.renderer.GlStateManager.popMatrix();
+            tiltPushed = Integer.MIN_VALUE;
+        }
         Parts.Ctx c = Parts.ctx;
         Parts.ctx = null;
         Parts.unwind();
@@ -204,6 +263,10 @@ public final class ClientHits {
         PENDING.values().removeIf(l -> {
             l.removeIf(p -> now - p.at > 1_000_000_000L);
             return l.isEmpty();
+        });
+        TILTS.entrySet().removeIf(en -> {
+            Entity te = mc.world.getEntityByID(en.getKey());
+            return te == null || te.isDead || (en.getValue().settled() && System.nanoTime() - en.getValue().last > 2_000_000_000L);
         });
         Iterator<Map.Entry<Integer, Reaction>> it = REACTIONS.entrySet().iterator();
         while (it.hasNext()) {

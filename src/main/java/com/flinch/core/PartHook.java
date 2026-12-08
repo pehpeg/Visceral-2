@@ -27,10 +27,23 @@ public class PartHook implements IClassTransformer {
     private static final String TARGET = "net.minecraft.client.model.ModelRenderer";
     private static final String PARTS = "com/flinch/client/Parts";
     private static final String MR = "net/minecraft/client/model/ModelRenderer";
+    /** ModelRenderer and every subclass seen so far (a superclass always loads before its subclasses) */
+    private static final java.util.Set<String> FAMILY = java.util.Collections.synchronizedSet(new java.util.HashSet<>(java.util.Collections.singleton(MR)));
 
     @Override
     public byte[] transform(String name, String transformedName, byte[] bytes) {
-        if (bytes == null || !TARGET.equals(transformedName)) return bytes;
+        if (bytes == null) return bytes;
+        boolean base = TARGET.equals(transformedName);
+        if (!base) {
+            // a model part class of some mod that draws its own way (overrides render): hook its methods too
+            try {
+                ClassReader cr = new ClassReader(bytes);
+                if (!FAMILY.contains(cr.getSuperName())) return bytes;
+                FAMILY.add(cr.getClassName());
+            } catch (Throwable t) {
+                return bytes;
+            }
+        }
         try {
             ClassNode cn = new ClassNode();
             new ClassReader(bytes).accept(cn, 0);
@@ -49,12 +62,12 @@ public class PartHook implements IClassTransformer {
                 hooked++;
             }
             if (hooked == 0) {
-                LOG.warn("Flinch: ModelRenderer's drawing methods weren't found; creatures won't react");
+                if (base) LOG.warn("Flinch: ModelRenderer's drawing methods weren't found; creatures won't react");
                 return bytes;
             }
             ClassWriter cw = new ClassWriter(ClassWriter.COMPUTE_MAXS);
             cn.accept(cw);
-            LOG.info("Flinch: hooked {} ModelRenderer methods", hooked);
+            LOG.info("Flinch: hooked {} drawing method(s) of {}", hooked, transformedName);
             return cw.toByteArray();
         } catch (Throwable t) {
             LOG.error("Flinch: couldn't hook ModelRenderer; creatures won't react", t);

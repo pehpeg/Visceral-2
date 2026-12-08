@@ -47,6 +47,12 @@ final class Rig {
         Part lead() {
             return leader != null ? leader : this;
         }
+
+        /** same parent, joint and pose as another part (an overlay of it) */
+        boolean leaderCandidateOf(Part o) {
+            return o != null && o.parent == parent && Math.abs(o.restX - restX) < 0.01f && Math.abs(o.restY - restY) < 0.01f
+                    && Math.abs(o.restZ - restZ) < 0.01f && pivot != null && o.pivot != null && Mat.len(Mat.sub(pivot, o.pivot)) < 0.01f;
+        }
     }
 
     final List<Part> parts = new ArrayList<>();
@@ -174,48 +180,72 @@ final class Rig {
         if (ground < -1e8f) return null;
         rig.height = Math.max(4, ground - top);
 
-        // roles
+        // roles. First what moved when posed: turning with the look = head, swinging when walking = a limb.
+        for (Part p : rig.parts) {
+            if (looks.contains(p.mr) && !underRole(p, Role.HEAD, rig)) p.role = Role.HEAD;
+            else if (swings.contains(p.mr)) p.role = Role.ARM;   // arms or legs, sorted below
+        }
+        // the head: the biggest part (with what it holds) that turns with the look
+        for (Part p : rig.parts) if (p.role == Role.HEAD && (rig.head == null || subVol(p) > subVol(rig.head))) rig.head = p;
+        for (Part p : rig.parts) if (p.role == Role.HEAD && p != rig.head && !underRole(p, Role.HEAD, rig) && !p.leaderCandidateOf(rig.head)) p.role = Role.NONE;
+        // the body: the biggest part that isn't the head or in it, and doesn't swing
         Part core = null;
         float coreVol = 0;
         for (Part p : rig.parts) {
-            if (looks.contains(p.mr) && !underRole(p, Role.HEAD, rig)) p.role = Role.HEAD;
-            else if (swings.contains(p.mr) && p.vol > 0) p.role = Role.ARM;   // arms or legs, sorted below
+            if (p.role != Role.NONE || p.vol <= coreVol || inSubtree(p, rig.head) || underRole(p, Role.ARM, rig)) continue;
+            coreVol = p.vol;
+            core = p;
         }
-        for (Part p : rig.parts) {
-            if (p.role != Role.NONE || p.vol <= 0) continue;
-            if (p.root || (p.parent != null && p.parent.vol <= 0 && p.parent.root)) {
-                if (p.vol > coreVol) { coreVol = p.vol; core = p; }
-            }
-        }
-        if (core == null) for (Part p : rig.parts) if (p.role == Role.NONE && p.vol > coreVol) { coreVol = p.vol; core = p; }
-        if (core == null) for (Part p : rig.parts) if (p.vol > coreVol) { coreVol = p.vol; core = p; }
+        if (core == null) for (Part p : rig.parts) if (p.vol > coreVol && !inSubtree(p, rig.head)) { coreVol = p.vol; core = p; }
         if (core == null) return null;
         core.role = Role.CORE;
         rig.core = core;
+        float total = 0;
+        for (Part p : rig.parts) total += p.vol;
+        float coreHalfX = 0;
+        if (core.mr.cubeList != null) for (ModelBox bx : core.mr.cubeList) coreHalfX = Math.max(coreHalfX, Math.abs(bx.posX2 - bx.posX1) / 2);
+        float tol = Math.max(2.5f, rig.height * 0.12f);
+
+        // Then by build, for every limb that hangs off the body (or off what holds the body, like a hip bone): a
+        // limb whose lowest point reaches the ground is a leg, one hanging at the side is an arm, anything else
+        // (tails, wings, crests) is a chain. A limb found by posing keeps being a limb; a "swinging" one that
+        // reaches the ground is a leg even when its foot is a part of its own (dragon legs in three pieces).
+        java.util.Set<Part> spine = Collections.newSetFromMap(new IdentityHashMap<>());
+        for (Part q = core; q != null; q = q.parent) spine.add(q);
+        List<Part> limbRoots = new ArrayList<>();
         for (Part p : rig.parts) {
-            if (p.role == Role.ARM) {
-                float bottom = Math.max(p.tip[1], p.centre[1]);
-                boolean reaches = bottom >= ground - Math.max(2.5f, rig.height * 0.12f);
-                boolean low = p.pivot[1] >= core.centre[1] - 1;
-                if (reaches && low) p.role = Role.LEG;
+            if (spine.contains(p) || inSubtree(p, rig.head) && p != rig.head) continue;
+            boolean offSpine = p.parent == null || spine.contains(p.parent);
+            if (!offSpine || p == rig.head || p.role == Role.HEAD || p.leaderCandidateOf(core)) continue;
+            if (subVol(p) < total * 0.008f) continue;
+            limbRoots.add(p);
+        }
+        for (Part limb : limbRoots) {
+            float[] low = lowest(limb);
+            boolean reaches = low != null && low[1] >= ground - tol;
+            boolean belowBody = limb.pivot[1] >= core.centre[1] - 1 || (low != null && low[1] > core.centre[1] + rig.height * 0.25f);
+            Part swing = firstWith(limb, Role.ARM);
+            if (reaches && belowBody) {
+                Part leg = swing != null ? swing : limb;
+                leg.role = Role.LEG;
+                leg.tip = lowest(leg) != null ? lowest(leg) : leg.tip;
+                leg.length = Math.max(1, Mat.len(Mat.sub(leg.tip, leg.pivot)));
+                for (Part d : subtree(leg)) if (d != leg && d.role != Role.LEG) d.role = Role.NONE;
+            } else if (swing != null) {
+                // posed limbs above the ground stay arms
+            } else {
+                boolean side = Math.abs(limb.pivot[0] - core.centre[0]) >= Math.max(1, coreHalfX * 0.6f);
+                boolean high = limb.pivot[1] <= core.centre[1] + 1;
+                if (side && high && Mat.len(Mat.sub(lowest(limb) == null ? limb.tip : lowest(limb), limb.pivot)) >= 5) limb.role = Role.ARM;
+                else limb.role = Role.CHAIN;
             }
         }
-        // what's left that holds boxes: chains (tails, wings, necks, forearms), unless it's a detail of the head
+        // what's left that holds boxes: chains (forearms, tail segments, necks), unless it's a detail of the head
         for (Part p : rig.parts) {
             if (p.role != Role.NONE || p.vol <= 0) continue;
-            if (underRole(p, Role.HEAD, rig)) continue;
+            if (inSubtree(p, rig.head) || underRole(p, Role.LEG, rig)) continue;
             if (p.vol < coreVol * 0.01f) continue;   // tiny details ride along
             p.role = Role.CHAIN;
-        }
-        // arms that don't swing when walking (a zombie's held out, a villager's folded): hanging off the top of the
-        // body at its sides
-        float coreHalfX = 0;
-        if (core.mr.cubeList != null) for (ModelBox b : core.mr.cubeList) coreHalfX = Math.max(coreHalfX, Math.abs(b.posX2 - b.posX1) / 2);
-        for (Part p : rig.parts) {
-            if (p.role != Role.CHAIN || !p.root) continue;
-            boolean side = Math.abs(p.pivot[0] - core.centre[0]) >= Math.max(1, coreHalfX * 0.8f);
-            boolean high = p.pivot[1] <= core.centre[1];
-            if (side && high && p.length >= 5) p.role = Role.ARM;
         }
         // layers over a part (sleeves, hats, outer skins): same parent, same joint, same pose -> they follow it
         for (int i = 0; i < rig.parts.size(); i++) {
@@ -224,16 +254,13 @@ final class Rig {
                 Part q = rig.parts.get(j);
                 if (q.parent != p.parent || q.leader != null) continue;
                 if (Mat.len(Mat.sub(p.pivot, q.pivot)) < 0.01f && Math.abs(p.restX - q.restX) < 0.01f && Math.abs(p.restY - q.restY) < 0.01f
-                        && Math.abs(p.restZ - q.restZ) < 0.01f && (q.role == p.role || p.role == Role.NONE || p.role == Role.CHAIN || q.role == Role.CORE)) {
+                        && Math.abs(p.restZ - q.restZ) < 0.01f && q.role != Role.NONE) {
                     p.leader = q;
                     p.role = q.role;
                     break;
                 }
             }
         }
-        // the head: the biggest of the parts that turn with the look
-        for (Part p : rig.parts) if (p.role == Role.HEAD && p.leader == null && (rig.head == null || p.vol > rig.head.vol)) rig.head = p;
-        for (Part p : rig.parts) if (p.role == Role.HEAD && p.leader == null && p != rig.head) p.role = Role.CHAIN;
 
         // masses: by volume, relative to the body
         for (Part p : rig.parts) p.mass = (float) Math.max(0.08, Math.cbrt(Math.max(1, p.vol) / Math.max(1, coreVol)) * 2.5);
@@ -264,6 +291,49 @@ final class Rig {
         rig.summary = "body" + (heads > 0 ? ", head" : ", no head") + ", " + arms + " arm(s), " + legsN + " leg(s), " + chains + " chain part(s), "
                 + rig.parts.size() + " parts in all";
         return rig;
+    }
+
+    static List<Part> subtree(Part p) {
+        List<Part> out = new ArrayList<>();
+        out.add(p);
+        for (int i = 0; i < out.size(); i++) out.addAll(out.get(i).kids);
+        return out;
+    }
+
+    private static boolean inSubtree(Part p, Part top) {
+        if (top == null) return false;
+        for (Part a = p; a != null; a = a.parent) if (a == top) return true;
+        return false;
+    }
+
+    private static float subVol(Part p) {
+        float v = 0;
+        for (Part q : subtree(p)) v += q.vol;
+        return v;
+    }
+
+    private static Part firstWith(Part p, Role r) {
+        for (Part q : subtree(p)) if (q.role == r) return q;
+        return null;
+    }
+
+    /** the bottom middle of the lowest box in a part and what it holds (model pixels), or null */
+    private static float[] lowest(Part p) {
+        float[] best = null;
+        for (Part q : subtree(p)) {
+            if (q.mr.cubeList == null) continue;
+            for (ModelBox b : q.mr.cubeList) {
+                float lo0 = 1e9f, hi0 = -1e9f, lo2 = 1e9f, hi2 = -1e9f, bottom = -1e9f;
+                for (int k = 0; k < 8; k++) {
+                    float[] c = Mat.point(q.frame, (k & 1) == 0 ? b.posX1 : b.posX2, (k & 2) == 0 ? b.posY1 : b.posY2, (k & 4) == 0 ? b.posZ1 : b.posZ2);
+                    lo0 = Math.min(lo0, c[0]); hi0 = Math.max(hi0, c[0]);
+                    lo2 = Math.min(lo2, c[2]); hi2 = Math.max(hi2, c[2]);
+                    bottom = Math.max(bottom, c[1]);
+                }
+                if (best == null || bottom > best[1]) best = new float[]{(lo0 + hi0) / 2, bottom, (lo2 + hi2) / 2};
+            }
+        }
+        return best;
     }
 
     private static boolean underRole(Part p, Role role, Rig rig) {

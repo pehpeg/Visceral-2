@@ -130,6 +130,10 @@ public class AutoTest {
             w.getChunk(0, 0);
             baseY = w.getHeight(new net.minecraft.util.math.BlockPos(0, 0, 0)).getY();
             if (baseY <= 1) baseY = 4;   // the flat world's grass top
+            // an invisible roof, so undead don't catch fire in the sun
+            for (int x = -12; x <= 12; x++)
+                for (int z = -12; z <= 12; z++)
+                    w.setBlockState(new net.minecraft.util.math.BlockPos(x, baseY + 14, z), net.minecraft.init.Blocks.BARRIER.getDefaultState());
         });
         note("Flinch model hook active: (checked after the first hit)");
         int t = 40;
@@ -209,7 +213,7 @@ public class AutoTest {
             current = e;
             // the camera: from the front-left, far enough to see all of it
             float size = Math.max(e.width, e.height);
-            double dist = Math.max(3.2, size * 2.4);
+            double dist = Math.max(2.6, size * 1.9);
             double cx = 0.5 + dist * 0.75, cz = 0.5 + dist * 0.66, cy = baseY + Math.max(1.0, e.height * 0.55) + dist * 0.12;
             EntityPlayerMP p = server().getPlayerList().getPlayers().get(0);
             p.capabilities.isFlying = true;
@@ -246,6 +250,13 @@ public class AutoTest {
             if (!(e instanceof EntityLivingBase)) { note("  strike: creature gone"); return; }
             EntityLivingBase mob = (EntityLivingBase) e;
             mob.setHealth(mob.getMaxHealth());
+            mob.extinguish();
+            // back on its spot, facing the attacker, before each blow (knockback carries it off)
+            mob.setPositionAndUpdate(0.5, baseY, 0.5);
+            mob.motionX = mob.motionY = mob.motionZ = 0;
+            mob.rotationYaw = mob.prevRotationYaw = 0;
+            mob.renderYawOffset = mob.prevRenderYawOffset = 0;
+            mob.rotationYawHead = mob.prevRotationYawHead = 0;
             double h = mob.height;
             double ty = mob.posY + (where.equals("head") ? h * 0.85 : where.equals("legs") ? h * 0.2 : h * 0.6);
             double side = where.equals("left") ? mob.width * 0.45 : where.equals("right") ? -mob.width * 0.45 : 0;
@@ -268,6 +279,8 @@ public class AutoTest {
             a.setHeldItem(EnumHand.MAIN_HAND, weapon.equals("sword") ? new ItemStack(Items.IRON_SWORD)
                     : weapon.equals("axe") ? new ItemStack(Items.DIAMOND_AXE) : ItemStack.EMPTY);
             ObfuscationReflectionHelper.setPrivateValue(EntityLivingBase.class, a, 100, "ticksSinceLastSwing", "field_184617_aD");
+            // a stand-in player never updates its gear's bonuses: set the blow's damage directly
+            a.getEntityAttribute(SharedMonsterAttributes.ATTACK_DAMAGE).setBaseValue(weapon.equals("sword") ? 6 : weapon.equals("axe") ? 9 : 1);
             float before = mob.getHealth();
             a.attackTargetEntityWithCurrentItem(mob);
             if (mob.getHealth() >= before) note("  " + weapon + " on " + where + ": no damage done (hurt time " + mob.hurtResistantTime + ")");

@@ -51,6 +51,7 @@ public final class Parts {
     private static final ModelRenderer[] STACK = new ModelRenderer[MAX];
     private static final float[][] SAVED = new float[MAX][3];
     private static final boolean[] PUSHED = new boolean[MAX];
+    private static final boolean[] REPEAT = new boolean[MAX];
     private static int depth;
     private static final FloatBuffer BUF = BufferUtils.createFloatBuffer(16);
 
@@ -58,6 +59,14 @@ public final class Parts {
         seen = true;
         Ctx c = ctx;
         if (c == null || broken) return;
+        if (depth > 0 && STACK[depth - 1] == mr && depth < MAX) {
+            // the same part again (a subclass's drawing calling ModelRenderer's): already turned
+            STACK[depth] = mr;
+            REPEAT[depth] = true;
+            PUSHED[depth] = false;
+            depth++;
+            return;
+        }
         try {
             if (c.first && kind != 2) {
                 c.first = false;
@@ -70,6 +79,7 @@ public final class Parts {
             if (own && kind != 2) p.drawn = true;
             int d = depth++;
             STACK[d] = mr;
+            REPEAT[d] = false;
             SAVED[d][0] = mr.rotateAngleX;
             SAVED[d][1] = mr.rotateAngleY;
             SAVED[d][2] = mr.rotateAngleZ;
@@ -121,6 +131,10 @@ public final class Parts {
         if (depth == 0 || STACK[depth - 1] != mr) return;
         int d = --depth;
         STACK[d] = null;
+        if (REPEAT[d]) {
+            REPEAT[d] = false;
+            return;
+        }
         mr.rotateAngleX = SAVED[d][0];
         mr.rotateAngleY = SAVED[d][1];
         mr.rotateAngleZ = SAVED[d][2];
@@ -158,6 +172,11 @@ public final class Parts {
         while (depth > 0) {
             int d = --depth;
             ModelRenderer mr = STACK[d];
+            if (REPEAT[d]) {
+                REPEAT[d] = false;
+                STACK[d] = null;
+                continue;
+            }
             if (mr != null) {
                 mr.rotateAngleX = SAVED[d][0];
                 mr.rotateAngleY = SAVED[d][1];

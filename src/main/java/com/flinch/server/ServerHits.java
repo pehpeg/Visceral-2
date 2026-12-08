@@ -57,7 +57,7 @@ public final class ServerHits {
         Vec3d centre = new Vec3d(target.posX, target.posY + target.height * 0.5, target.posZ);
         Vec3d origin, dir;
         Weapon weapon;
-        if (direct != null && direct != attacker) {
+        if (direct != null && (direct != attacker || !(direct instanceof EntityLivingBase))) {
             // a projectile: along its flight
             Vec3d motion = new Vec3d(direct.motionX, direct.motionY, direct.motionZ);
             Vec3d at = new Vec3d(direct.posX, direct.posY + direct.height * 0.5, direct.posZ);
