@@ -10,7 +10,7 @@ public class VConfig {
 
     public enum Quality { LOW, MEDIUM, HIGH }
 
-    public enum Look { NATURAL, WARM, GRIM, VIVID, CUSTOM }
+    public enum Look { DARK_FANTASY, NATURAL, WARM, GRIM, VIVID, CUSTOM }
 
     @Config.Comment("Turn every effect on or off (also the toggle key, F7 by default).")
     public static boolean enabled = true;
@@ -18,8 +18,8 @@ public class VConfig {
     @Config.Comment("LOW: cheapest, effects at reduced resolution with few samples. HIGH: sharper and smoother, costs more.")
     public static Quality quality = Quality.MEDIUM;
 
-    @Config.Comment("Color style. CUSTOM uses the numbers in 'grading' below.")
-    public static Look look = Look.NATURAL;
+    @Config.Comment("Color style. DARK_FANTASY: muted colors, cold shadows, warm firelight, grey mist. CUSTOM uses the numbers in 'grading' below.")
+    public static Look look = Look.DARK_FANTASY;
 
     @Config.Comment("Soft shadows where blocks meet (screen-space ambient occlusion).")
     public static boolean ambientOcclusion = true;
@@ -45,12 +45,15 @@ public class VConfig {
     @Config.Comment("Haze in the distance and low valleys, tinted by the sun.")
     public static boolean atmosphere = true;
     @Config.RangeDouble(min = 0, max = 3)
-    public static double hazeDensity = 0.7;
+    public static double hazeDensity = 0.8;
 
     @Config.Comment("Color grading and vignette.")
     public static boolean colorGrading = true;
     @Config.RangeDouble(min = 0, max = 1)
-    public static double vignette = 0.3;
+    public static double vignette = 0.45;
+    @Config.Comment("Fine film grain (0 = none).")
+    @Config.RangeDouble(min = 0, max = 1)
+    public static double filmGrain = 0.25;
 
     @Config.Comment("Used when look = CUSTOM.")
     public static Grading grading = new Grading();
@@ -71,16 +74,23 @@ public class VConfig {
         @Config.Comment("Negative is cooler (blue), positive warmer (orange).")
         @Config.RangeDouble(min = -0.5, max = 0.5)
         public double warmth = 0.03;
+        @Config.Comment("0: haze takes the sky's color, 1: a cold grey mist.")
+        @Config.RangeDouble(min = 0, max = 1)
+        public double mist = 0;
     }
 
-    /** exposure, contrast, saturation, warmth for the current look */
+    /** exposure, contrast, saturation, warmth, shadow tint rgb, highlight tint rgb, mist */
+    static final float[] NEUTRAL = {1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 0};
+
     public static float[] grade() {
         switch (look) {
-            case WARM: return new float[]{1.03f, 1.08f, 1.12f, 0.09f};
-            case GRIM: return new float[]{0.96f, 1.16f, 0.78f, -0.05f};
-            case VIVID: return new float[]{1.02f, 1.12f, 1.3f, 0.03f};
-            case CUSTOM: return new float[]{(float) grading.exposure, (float) grading.contrast, (float) grading.saturation, (float) grading.warmth};
-            default: return new float[]{1.0f, 1.06f, 1.1f, 0.03f};
+            case DARK_FANTASY: return new float[]{0.92f, 1.2f, 0.7f, 0.0f, 0.86f, 0.95f, 1.1f, 1.1f, 1.0f, 0.84f, 0.75f};
+            case WARM: return new float[]{1.03f, 1.08f, 1.12f, 0.09f, 1, 1, 1, 1, 1, 1, 0};
+            case GRIM: return new float[]{0.95f, 1.16f, 0.75f, -0.05f, 0.94f, 0.98f, 1.06f, 1.03f, 1.0f, 0.95f, 0.45f};
+            case VIVID: return new float[]{1.02f, 1.12f, 1.3f, 0.03f, 1, 1, 1, 1, 1, 1, 0};
+            case CUSTOM: return new float[]{(float) grading.exposure, (float) grading.contrast, (float) grading.saturation, (float) grading.warmth,
+                    1, 1, 1, 1, 1, 1, (float) grading.mist};
+            default: return new float[]{1.0f, 1.06f, 1.1f, 0.03f, 1, 1, 1, 1, 1, 1, 0};
         }
     }
 

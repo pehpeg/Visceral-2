@@ -20,7 +20,12 @@ uniform vec3 lightColor;
 uniform vec3 lightDir;        // world space, towards the sun or moon
 uniform float lightAmount;
 uniform vec4 grade;           // exposure, contrast, saturation, warmth
+uniform vec3 shadowTint;
+uniform vec3 highlightTint;
+uniform float mist;           // 0: haze takes the sky's color, 1: a cold grey mist
 uniform float vignette;
+uniform float grain;
+uniform float frame;
 varying vec2 uv;
 
 vec3 viewPos(vec2 p, float d) {
@@ -58,11 +63,12 @@ void main() {
     if (haze > 0.0 && !sky) {
         vec3 W = mat3(invView) * P;                  // from the eye, in world directions
         float y = camY + W.y;
-        float low = exp(-max(y - seaLevel, 0.0) * 0.035);   // thicker in valleys and over water
-        float amount = 1.0 - exp(-dist * haze * 0.0035 * (0.35 + low));
+        float low = exp(-max(y - seaLevel, 0.0) * (0.035 - mist * 0.012));   // thicker in valleys and over water
+        float amount = 1.0 - exp(-dist * haze * 0.0035 * (0.35 + low * (1.0 + mist)));
         float mu = max(dot(normalize(W), lightDir), 0.0);
-        vec3 hazeCol = fogColor + lightColor * pow(mu, 6.0) * 0.35 * lightAmount;
-        col = mix(col, hazeCol, clamp(amount, 0.0, 0.65));
+        vec3 fogC = mix(fogColor, vec3(0.42, 0.46, 0.52) * (0.35 + luma(fogColor)), mist * 0.75);
+        vec3 hazeCol = fogC + lightColor * pow(mu, 6.0) * 0.35 * lightAmount;
+        col = mix(col, hazeCol, clamp(amount, 0.0, 0.65 + mist * 0.1));
     }
 
     if (bloomStrength > 0.0) {
@@ -80,10 +86,17 @@ void main() {
     col = mix(vec3(l), col, grade.z);
     col = (col - 0.5) * grade.y + 0.5;
     col *= vec3(1.0 + grade.w, 1.0 + grade.w * 0.2, 1.0 - grade.w);
+    // cold shadows, warm light
+    float lt = luma(clamp(col, 0.0, 1.0));
+    col *= mix(shadowTint, highlightTint, smoothstep(0.08, 0.75, lt));
     if (vignette > 0.0) {
         vec2 c = uv - 0.5;
         float v = 1.0 - smoothstep(0.35, 0.85, length(c * vec2(1.0, 0.8)) * 1.2);
         col *= mix(1.0, v, vignette);
+    }
+    if (grain > 0.0) {
+        float n = fract(sin(dot(gl_FragCoord.xy + frame * vec2(17.0, 31.0), vec2(12.9898, 78.233))) * 43758.5453);
+        col += (n - 0.5) * grain * (1.0 - luma(clamp(col, 0.0, 1.0)) * 0.6);
     }
     gl_FragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
 }

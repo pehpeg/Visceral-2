@@ -36,7 +36,7 @@ public final class Post {
     public static String status = "starting";
     private static boolean loaded, warned;
     private static Shader ao, bright, blur, shafts, composite;
-    private static Target scene, aoT, bloomA, bloomB, shaftT;
+    private static Target scene, aoT, bloomA, bloomB, shaftT, shaftB;
     private static int builtW = -1, builtH = -1, builtDepthFmt = -1;
     private static VConfig.Quality builtQuality;
     public static int depthFormat;
@@ -124,7 +124,8 @@ public final class Post {
         bloomA = new Target(w / 4, h / 4, true);
         bloomB = new Target(w / 4, h / 4, true);
         shaftT = new Target(w / shaftDiv, h / shaftDiv, true);
-        for (Target t : new Target[]{aoT, bloomA, bloomB, shaftT}) if (!t.complete()) { fail("off: framebuffer incomplete", null); deleteTargets(); return; }
+        shaftB = new Target(w / shaftDiv, h / shaftDiv, true);
+        for (Target t : new Target[]{aoT, bloomA, bloomB, shaftT, shaftB}) if (!t.complete()) { fail("off: framebuffer incomplete", null); deleteTargets(); return; }
         builtW = w; builtH = h; builtQuality = q; builtDepthFmt = depthFmt;
         status = "on";
     }
@@ -239,6 +240,7 @@ public final class Post {
                 ao.f("projScale", proj[0], proj[5]);
                 ao.f("radius", (float) VConfig.aoRadius);
                 ao.i("samples", q == VConfig.Quality.LOW ? 6 : q == VConfig.Quality.MEDIUM ? 10 : 14);
+                ao.f("texel", tx, ty);
                 quad();
             }
 
@@ -277,7 +279,18 @@ public final class Post {
                 shafts.i("sceneTex", 0);
                 shafts.i("depthTex", 1);
                 shafts.f("sun", sunU, sunV);
-                shafts.i("steps", q == VConfig.Quality.LOW ? 20 : q == VConfig.Quality.MEDIUM ? 32 : 48);
+                shafts.i("steps", q == VConfig.Quality.LOW ? 24 : q == VConfig.Quality.MEDIUM ? 40 : 56);
+                quad();
+                // soften the rays so the steps never show as lines
+                blur.use();
+                blur.i("tex", 0);
+                target(shaftB);
+                bind(0, shaftT.color);
+                blur.f("dir", 1.5f / shaftT.w, 0);
+                quad();
+                target(shaftT);
+                bind(0, shaftB.color);
+                blur.f("dir", 0, 1.5f / shaftT.h);
                 quad();
             }
 
@@ -311,8 +324,14 @@ public final class Post {
             composite.f("lightAmount", li);
             float[] g = VConfig.grade();
             boolean grade = VConfig.colorGrading;
-            composite.f("grade", grade ? g[0] : 1, grade ? g[1] : 1, grade ? g[2] : 1, grade ? g[3] : 0);
+            if (!grade) g = VConfig.NEUTRAL;
+            composite.f("grade", g[0], g[1], g[2], g[3]);
+            composite.f("shadowTint", g[4], g[5], g[6]);
+            composite.f("highlightTint", g[7], g[8], g[9]);
+            composite.f("mist", g[10]);
             composite.f("vignette", grade ? (float) VConfig.vignette : 0);
+            composite.f("grain", grade ? (float) VConfig.filmGrain * 0.06f : 0);
+            composite.f("frame", frames % 1000);
             quad();
         } finally {
             TIMER.end();
@@ -373,8 +392,8 @@ public final class Post {
     }
 
     private static void deleteTargets() {
-        for (Target t : new Target[]{scene, aoT, bloomA, bloomB, shaftT}) if (t != null) t.delete();
-        scene = aoT = bloomA = bloomB = shaftT = null;
+        for (Target t : new Target[]{scene, aoT, bloomA, bloomB, shaftT, shaftB}) if (t != null) t.delete();
+        scene = aoT = bloomA = bloomB = shaftT = shaftB = null;
         builtW = -1;
     }
 

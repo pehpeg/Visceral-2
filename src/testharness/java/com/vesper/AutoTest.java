@@ -153,7 +153,7 @@ public class AutoTest {
         at(t, () -> VConfig.quality = VConfig.Quality.MEDIUM);
 
         // looks
-        for (VConfig.Look l : new VConfig.Look[]{VConfig.Look.WARM, VConfig.Look.GRIM, VConfig.Look.VIVID, VConfig.Look.NATURAL}) {
+        for (VConfig.Look l : new VConfig.Look[]{VConfig.Look.NATURAL, VConfig.Look.GRIM, VConfig.Look.DARK_FANTASY}) {
             at(t + 4, () -> VConfig.look = l);
             at(t + 8, () -> shot("7_look_" + l.name().toLowerCase()));
             t += 10;

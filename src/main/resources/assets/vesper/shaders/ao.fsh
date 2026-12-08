@@ -5,6 +5,7 @@ uniform mat4 invProj;
 uniform vec2 projScale;   // projection[0][0], projection[1][1]
 uniform float radius;     // blocks
 uniform int samples;
+uniform vec2 texel;       // one pixel of the depth image
 varying vec2 uv;
 
 vec3 viewPos(vec2 p) {
@@ -17,7 +18,12 @@ void main() {
     float d = texture2D(depthTex, uv).r;
     if (d >= 0.99999) { gl_FragColor = vec4(1.0); return; }
     vec3 P = viewPos(uv);
-    vec3 N = normalize(cross(dFdx(P), dFdy(P)));
+    // the surface direction from the closer neighbour on each side (no seams at block edges)
+    vec3 pr = viewPos(uv + vec2(texel.x, 0.0)), pl = viewPos(uv - vec2(texel.x, 0.0));
+    vec3 pu = viewPos(uv + vec2(0.0, texel.y)), pd = viewPos(uv - vec2(0.0, texel.y));
+    vec3 dx = abs(pr.z - P.z) < abs(P.z - pl.z) ? pr - P : P - pl;
+    vec3 dy = abs(pu.z - P.z) < abs(P.z - pd.z) ? pu - P : P - pd;
+    vec3 N = normalize(cross(dx, dy));
     if (dot(N, P) > 0.0) N = -N;
     float dist = -P.z;
     // a different rotation for every pixel; the composite pass blurs it out
@@ -26,7 +32,6 @@ void main() {
     float m = max(r.x, r.y);
     if (m > 0.12) r *= 0.12 / m;                        // very close: don't sample half the screen
     float r2 = radius * radius;
-    float bias = 0.02 + dist * 0.002;
     float occ = 0.0;
     float n = float(samples);
     for (int i = 0; i < 16; i++) {
@@ -37,10 +42,12 @@ void main() {
         vec2 o = vec2(cos(a), sin(a)) * r * s;
         vec3 v = viewPos(uv + o) - P;
         float vv = dot(v, v);
-        float c = max(dot(v, N) - bias, 0.0) * inversesqrt(vv + 0.0001);
+        // only geometry that really rises above the surface counts: the same flat wall never shades itself
+        float c = max(dot(v, N) * inversesqrt(vv + 0.0001) - 0.18, 0.0) / 0.82;
+        if (vv < 0.0004 + dist * dist * 0.000004) c = 0.0;
         occ += c * max(1.0 - vv / r2, 0.0);
     }
-    float ao = clamp(1.0 - 2.6 * occ / n, 0.0, 1.0);
+    float ao = clamp(1.0 - 2.4 * occ / n, 0.0, 1.0);
     ao = mix(ao, 1.0, smoothstep(48.0, 80.0, dist));   // far away it's lost in the haze anyway
     gl_FragColor = vec4(ao, ao, ao, 1.0);
 }
