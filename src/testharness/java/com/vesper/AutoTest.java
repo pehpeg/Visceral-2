@@ -195,12 +195,12 @@ public class AutoTest {
 
         // the same torch placed, then held: they should light the room the same
         at(t, () -> { cmd("kill @e[type=zombie]"); cmd("kill @e[type=item]"); });
-        at(t + 4, () -> server(() -> Minecraft.getMinecraft().getIntegratedServer().getWorld(0).setBlockState(base.add(3, 2, 18), Blocks.TORCH.getDefaultState(), 2)));
+        at(t + 4, () -> server(() -> Minecraft.getMinecraft().getIntegratedServer().getWorld(0).setBlockState(base.add(3, 0, 19), Blocks.TORCH.getDefaultState(), 3)));
         at(t + 6, () -> VConfig.dynamicLights = false);
         at(t + 50, () -> shot("8_torch_placed"));
         at(t + 60, () -> {
             server(() -> {
-                Minecraft.getMinecraft().getIntegratedServer().getWorld(0).setBlockState(base.add(3, 2, 18), Blocks.AIR.getDefaultState(), 2);
+                Minecraft.getMinecraft().getIntegratedServer().getWorld(0).setBlockState(base.add(3, 0, 19), Blocks.AIR.getDefaultState(), 3);
                 Minecraft.getMinecraft().getIntegratedServer().getPlayerList().getPlayers().get(0)
                         .setHeldItem(net.minecraft.util.EnumHand.MAIN_HAND, new net.minecraft.item.ItemStack(Blocks.TORCH));
             });

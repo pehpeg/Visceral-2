@@ -156,9 +156,13 @@ void main() {
                 if (i < 4) {
                     vec3 seg = lp - wp;
                     float n = min(ceil(length(seg)), 15.0);
+                    float d = length(seg);
                     for (int k = 1; k < 15; k++) {
                         if (float(k) >= n) break;
-                        if (vol(floor(wp + seg * (float(k) / n))).b > 0.5) lvl -= 3.0;
+                        float t = float(k) / n;
+                        // the blocks right next to the surface or the light don't count: light wraps around those
+                        if (t * d < 1.3 || (1.0 - t) * d < 1.3) continue;
+                        if (vol(floor(wp + seg * t)).b > 0.5) lvl -= 3.0;
                     }
                 }
                 if (lvl > dyn) { dyn = lvl; tint = lightCol[i].rgb; }
