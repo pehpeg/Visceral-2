@@ -51,6 +51,10 @@ bool cloudAt(vec2 p) {
 
 void main() {
     vec3 col = texture2D(sceneTex, uv).rgb;
+    // fire, lava, glowstone: bright and strongly orange in the original image
+    float omax = max(col.r, max(col.g, col.b));
+    float osat = (omax - min(col.r, min(col.g, col.b))) / max(omax, 0.001);
+    float fire = smoothstep(0.55, 0.85, omax) * smoothstep(0.4, 0.7, osat) * clamp((col.r - col.b) * 3.0, 0.0, 1.0);
     float d = texture2D(depthTex, uv).r;
     bool sky = d >= 0.99999;
     vec3 P = viewPos(uv, d);
@@ -124,7 +128,7 @@ void main() {
     col *= grade.x;
     float l = luma(col);
     // fire, lava and glowstone keep their color while everything else goes grey
-    float fire = smoothstep(0.45, 0.85, max(col.r, col.g)) * clamp((col.r - col.b) * 2.5, 0.0, 1.0) * (1.0 - skyW);
+    fire *= 1.0 - skyW;
     col = mix(vec3(l), col, mix(grade.z, 1.15, fire));
     // vivid greens (grass, leaves) are what make it look like plain Minecraft: turn them olive and grey
     if (greenMute > 0.0) {
