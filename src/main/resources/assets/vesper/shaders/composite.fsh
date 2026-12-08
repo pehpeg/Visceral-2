@@ -135,11 +135,18 @@ void main() {
             dl += lightCol[i].rgb * (lightCol[i].a * f * ndl);
         }
         if (debugView == 6) { gl_FragColor = vec4(dl, 1.0); return; }
-        // in the dark a block still shows its texture at a few percent: scale that back up to the block's own
-        // color and light it, the way Minecraft lights a block next to a torch. Daylight is left alone.
-        vec3 albedo = clamp(col * 14.0, 0.0, 1.0);
-        float dark = 1.0 - smoothstep(0.15, 0.7, luma(col));
-        col += albedo * min(dl, vec3(1.5)) * dark * 1.3;
+        // brighten by one factor per area (from the surroundings' average brightness, not each pixel's own), so the
+        // texture keeps its detail and color the way a block next to a torch does. Already lit places barely change.
+        vec2 o = texel * 7.0;
+        vec3 o0 = texture2D(sceneTex, uv).rgb;
+        float around = (luma(o0) + luma(texture2D(sceneTex, uv + o).rgb) + luma(texture2D(sceneTex, uv - o).rgb)
+                + luma(texture2D(sceneTex, uv + vec2(o.x, -o.y)).rgb) + luma(texture2D(sceneTex, uv + vec2(-o.x, o.y)).rgb)) * 0.2;
+        // the area is brought up toward a brightness set by the light, never past it: no washed-out walls
+        float L = min(max(dl.r, max(dl.g, dl.b)), 1.0);
+        float target = around + L * 0.5 * (1.0 - around);
+        float scale = clamp(target / max(around, 0.015), 1.0, 14.0);
+        vec3 tint = L > 0.001 ? mix(vec3(1.0), dl / max(dl.r, max(dl.g, dl.b)), 0.55) : vec3(1.0);
+        col *= scale * mix(vec3(1.0), tint, clamp((scale - 1.0) * 0.5, 0.0, 1.0));
     }
 
     // rim light: a soft outline where a block or creature stands in front of something far behind it

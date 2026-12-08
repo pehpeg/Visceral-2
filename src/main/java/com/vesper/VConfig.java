@@ -60,6 +60,9 @@ public class VConfig {
     @Config.Comment("Extra light items: 'modid:item=level' or 'modid:item=level:RRGGBB' (hex color). '*' works as a wildcard.\n"
             + "Blocks that give light (torches, lanterns, glowstone...) already work when held, modded ones too.")
     public static String[] dynamicLightItems = {"minecraft:lava_bucket=15:FF6A1E"};
+    @Config.Comment("Extra light-giving creatures and projectiles, same format: 'modid:entity=level' or '...=level:RRGGBB'.\n"
+            + "Burning creatures, fireballs (modded ones too) and names like fire/flame/blaze/wisp/lantern already glow.")
+    public static String[] dynamicLightEntities = {};
 
     @Config.Comment("Light bouncing off nearby surfaces: a lit wall tints the floor next to it, colored blocks spill their color.")
     public static boolean indirectLight = true;

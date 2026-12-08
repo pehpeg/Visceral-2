@@ -40,16 +40,82 @@ final class Lights {
 
     private static final List<L> found = new ArrayList<>();
     private static final Map<Item, int[]> cache = new HashMap<>();   // item -> {level, rgb}
+    private static final Map<Class<?>, int[]> entityCache = new HashMap<>();
 
     /** after a config change (the item list may differ) */
     static void clearCache() {
         cache.clear();
+        entityCache.clear();
+        other = null;
+    }
+
+    private static Boolean other;
+
+    /** Another dynamic lights mod (AtomicStryker's and its forks): theirs already lights the world, ours steps aside. */
+    static boolean otherModHandlesIt() {
+        if (other == null) {
+            other = false;
+            for (net.minecraftforge.fml.common.ModContainer m : net.minecraftforge.fml.common.Loader.instance().getActiveModList()) {
+                String id = m.getModId().toLowerCase();
+                if (id.startsWith("dynamiclight") || id.equals("dynamic_lights") || id.equals("dynlights")) { other = true; break; }
+            }
+        }
+        return other;
+    }
+
+    /** Modded light-giving creatures and projectiles, by config or by name. */
+    private static int[] ofEntity(Entity e) {
+        int[] v = entityCache.get(e.getClass());
+        if (v != null) return v;
+        ResourceLocation id = net.minecraft.entity.EntityList.getKey(e);
+        String name = id == null ? e.getClass().getName().toLowerCase() : id.toString().toLowerCase();
+        v = fromList(VConfig.dynamicLightEntities, name);
+        if (v == null) {
+            String n = name.contains(":") ? name.substring(name.indexOf(':') + 1) : name;
+            // a creature only by its specific words: a "fire dragon" or "fire golem" isn't a lamp
+            if (e instanceof EntityLivingBase && (n.contains("dragon") || !(n.contains("wisp") || n.contains("will_o") || n.contains("firefly")
+                    || n.contains("phoenix") || n.contains("blaze") || n.contains("ember") || n.contains("magma") || n.contains("inferno")))) v = new int[]{0, 0};
+            else v = byName(n, true);
+        }
+        entityCache.put(e.getClass(), v);
+        return v;
+    }
+
+    /** "modid:name=level[:RRGGBB]" entries */
+    private static int[] fromList(String[] list, String name) {
+        for (String entry : list) {
+            int eq = entry.indexOf('=');
+            if (eq <= 0) continue;
+            if (!VConfig.matches(entry.substring(0, eq).trim().toLowerCase(), name)) continue;
+            String[] p = entry.substring(eq + 1).trim().split(":");
+            try {
+                return new int[]{Integer.parseInt(p[0].trim()), p.length > 1 ? Integer.parseInt(p[1].trim(), 16) : colorFor(name)};
+            } catch (NumberFormatException ignored) {
+            }
+        }
+        return null;
+    }
+
+    /** Guessed from the name, for mods that don't make their light items blocks: "ember_lantern", "fire_wisp"... */
+    private static int[] byName(String n, boolean entity) {
+        String[][] words = entity
+                ? new String[][]{{"wisp", "9"}, {"will_o", "9"}, {"firefly", "5"}, {"phoenix", "13"}, {"inferno", "12"}, {"blaze", "10"},
+                {"magma", "8"}, {"lava", "12"}, {"ember", "9"}, {"flame", "10"}, {"fire", "10"}, {"glow", "7"}, {"lantern", "12"}, {"soul", "7"}}
+                : new String[][]{{"torch", "14"}, {"lantern", "14"}, {"lamp", "13"}, {"candle", "10"}, {"lava", "15"}, {"magma", "8"},
+                {"blaze", "10"}, {"ember", "9"}, {"flame", "11"}, {"fire", "10"}, {"glowstone", "12"}, {"glow", "8"}, {"lumin", "10"},
+                {"sunstone", "12"}, {"phoenix", "12"}, {"inferno", "11"}};
+        for (String[] w : words) {
+            if (!n.contains(w[0])) continue;
+            if (!entity && (n.contains("resist") || n.contains("proof") || n.contains("protect") || n.contains("ward") || n.contains("firework"))) break;
+            return new int[]{Integer.parseInt(w[1]), colorFor(n)};
+        }
+        return new int[]{0, 0};
     }
 
     static void collect(Minecraft mc, float pt, double fx, double fy, double fz) {
         count = 0;
         found.clear();
-        if (!VConfig.dynamicLights || mc.world == null) return;
+        if (!VConfig.dynamicLights || mc.world == null || otherModHandlesIt()) return;
         double range = VConfig.dynamicLightRange;
         double r2 = range * range;
         for (Entity e : mc.world.loadedEntityList) {
@@ -74,10 +140,15 @@ final class Lights {
                 int[] v = of(((EntityItem) e).getItem());
                 level = v[0]; rgb = v[1];
                 hy = 0.25;
-            } else if (e instanceof EntityFireball) {
-                level = 13; rgb = 0xFF7A2A;
-            } else if (e instanceof EntityArrow && e.isBurning()) {
-                level = 9; rgb = 0xFF8A3A;
+            } else {
+                int[] v = ofEntity(e);
+                if (v[0] > 0) { level = v[0]; rgb = v[1]; }
+                else if (e instanceof EntityFireball) { level = 13; rgb = 0xFF7A2A; }
+                else if (e instanceof EntityArrow && e.isBurning()) { level = 9; rgb = 0xFF8A3A; }
+            }
+            if (e instanceof EntityLivingBase && level == 0) {
+                int[] v = ofEntity(e);
+                if (v[0] > 0) { level = v[0]; rgb = v[1]; }
             }
             if (e.isBurning() && level < 13) { level = 13; rgb = 0xFF7A2A; }
             if (level <= 0) continue;
@@ -118,19 +189,8 @@ final class Lights {
         ResourceLocation id = item.getRegistryName();
         String name = id == null ? "" : id.toString();
         // the config list wins: "modid:item=level" or "modid:item=level:RRGGBB"
-        for (String entry : VConfig.dynamicLightItems) {
-            int eq = entry.indexOf('=');
-            if (eq <= 0) continue;
-            String key = entry.substring(0, eq).trim();
-            if (!VConfig.matches(key, name)) continue;
-            String[] p = entry.substring(eq + 1).trim().split(":");
-            try {
-                int level = Integer.parseInt(p[0].trim());
-                int rgb = p.length > 1 ? Integer.parseInt(p[1].trim(), 16) : colorFor(name);
-                return new int[]{level, rgb};
-            } catch (NumberFormatException ignored) {
-            }
-        }
+        int[] listed = fromList(VConfig.dynamicLightItems, name.toLowerCase());
+        if (listed != null) return listed;
         if (item instanceof ItemBlock) {
             Block b = ((ItemBlock) item).getBlock();
             int level = b.getDefaultState().getLightValue();
@@ -144,7 +204,8 @@ final class Lights {
         if (item == Items.MAGMA_CREAM) return new int[]{6, 0xFF7A2A};
         if (item == Items.NETHER_STAR) return new int[]{12, 0xDDE6FF};
         if (item == Items.PRISMARINE_CRYSTALS) return new int[]{6, 0x9FE6FF};
-        return new int[]{0, 0};
+        // a modded item: by its name
+        return byName(name.contains(":") ? name.substring(name.indexOf(':') + 1).toLowerCase() : name.toLowerCase(), false);
     }
 
     private static int colorFor(String name) {

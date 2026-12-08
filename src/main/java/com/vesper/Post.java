@@ -460,7 +460,7 @@ public final class Post {
         if (VConfig.enabled && !broken && "on".equals(status)) {
             b.append(", ").append(VConfig.quality);
             if (TIMER.avg >= 0) b.append(String.format(", %.2f ms/frame", TIMER.avg));
-            if (VConfig.dynamicLights) b.append(", ").append(Lights.count).append(" moving lights");
+            if (VConfig.dynamicLights) b.append(Lights.otherModHandlesIt() ? ", moving lights left to the Dynamic Lights mod" : ", " + Lights.count + " moving lights");
         }
         e.getRight().add("");
         e.getRight().add(b.toString());
