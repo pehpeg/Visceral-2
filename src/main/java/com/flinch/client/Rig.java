@@ -39,6 +39,8 @@ final class Rig {
         float vol, length, mass;
         int group;   // legs: which ones step together
         String name;
+        /** seen being drawn (models sometimes keep spare parts they never draw) */
+        boolean drawn;
         /** a part drawn over another at the same joint and pose (a player's sleeve, a hat layer): moves exactly with it */
         Part leader;
 
@@ -204,6 +206,16 @@ final class Rig {
             if (underRole(p, Role.HEAD, rig)) continue;
             if (p.vol < coreVol * 0.01f) continue;   // tiny details ride along
             p.role = Role.CHAIN;
+        }
+        // arms that don't swing when walking (a zombie's held out, a villager's folded): hanging off the top of the
+        // body at its sides
+        float coreHalfX = 0;
+        if (core.mr.cubeList != null) for (ModelBox b : core.mr.cubeList) coreHalfX = Math.max(coreHalfX, Math.abs(b.posX2 - b.posX1) / 2);
+        for (Part p : rig.parts) {
+            if (p.role != Role.CHAIN || !p.root) continue;
+            boolean side = Math.abs(p.pivot[0] - core.centre[0]) >= Math.max(1, coreHalfX * 0.8f);
+            boolean high = p.pivot[1] <= core.centre[1];
+            if (side && high && p.length >= 5) p.role = Role.ARM;
         }
         // layers over a part (sleeves, hats, outer skins): same parent, same joint, same pose -> they follow it
         for (int i = 0; i < rig.parts.size(); i++) {

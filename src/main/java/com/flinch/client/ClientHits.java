@@ -43,12 +43,16 @@ public final class ClientHits {
         long at = System.nanoTime();
     }
 
+    static int received, dropped;
+    static String lastDrop = "";
+
     static void onHit(Net.Hit h) {
+        received++;
         if (!FConfig.enabled || Parts.broken()) return;
         Minecraft mc = Minecraft.getMinecraft();
         if (mc.world == null) return;
         Entity e = mc.world.getEntityByID(h.entity);
-        if (!(e instanceof EntityLivingBase) || !wanted((EntityLivingBase) e)) return;
+        if (!(e instanceof EntityLivingBase) || !wanted((EntityLivingBase) e)) { dropped++; lastDrop = e == null ? "no entity " + h.entity : "not wanted"; return; }
         Pending p = new Pending();
         p.hit = h;
         PENDING.computeIfAbsent(h.entity, k -> new ArrayList<>()).add(p);
@@ -147,7 +151,7 @@ public final class ClientHits {
             float bestD = Float.MAX_VALUE;
             at = null;
             for (Part p : c.rig.parts) {
-                if (p.vol <= 0 || p.leader != null || p.role == Rig.Role.NONE) continue;
+                if (p.vol <= 0 || p.leader != null || p.role == Rig.Role.NONE || !p.drawn) continue;
                 float[] toC = Mat.sub(p.centre, oModel);
                 float along = Mat.dot(toC, dModel);
                 float[] q = Mat.add(oModel, Mat.scale(dModel, along));

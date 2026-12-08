@@ -117,8 +117,8 @@ jobs:
           Xvfb :99 -screen 0 1280x720x24 > /dev/null 2>&1 &
           sleep 2
           export DISPLAY=:99
-          mkdir -p run/flinch-test
-          date +%s%3N > run/flinch-test/record_start_ms
+          mkdir -p run/obfuscated/flinch-test
+          date +%s%3N > run/obfuscated/flinch-test/record_start_ms
           ffmpeg -loglevel error -f x11grab -video_size 1280x720 -framerate 30 -i :99 -c:v libx264 -preset ultrafast -crf 26 -pix_fmt yuv420p /tmp/screen.mp4 &
           FF=$!
           timeout 2400 ./gradlew runObfClient -PflinchTest -PwithModdedMobs --no-daemon -Porg.gradle.java.installations.fromEnv=JAVA_HOME_8_X64,JAVA_HOME_17_X64,JAVA_HOME_21_X64 > run.log 2>&1
@@ -133,15 +133,15 @@ jobs:
         if: always()
         run: |
           mkdir -p results/videos
-          START=$(cat run/flinch-test/record_start_ms 2>/dev/null || echo 0)
-          if [ -f run/flinch-test/clips.txt ] && [ -f /tmp/screen.mp4 ]; then
+          START=$(cat run/obfuscated/flinch-test/record_start_ms 2>/dev/null || echo 0)
+          if [ -f run/obfuscated/flinch-test/clips.txt ] && [ -f /tmp/screen.mp4 ]; then
             while IFS=, read -r name from to; do
               [ -z "$name" ] && continue
               ss=$(python3 -c "print(max(0,($from-$START)/1000.0))")
               du=$(python3 -c "print(($to-$from)/1000.0)")
               ffmpeg -loglevel error -y -ss "$ss" -i /tmp/screen.mp4 -t "$du" -vf "scale=960:-2" -c:v libx264 -preset veryfast -crf 27 -pix_fmt yuv420p -an "results/videos/$name.mp4"
               ffmpeg -loglevel error -y -ss "$ss" -i /tmp/screen.mp4 -t "$du" -vf "setpts=2.5*PTS,scale=960:-2" -c:v libx264 -preset veryfast -crf 27 -pix_fmt yuv420p -an "results/videos/${name}_slow.mp4"
-            done < run/flinch-test/clips.txt
+            done < run/obfuscated/flinch-test/clips.txt
           fi
           ls -la results/videos
 
@@ -149,7 +149,7 @@ jobs:
         if: always()
         run: |
           mkdir -p results
-          cp run/flinch-test/*.txt results/ 2>/dev/null || true
+          cp run/obfuscated/flinch-test/*.txt results/ 2>/dev/null || true
           cp run/logs/latest.log results/ 2>/dev/null || true
           cp -r run/crash-reports results/ 2>/dev/null || true
           cp run.log results/ 2>/dev/null || true

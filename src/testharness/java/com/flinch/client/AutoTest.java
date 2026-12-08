@@ -154,6 +154,9 @@ public class AutoTest {
                         note(idOf(ce) + ": " + Debug.describe((EntityLivingBase) ce));
                         for (String line : Debug.parts((EntityLivingBase) ce)) note(line);
                     } else note(idOf(current) + ": not seen on the client");
+                    note(String.format("  counts: server damage events %d, hits sent %d (last skip: %s), client received %d, dropped %d (%s), placed so far %d",
+                            com.flinch.server.ServerHits.seen, com.flinch.server.ServerHits.sent, com.flinch.server.ServerHits.lastSkip,
+                            ClientHits.received, ClientHits.dropped, ClientHits.lastDrop, ClientHits.LOG.size()));
                     int from = Math.max(0, ClientHits.LOG.size() - 8);
                     for (int i = from; i < ClientHits.LOG.size(); i++) note("  hit: " + ClientHits.LOG.get(i));
                 }
@@ -231,10 +234,14 @@ public class AutoTest {
     private static void strike(String weapon, String where) {
         Entity e0 = current;
         if (e0 == null) return;
-        onServer(() -> {
+        onServer(() -> { try { strikeNow(e0, weapon, where); } catch (Throwable ex) { note("strike failed: " + ex); Flinch.LOG.error("[autotest]", ex); } });
+    }
+
+    private static void strikeNow(Entity e0, String weapon, String where) {
+        {
             WorldServer w = server().getWorld(0);
             Entity e = w.getEntityByID(e0.getEntityId());
-            if (!(e instanceof EntityLivingBase)) return;
+            if (!(e instanceof EntityLivingBase)) { note("  strike: creature gone"); return; }
             EntityLivingBase mob = (EntityLivingBase) e;
             mob.setHealth(mob.getMaxHealth());
             double h = mob.height;
@@ -259,8 +266,10 @@ public class AutoTest {
             a.setHeldItem(EnumHand.MAIN_HAND, weapon.equals("sword") ? new ItemStack(Items.IRON_SWORD)
                     : weapon.equals("axe") ? new ItemStack(Items.DIAMOND_AXE) : ItemStack.EMPTY);
             ObfuscationReflectionHelper.setPrivateValue(EntityLivingBase.class, a, 100, "ticksSinceLastSwing", "field_184617_aD");
+            float before = mob.getHealth();
             a.attackTargetEntityWithCurrentItem(mob);
-        });
+            if (mob.getHealth() >= before) note("  " + weapon + " on " + where + ": no damage done (hurt time " + mob.hurtResistantTime + ")");
+        }
     }
 
     private static void finish() {

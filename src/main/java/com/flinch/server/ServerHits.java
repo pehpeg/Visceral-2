@@ -36,6 +36,9 @@ public final class ServerHits {
 
     /** players whose next hit this tick is a critical one */
     private static final Map<Entity, Long> CRITS = new WeakHashMap<>();
+    /** for the test: damage events seen, and hits sent */
+    public static int seen, sent;
+    public static String lastSkip = "";
 
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onCrit(CriticalHitEvent e) {
@@ -46,7 +49,9 @@ public final class ServerHits {
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public static void onDamage(LivingDamageEvent e) {
         EntityLivingBase target = e.getEntityLiving();
-        if (target.world.isRemote || e.getAmount() <= 0 || !FConfig.enabled) return;
+        if (target.world.isRemote) return;
+        seen++;
+        if (e.getAmount() <= 0 || !FConfig.enabled) { lastSkip = "amount " + e.getAmount(); return; }
         DamageSource src = e.getSource();
         Entity direct = src.getImmediateSource(), attacker = src.getTrueSource();
         Vec3d centre = new Vec3d(target.posX, target.posY + target.height * 0.5, target.posZ);
@@ -77,6 +82,7 @@ public final class ServerHits {
             dir = to.normalize();
             weapon = src.isExplosion() ? Weapon.BLAST : Weapon.OTHER;
         } else {
+            lastSkip = "no direction (" + src.getDamageType() + ")";
             return;   // falling, burning, drowning...: no blow to react to
         }
         float force = 2f + e.getAmount() * 0.9f;
@@ -96,6 +102,7 @@ public final class ServerHits {
         h.weapon = (byte) weapon.ordinal();
         h.crit = isCrit;
         Net.send(target, h);
+        sent++;
     }
 
     static Weapon weaponOf(ItemStack s) {

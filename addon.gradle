@@ -24,7 +24,7 @@ dependencies {
 }
 tasks.register('copyTestMods', Copy) {
     from configurations.testMods
-    into file('run/mods')
+    into file('run/obfuscated/mods')
 }
 if (project.hasProperty('withModdedMobs')) {
     tasks.named('runObfClient').configure { dependsOn 'copyTestMods' }

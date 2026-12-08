@@ -67,6 +67,7 @@ public final class Parts {
             boolean own = p != null;
             if (p == null) p = c.rig.twinOf(mr);
             if (p == null || depth >= MAX) return;
+            if (own && kind != 2) p.drawn = true;
             int d = depth++;
             STACK[d] = mr;
             SAVED[d][0] = mr.rotateAngleX;
