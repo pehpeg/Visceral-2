@@ -85,7 +85,7 @@ public final class ServerHits {
             lastSkip = "no direction (" + src.getDamageType() + ")";
             return;   // falling, burning, drowning...: no blow to react to
         }
-        float force = 2f + e.getAmount() * 0.9f;
+        float force = 4f + e.getAmount();
         if (attacker instanceof EntityLivingBase) force += EnchantmentHelper.getKnockbackModifier((EntityLivingBase) attacker) * 2f;
         Long crit = attacker instanceof EntityPlayer ? CRITS.remove(attacker) : null;
         boolean isCrit = crit != null && crit >= target.world.getTotalWorldTime() - 1;

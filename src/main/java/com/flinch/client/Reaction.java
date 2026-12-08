@@ -13,7 +13,7 @@ import net.minecraft.entity.EntityLivingBase;
  */
 final class Reaction {
 
-    private static final float GAIN = 14f;
+    private static final float GAIN = 40f;
 
     final Rig rig;
     final float[] rot, vel, target;
@@ -192,11 +192,11 @@ final class Reaction {
         // the whole body: fully for the chest, a little for the rest
         float share = bodyShare(p.role) * (float) FConfig.bodyFollow;
         float[] tb = Mat.cross(Mat.sub(at, rig.leanPivot), f);
-        float gb = 6f / (rig.mass * (rig.height * rig.height * 0.5f + 16f));
+        float gb = 12f / (rig.mass * (rig.height * rig.height * 0.5f + 16f));
         vLeanX += tb[0] * gb * share * w.lean;
         vLeanZ += tb[2] * gb * share * w.lean;
         vTwist += tb[1] * gb * share * w.twist * 1.5f;
-        if (FConfig.hitStop && shove > 11f) hitStop = crit ? 0.08f : 0.05f;
+        if (FConfig.hitStop && shove > 13f) hitStop = crit ? 0.08f : 0.05f;
         sinceHit = 0;
     }
 

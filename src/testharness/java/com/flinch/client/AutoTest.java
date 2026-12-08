@@ -97,6 +97,34 @@ public class AutoTest {
             plan();
         }
         while (!STEPS.isEmpty() && (Integer) STEPS.get(0)[0] <= tick) ((Runnable) STEPS.remove(0)[1]).run();
+        measure();
+    }
+
+    // how far things actually moved after each blow (degrees), so a reaction too small to see fails the test
+    private static float peakPart, peakLean;
+    private static String lastBlow;
+    private static int weak, measured;
+
+    private static void measure() {
+        Entity c = current;
+        if (c == null) return;
+        Reaction r = ClientHits.REACTIONS.get(c.getEntityId());
+        if (r != null) {
+            for (int i = 0; i < r.rot.length; i++) peakPart = Math.max(peakPart, Math.abs(r.rot[i] - r.target[i]));
+            peakLean = Math.max(peakLean, Math.max(Math.abs(r.leanX), Math.max(Math.abs(r.leanZ), Math.abs(r.twist))));
+        }
+        ClientHits.Tilt t = ClientHits.TILTS.get(c.getEntityId());
+        if (t != null) peakLean = Math.max(peakLean, (float) Math.sqrt(t.ax * t.ax + t.az * t.az));
+    }
+
+    private static void flushBlow() {
+        if (lastBlow == null) return;
+        float part = (float) Math.toDegrees(peakPart), lean = (float) Math.toDegrees(peakLean);
+        boolean tooWeak = !lastBlow.startsWith("fist") && Math.max(part, lean) < 15;
+        if (tooWeak) weak++;
+        measured++;
+        note(String.format("  moved: %s -> struck part up to %.0f deg, whole body up to %.0f deg%s", lastBlow, part, lean, tooWeak ? "  TOO WEAK" : ""));
+        lastBlow = null;
     }
 
     private static MinecraftServer server() {
@@ -151,6 +179,7 @@ public class AutoTest {
             }
             final int end = ht + 16;
             at(end, () -> {
+                flushBlow();
                 long now = System.currentTimeMillis();
                 if (current != null) {
                     String name = idOf(current).replace(':', '_');
@@ -216,7 +245,7 @@ public class AutoTest {
             // the camera: from the front-left, far enough to see all of it
             float size = Math.max(e.width, e.height);
             if (id.contains("dragon")) size = Math.max(size, 6f);   // drawn far bigger than its hitbox
-            double dist = Math.max(2.4, size * 1.7);
+            double dist = Math.max(1.9, size * 1.25);
             double cx = 0.5 + dist * 0.75, cz = 0.5 + dist * 0.66, cy = baseY + Math.max(1.0, e.height * 0.55) + dist * 0.12;
             EntityPlayerMP p = server().getPlayerList().getPlayers().get(0);
             p.capabilities.isFlying = true;
@@ -243,6 +272,9 @@ public class AutoTest {
     private static void strike(String weapon, String where) {
         Entity e0 = current;
         if (e0 == null) return;
+        flushBlow();
+        peakPart = peakLean = 0;
+        lastBlow = weapon + " on " + where;
         onServer(() -> { try { strikeNow(e0, weapon, where); } catch (Throwable ex) { note("strike failed: " + ex); Flinch.LOG.error("[autotest]", ex); } });
     }
 
@@ -292,6 +324,7 @@ public class AutoTest {
 
     private static void finish() {
         note("hook seen: " + Parts.seen + ", broken: " + Parts.broken());
+        note("blows measured: " + measured + ", too weak to see: " + weak);
         try (FileWriter w = new FileWriter(new File(out, "report.txt"))) {
             for (String s : REPORT) w.write(s + "\n");
         } catch (Exception ex) {
