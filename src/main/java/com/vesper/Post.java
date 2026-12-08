@@ -51,7 +51,7 @@ public final class Post {
     public static int debugView;
 
     private static final FloatBuffer BUF = BufferUtils.createFloatBuffer(16);
-    private static final float[] proj = new float[16], view = new float[16];
+    static final float[] proj = new float[16], view = new float[16];
     private static final float[] invProj = new float[16], invView = new float[16];
     private static final float[] cloudProj = new float[16], invCloudProj = new float[16];
     private static final int[] savedTex = new int[5];

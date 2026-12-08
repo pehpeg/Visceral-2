@@ -178,7 +178,12 @@ public class AutoTest {
         });
         at(t + 60, () -> { VConfig.enabled = false; shot("7_moving_lights_a_off"); });
         at(t + 64, () -> VConfig.enabled = true);
-        at(t + 70, () -> { shot("7_moving_lights_b_on"); note("moving lights found: " + Lights.count); });
+        at(t + 70, () -> { shot("7_moving_lights_b_on"); note("moving lights found: " + Lights.count); 
+            float[] v = Post.view;
+            note(String.format("modelview translation %.3f %.3f %.3f | rows %.2f %.2f %.2f / %.2f %.2f %.2f / %.2f %.2f %.2f", v[12], v[13], v[14], v[0], v[4], v[8], v[1], v[5], v[9], v[2], v[6], v[10]));
+            for (int i = 0; i < Lights.count; i++) note(String.format("light %d at %.2f %.2f %.2f reach %.1f color %.2f %.2f %.2f x%.2f", i,
+                    Lights.POS[i * 4], Lights.POS[i * 4 + 1], Lights.POS[i * 4 + 2], Lights.POS[i * 4 + 3], Lights.COL[i * 4], Lights.COL[i * 4 + 1], Lights.COL[i * 4 + 2], Lights.COL[i * 4 + 3]));
+        });
         at(t + 72, () -> Post.debugView = 6);
         at(t + 76, () -> shot("debug_6_lights"));
         at(t + 78, () -> Post.debugView = 5);
