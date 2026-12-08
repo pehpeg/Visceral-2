@@ -135,9 +135,11 @@ void main() {
             dl += lightCol[i].rgb * (lightCol[i].a * f * ndl);
         }
         if (debugView == 6) { gl_FragColor = vec4(dl, 1.0); return; }
-        // brightens what's dark (the texture is still there, just unlit); daylight is left alone
-        float dark = 1.0 - smoothstep(0.1, 0.6, luma(col));
-        col = col * (1.0 + dl * 5.0 * dark) + dl * 0.02;
+        // in the dark a block still shows its texture at a few percent: scale that back up to the block's own
+        // color and light it, the way Minecraft lights a block next to a torch. Daylight is left alone.
+        vec3 albedo = clamp(col * 14.0, 0.0, 1.0);
+        float dark = 1.0 - smoothstep(0.15, 0.7, luma(col));
+        col += albedo * min(dl, vec3(1.2)) * dark * 0.85;
     }
 
     // rim light: a soft outline where a block or creature stands in front of something far behind it
