@@ -1,25 +1,17 @@
-// The in-game test (GitHub only): with -Pvisceral2Test, the test code in src/testharness is added
+// The in-game test (GitHub only): with -PvesperTest, the test code in src/testharness is added
 // and runClient starts Minecraft straight into the scripted test. Normal builds never include it.
-if (project.hasProperty('visceral2Test')) {
+if (project.hasProperty('vesperTest')) {
     sourceSets.main.java.srcDir 'src/testharness/java'
     tasks.named('runClient').configure {
-        extraJvmArgs.add('-Dvisceral2.autotest=true')
+        extraJvmArgs.add('-Dvesper.autotest=true')
         extraArgs.addAll(['--width', '1280', '--height', '720'])
     }
 }
 
-// The dedicated server test (GitHub only): with -Pvisceral2ServerTest, runServer starts a server that
-// runs a short scripted fight on its own and stops.
-if (project.hasProperty('visceral2ServerTest')) {
-    tasks.named('runServer').configure {
-        extraJvmArgs.add('-Dvisceral2.servertest=true')
-        extraArgs.add('nogui')
-    }
-}
-
-// A modded mob pack for the in-game test: Scape and Run: Parasites (custom models), test builds only.
-if (project.hasProperty('visceral2Test')) {
+// The same test with Relictium (the Sodium port) installed, as players run it.
+if (project.hasProperty('withRelictium')) {
     dependencies {
-        runtimeOnlyNonPublishable(rfg.deobf("curse.maven:scape-and-run-parasites-348025:5339917"))
+        runtimeOnlyNonPublishable(rfg.deobf("curse.maven:relictium-1181652:6103239"))
+        runtimeOnlyNonPublishable(modUtils.enableMixins("zone.rong:mixinbooter:10.6"))
     }
 }

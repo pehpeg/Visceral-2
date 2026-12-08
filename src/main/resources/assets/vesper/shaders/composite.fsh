@@ -1,0 +1,89 @@
+#version 120
+// Everything together: ambient occlusion, haze, bloom, light shafts, then the color grade and vignette.
+uniform sampler2D sceneTex;
+uniform sampler2D depthTex;
+uniform sampler2D aoTex;
+uniform sampler2D bloomTex;
+uniform sampler2D shaftTex;
+uniform mat4 invProj;
+uniform mat4 invView;
+uniform vec2 texel;
+uniform vec2 aoTexel;
+uniform float useAo;          // strength, 0 = off
+uniform float bloomStrength;
+uniform float shaftStrength;
+uniform float haze;           // density, 0 = off
+uniform float camY;
+uniform float seaLevel;
+uniform vec3 fogColor;
+uniform vec3 lightColor;
+uniform vec3 lightDir;        // world space, towards the sun or moon
+uniform float lightAmount;
+uniform vec4 grade;           // exposure, contrast, saturation, warmth
+uniform float vignette;
+varying vec2 uv;
+
+vec3 viewPos(vec2 p, float d) {
+    vec4 v = invProj * vec4(p * 2.0 - 1.0, d * 2.0 - 1.0, 1.0);
+    return v.xyz / v.w;
+}
+
+float luma(vec3 c) { return dot(c, vec3(0.2126, 0.7152, 0.0722)); }
+
+void main() {
+    vec3 col = texture2D(sceneTex, uv).rgb;
+    float d = texture2D(depthTex, uv).r;
+    bool sky = d >= 0.99999;
+    vec3 P = viewPos(uv, d);
+    float dist = length(P);
+
+    if (useAo > 0.0 && !sky) {
+        // a small blur that doesn't cross edges: neighbours at a different depth count less
+        float z = -P.z;
+        float sum = 0.0, wsum = 0.0;
+        for (int i = 0; i < 5; i++) {
+            vec2 o = i == 0 ? vec2(0.0) : i == 1 ? vec2(1.0, 0.5) : i == 2 ? vec2(-1.0, -0.5) : i == 3 ? vec2(-0.5, 1.0) : vec2(0.5, -1.0);
+            vec2 q = uv + o * aoTexel * 1.5;
+            float zq = -viewPos(q, texture2D(depthTex, q).r).z;
+            float w = 1.0 / (0.05 + abs(zq - z) * 4.0 / max(z, 1.0));
+            sum += texture2D(aoTex, q).r * w;
+            wsum += w;
+        }
+        float ao = sum / wsum;
+        ao = 1.0 - (1.0 - ao) * useAo;
+        // light sources and bright lit faces keep their light
+        col *= mix(clamp(ao, 0.0, 1.0), 1.0, smoothstep(0.75, 1.0, luma(col)) * 0.6);
+    }
+
+    if (haze > 0.0 && !sky) {
+        vec3 W = mat3(invView) * P;                  // from the eye, in world directions
+        float y = camY + W.y;
+        float low = exp(-max(y - seaLevel, 0.0) * 0.035);   // thicker in valleys and over water
+        float amount = 1.0 - exp(-dist * haze * 0.0035 * (0.35 + low));
+        float mu = max(dot(normalize(W), lightDir), 0.0);
+        vec3 hazeCol = fogColor + lightColor * pow(mu, 6.0) * 0.35 * lightAmount;
+        col = mix(col, hazeCol, clamp(amount, 0.0, 0.65));
+    }
+
+    if (bloomStrength > 0.0) {
+        vec3 b = texture2D(bloomTex, uv).rgb;
+        col += b * bloomStrength * (1.0 - col * 0.5);
+    }
+
+    if (shaftStrength > 0.0) {
+        col += texture2D(shaftTex, uv).r * lightColor * shaftStrength;
+    }
+
+    // color grade
+    col *= grade.x;
+    float l = luma(col);
+    col = mix(vec3(l), col, grade.z);
+    col = (col - 0.5) * grade.y + 0.5;
+    col *= vec3(1.0 + grade.w, 1.0 + grade.w * 0.2, 1.0 - grade.w);
+    if (vignette > 0.0) {
+        vec2 c = uv - 0.5;
+        float v = 1.0 - smoothstep(0.35, 0.85, length(c * vec2(1.0, 0.8)) * 1.2);
+        col *= mix(1.0, v, vignette);
+    }
+    gl_FragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
+}

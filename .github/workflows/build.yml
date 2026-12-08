@@ -61,7 +61,7 @@ jobs:
         if: success()
         uses: actions/upload-artifact@v4
         with:
-          name: visceral2-jar
+          name: vesper-jar
           path: dist/*.jar
           if-no-files-found: error
 
@@ -75,45 +75,13 @@ jobs:
           git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -q -m "Build ${GITHUB_SHA}"
           git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" builds
 
-  server-test:
-    # A dedicated server with the mod runs a short fight on its own (see ServerTest) and stops.
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: Set up Java (8 and 17 for the build's tools, 21 runs Gradle)
-        uses: actions/setup-java@v4
-        with:
-          distribution: zulu
-          java-version: |
-            8
-            17
-            21
-
-      - name: Cache Gradle and decompiled Minecraft
-        uses: actions/cache@v4
-        with:
-          path: |
-            ~/.gradle/caches
-            ~/.gradle/wrapper
-          key: gradle-${{ hashFiles('build.gradle', 'buildscript.properties', 'dependencies.gradle', 'gradle/wrapper/gradle-wrapper.properties') }}
-          restore-keys: gradle-
-
-      - name: Run a dedicated server
-        run: |
-          mkdir -p run && echo "eula=true" > run/eula.txt
-          printf "online-mode=false\nlevel-type=FLAT\nspawn-protection=0\n" > run/server.properties
-          set +e
-          timeout 1200 ./gradlew runServer -Pvisceral2ServerTest --no-daemon -Porg.gradle.java.installations.fromEnv=JAVA_HOME_8_X64,JAVA_HOME_17_X64,JAVA_HOME_21_X64 < /dev/null > server.log 2>&1
-          echo "exit code $?"
-          grep -h "\[servertest\]" server.log | sed 's/^.*\[servertest\] //' | while IFS= read -r l; do echo "::notice title=servertest::$l"; done
-          grep -hE "Exception|FAILED|\.java:[0-9]+: error:" server.log | head -15 | while IFS= read -r l; do echo "::warning title=server log::$l"; done
-          grep -q "\[servertest\] done" server.log
-
   ingame-test:
     # Starts Minecraft with no screen (virtual display, software graphics) and runs the scripted test
-    # in src/testharness: screenshots, a report and the logs come out as the "ingame-test" artifact.
+    # in src/testharness: screenshots, a report and the logs go to the test-results branch.
+    strategy:
+      fail-fast: false
+      matrix:
+        setup: [plain, relictium]
     runs-on: ubuntu-latest
     timeout-minutes: 40
     permissions:
@@ -149,7 +117,7 @@ jobs:
           LIBGL_ALWAYS_SOFTWARE: '1'
         run: |
           set +e
-          timeout 1800 xvfb-run -a -s "-screen 0 1280x720x24" ./gradlew runClient -Pvisceral2Test --no-daemon -Porg.gradle.java.installations.fromEnv=JAVA_HOME_8_X64,JAVA_HOME_17_X64,JAVA_HOME_21_X64 > run.log 2>&1
+          timeout 1800 xvfb-run -a -s "-screen 0 1280x720x24" ./gradlew runClient -PvesperTest $([ "${{ matrix.setup }}" = relictium ] && echo -PwithRelictium) --no-daemon -Porg.gradle.java.installations.fromEnv=JAVA_HOME_8_X64,JAVA_HOME_17_X64,JAVA_HOME_21_X64 > run.log 2>&1
           echo "exit code $?"
           grep -E '\.java:[0-9]+: error:' run.log | head -30 | sed -E 's#^.*/(src/[^:]+):([0-9]+): error: (.*)$#::error file=\1,line=\2::\3#'
           grep -h "\[autotest\]" run.log | sed 's/^.*\[autotest\] //' | head -60 | while IFS= read -r l; do echo "::notice title=autotest::$l"; done
@@ -160,13 +128,13 @@ jobs:
         if: always()
         run: |
           mkdir -p results
-          cp -r run/visceral2-test results/ 2>/dev/null || true
+          cp -r run/vesper-test results/ 2>/dev/null || true
           cp run/logs/latest.log results/ 2>/dev/null || true
           cp -r run/crash-reports results/ 2>/dev/null || true
           cp run.log results/ 2>/dev/null || true
           # screenshots as smaller JPEGs, so they can live on a branch
-          if [ -d results/visceral2-test/screenshots ]; then
-            for f in results/visceral2-test/screenshots/*.png; do
+          if [ -d results/vesper-test/screenshots ]; then
+            for f in results/vesper-test/screenshots/*.png; do
               convert "$f" -resize 960x540 -quality 82 "${f%.png}.jpg" && rm "$f"
             done
           fi
@@ -179,14 +147,14 @@ jobs:
         run: |
           cd results
           git init -q
-          git checkout -q -b test-results
+          git checkout -q -b test-results-${{ matrix.setup }}
           echo "Results of the in-game test for ${GITHUB_SHA}" > README.md
           git add -A
-          git -c user.name="visceral-ci" -c user.email="visceral-ci@users.noreply.github.com" commit -q -m "In-game test results for ${GITHUB_SHA}"
-          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" test-results
+          git -c user.name="vesper-ci" -c user.email="vesper-ci@users.noreply.github.com" commit -q -m "In-game test results (${{ matrix.setup }}) for ${GITHUB_SHA}"
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" test-results-${{ matrix.setup }}
 
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: ingame-test
+          name: ingame-test-${{ matrix.setup }}
           path: results/

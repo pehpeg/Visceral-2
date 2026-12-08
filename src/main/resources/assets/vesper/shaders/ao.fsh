@@ -1,0 +1,46 @@
+#version 120
+// Ambient occlusion: how much nearby geometry hides each pixel from the open sky, from the depth image alone.
+uniform sampler2D depthTex;
+uniform mat4 invProj;
+uniform vec2 projScale;   // projection[0][0], projection[1][1]
+uniform float radius;     // blocks
+uniform int samples;
+varying vec2 uv;
+
+vec3 viewPos(vec2 p) {
+    float d = texture2D(depthTex, p).r;
+    vec4 v = invProj * vec4(p * 2.0 - 1.0, d * 2.0 - 1.0, 1.0);
+    return v.xyz / v.w;
+}
+
+void main() {
+    float d = texture2D(depthTex, uv).r;
+    if (d >= 0.99999) { gl_FragColor = vec4(1.0); return; }
+    vec3 P = viewPos(uv);
+    vec3 N = normalize(cross(dFdx(P), dFdy(P)));
+    if (dot(N, P) > 0.0) N = -N;
+    float dist = -P.z;
+    // a different rotation for every pixel; the composite pass blurs it out
+    float noise = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715))));
+    vec2 r = 0.5 * projScale * radius / dist;          // radius on the screen, per axis
+    float m = max(r.x, r.y);
+    if (m > 0.12) r *= 0.12 / m;                        // very close: don't sample half the screen
+    float r2 = radius * radius;
+    float bias = 0.02 + dist * 0.002;
+    float occ = 0.0;
+    float n = float(samples);
+    for (int i = 0; i < 16; i++) {
+        if (i >= samples) break;
+        float fi = float(i);
+        float a = (fi + noise) * 2.3999632;            // golden angle spiral
+        float s = sqrt((fi + 0.5) / n);
+        vec2 o = vec2(cos(a), sin(a)) * r * s;
+        vec3 v = viewPos(uv + o) - P;
+        float vv = dot(v, v);
+        float c = max(dot(v, N) - bias, 0.0) * inversesqrt(vv + 0.0001);
+        occ += c * max(1.0 - vv / r2, 0.0);
+    }
+    float ao = clamp(1.0 - 2.0 * occ / n, 0.0, 1.0);
+    ao = mix(ao, 1.0, smoothstep(48.0, 80.0, dist));   // far away it's lost in the haze anyway
+    gl_FragColor = vec4(ao, ao, ao, 1.0);
+}

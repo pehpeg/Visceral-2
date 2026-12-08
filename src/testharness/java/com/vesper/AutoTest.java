@@ -1,0 +1,209 @@
+package com.vesper;
+
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiIngameMenu;
+import net.minecraft.client.gui.GuiMainMenu;
+import net.minecraft.entity.player.EntityPlayerMP;
+import net.minecraft.init.Blocks;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.util.ScreenShotHelper;
+import net.minecraft.util.math.BlockPos;
+import net.minecraft.world.GameType;
+import net.minecraft.world.WorldServer;
+import net.minecraft.world.WorldSettings;
+import net.minecraft.world.WorldType;
+import net.minecraftforge.fml.common.Loader;
+import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
+import net.minecraftforge.fml.common.gameevent.TickEvent;
+import org.lwjgl.opengl.GL11;
+
+import java.io.File;
+import java.io.FileWriter;
+import java.util.ArrayList;
+import java.util.List;
+
+/** Scripted in-game test (GitHub only): scenes with the shaders off and on, the cost of each quality, the menus. */
+public class AutoTest {
+
+    private static boolean launched, keepScreen;
+    private static int tick, phase;
+    private static File out;
+    private static final List<String> REPORT = new ArrayList<>();
+    private static final List<Object[]> STEPS = new ArrayList<>();
+    private static final List<String> SHOTS = new ArrayList<>();
+    private static BlockPos base;
+
+    static void note(String s) {
+        REPORT.add(s);
+        Vesper.LOG.info("[autotest] " + s);
+    }
+
+    private static void at(int t, Runnable r) {
+        int i = 0;
+        while (i < STEPS.size() && (Integer) STEPS.get(i)[0] <= t) i++;
+        STEPS.add(i, new Object[]{t, (Runnable) () -> {
+            try { r.run(); } catch (Throwable ex) { note("STEP ERROR at " + t + ": " + ex); Vesper.LOG.error("[autotest]", ex); }
+        }});
+    }
+
+    @SubscribeEvent
+    public static void onTick(TickEvent.ClientTickEvent e) {
+        if (e.phase != TickEvent.Phase.END) return;
+        Minecraft mc = Minecraft.getMinecraft();
+        mc.gameSettings.pauseOnLostFocus = false;
+        if (!launched) {
+            if (mc.currentScreen instanceof GuiMainMenu) {
+                launched = true;
+                out = new File(mc.gameDir, "vesper-test");
+                out.mkdirs();
+                mc.gameSettings.renderDistanceChunks = 8;
+                mc.getSaveLoader().deleteWorldDirectory("vtest");
+                WorldSettings ws = new WorldSettings(20251207L, GameType.CREATIVE, false, false, WorldType.DEFAULT);
+                ws.enableCommands();
+                mc.launchIntegratedServer("vtest", "vtest", ws);
+            }
+            return;
+        }
+        if (mc.world == null || mc.player == null || mc.getIntegratedServer() == null) return;
+        if (mc.currentScreen != null && !keepScreen) mc.displayGuiScreen(null);
+        tick++;
+        if (phase == 0 && tick > 40) { phase = 1; plan(); }
+        while (!STEPS.isEmpty() && (Integer) STEPS.get(0)[0] <= tick) ((Runnable) STEPS.remove(0)[1]).run();
+    }
+
+    private static void server(Runnable r) {
+        Minecraft.getMinecraft().getIntegratedServer().addScheduledTask(r);
+    }
+
+    private static void cmd(String c) {
+        server(() -> {
+            MinecraftServer s = Minecraft.getMinecraft().getIntegratedServer();
+            s.getCommandManager().executeCommand(s, c);
+        });
+    }
+
+    private static void place(double dx, double dy, double dz, float yaw, float pitch) {
+        server(() -> {
+            EntityPlayerMP p = Minecraft.getMinecraft().getIntegratedServer().getPlayerList().getPlayers().get(0);
+            p.capabilities.isFlying = true;
+            p.sendPlayerAbilities();
+            p.connection.setPlayerLocation(base.getX() + dx, base.getY() + dy, base.getZ() + dz, yaw, pitch);
+        });
+        Minecraft.getMinecraft().player.capabilities.isFlying = true;
+    }
+
+    private static void plan() {
+        Minecraft mc = Minecraft.getMinecraft();
+        mc.gameSettings.hideGUI = true;
+        note("GL: " + GL11.glGetString(GL11.GL_VERSION) + " | " + GL11.glGetString(GL11.GL_RENDERER));
+        note("Relictium (vintagium) loaded: " + Loader.isModLoaded("vintagium"));
+        cmd("gamerule doDaylightCycle false");
+        cmd("gamerule doWeatherCycle false");
+        cmd("gamerule doMobSpawning false");
+        cmd("weather clear 100000");
+        // a small set: a stone corner (ambient occlusion), lights for bloom, a pool
+        server(() -> {
+            WorldServer w = Minecraft.getMinecraft().getIntegratedServer().getWorld(0);
+            BlockPos sp = w.getSpawnPoint();
+            BlockPos top = w.getHeight(sp);
+            base = top;
+            for (int x = -2; x <= 14; x++)
+                for (int z = -2; z <= 14; z++) {
+                    for (int y = -3; y < 0; y++) w.setBlockState(top.add(x, y, z), Blocks.STONE.getDefaultState());
+                    w.setBlockState(top.add(x, -1, z), Blocks.GRASS.getDefaultState());
+                    for (int y = 0; y < 10; y++) w.setBlockState(top.add(x, y, z), Blocks.AIR.getDefaultState());
+                }
+            // corner walls
+            for (int i = 0; i < 7; i++)
+                for (int y = 0; y < 4; y++) {
+                    w.setBlockState(top.add(i, y, 0), Blocks.STONEBRICK.getDefaultState());
+                    w.setBlockState(top.add(0, y, i), Blocks.STONEBRICK.getDefaultState());
+                }
+            for (int i = 1; i < 4; i++) w.setBlockState(top.add(i, 0, 2), Blocks.COBBLESTONE.getDefaultState());
+            w.setBlockState(top.add(2, 1, 2), Blocks.COBBLESTONE.getDefaultState());
+            // lights
+            w.setBlockState(top.add(9, 0, 4), Blocks.GLOWSTONE.getDefaultState());
+            w.setBlockState(top.add(11, 0, 6), Blocks.TORCH.getDefaultState());
+            w.setBlockState(top.add(7, 0, 7), Blocks.TORCH.getDefaultState());
+            w.setBlockState(top.add(10, -1, 9), Blocks.LAVA.getDefaultState());
+            w.setBlockState(top.add(11, -1, 9), Blocks.LAVA.getDefaultState());
+            w.setBlockState(top.add(5, 0, 11), Blocks.SEA_LANTERN.getDefaultState());
+            for (int x = 2; x < 5; x++) for (int z = 7; z < 10; z++) w.setBlockState(top.add(x, -1, z), Blocks.WATER.getDefaultState());
+        });
+
+        int t = 40;
+        // scene: time, where, look
+        t = scene(t, "1_morning_sun", 1000, 7, 3, 7, -90, -20);
+        t = scene(t, "2_noon_landscape", 6000, 7, 30, 7, 0, 12);
+        t = scene(t, "3_noon_corner_ao", 6000, 5, 2.2, 5, 135, 25);
+        t = scene(t, "4_sunset", 12100, 7, 6, 7, 90, -6);
+        t = scene(t, "5_night_lights", 18000, 8, 3, 1, 10, 30);
+        t = scene(t, "6_trees_against_sun", 1500, 7, 4, -14, -60, -12);
+
+        // cost of each quality, measured in the noon landscape
+        at(t, () -> { cmd("time set 6000"); place(7, 30, 7, 0, 12); });
+        t += 40;
+        for (VConfig.Quality q : VConfig.Quality.values()) {
+            final int start = t;
+            at(start, () -> { VConfig.quality = q; Post.TIMER.avg = -1; });
+            at(start + 60, () -> note("cost " + q + ": " + (Post.TIMER.avg < 0 ? "no timer on this driver" : String.format("%.2f ms/frame", Post.TIMER.avg))
+                    + " | status " + Post.status + " | depth " + Gl.name(Post.depthFormat) + (Post.blitDepth ? " blit" : " copy")));
+            t += 64;
+        }
+        at(t, () -> VConfig.quality = VConfig.Quality.MEDIUM);
+
+        // looks
+        for (VConfig.Look l : new VConfig.Look[]{VConfig.Look.WARM, VConfig.Look.GRIM, VConfig.Look.VIVID, VConfig.Look.NATURAL}) {
+            at(t + 4, () -> VConfig.look = l);
+            at(t + 8, () -> shot("7_look_" + l.name().toLowerCase()));
+            t += 10;
+        }
+
+        // F3 line and the pause menu button
+        at(t, () -> { mc.gameSettings.hideGUI = false; mc.gameSettings.showDebugInfo = true; });
+        at(t + 10, () -> shot("8_f3"));
+        at(t + 14, () -> { mc.gameSettings.showDebugInfo = false; keepScreen = true; mc.displayGuiScreen(new GuiIngameMenu()); });
+        at(t + 24, () -> shot("9_pause_menu"));
+        at(t + 28, () -> {
+            java.util.List<net.minecraft.client.gui.GuiButton> bl = mc.currentScreen == null ? java.util.Collections.emptyList()
+                    : net.minecraftforge.fml.common.ObfuscationReflectionHelper.getPrivateValue(net.minecraft.client.gui.GuiScreen.class, mc.currentScreen, "buttonList", "field_146292_n");
+            boolean found = bl.stream().anyMatch(b -> "Shaders...".equals(b.displayString));
+            note("pause menu Shaders button: " + found);
+            mc.displayGuiScreen(GuiFactory.screen(mc.currentScreen));
+        });
+        at(t + 38, () -> { shot("9_settings"); note("settings screen: " + (mc.currentScreen == null ? "none" : mc.currentScreen.getClass().getSimpleName())); });
+        at(t + 44, () -> { keepScreen = false; mc.displayGuiScreen(null); });
+        at(t + 50, () -> note("frames with effects: " + Post.frames + " | final status: " + Post.status));
+        at(t + 52, AutoTest::finish);
+    }
+
+    private static int scene(int t, String name, int time, double x, double y, double z, float yaw, float pitch) {
+        at(t, () -> { cmd("time set " + time); place(x, y, z, yaw, pitch); });
+        at(t + 60, () -> { VConfig.enabled = false; shot(name + "_a_off"); });
+        at(t + 64, () -> { VConfig.enabled = true; });
+        at(t + 70, () -> shot(name + "_b_on"));
+        return t + 74;
+    }
+
+    private static void shot(String name) {
+        SHOTS.add(name);
+    }
+
+    @SubscribeEvent
+    public static void onRenderTick(TickEvent.RenderTickEvent e) {
+        if (e.phase != TickEvent.Phase.END || SHOTS.isEmpty()) return;
+        Minecraft mc = Minecraft.getMinecraft();
+        for (String n : SHOTS) ScreenShotHelper.saveScreenshot(out, n + ".png", mc.displayWidth, mc.displayHeight, mc.getFramebuffer());
+        SHOTS.clear();
+    }
+
+    private static void finish() {
+        try (FileWriter w = new FileWriter(new File(out, "report.txt"))) {
+            for (String s : REPORT) w.write(s + "\n");
+        } catch (Exception ex) {
+            Vesper.LOG.error("[autotest] report", ex);
+        }
+        Vesper.LOG.info("[autotest] done");
+        Minecraft.getMinecraft().shutdown();
+    }
+}
