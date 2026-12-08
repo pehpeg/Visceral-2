@@ -52,6 +52,7 @@ public final class Post {
     private static final FloatBuffer BUF = BufferUtils.createFloatBuffer(16);
     private static final float[] proj = new float[16], view = new float[16];
     private static final float[] invProj = new float[16], invView = new float[16];
+    private static final float[] cloudProj = new float[16], invCloudProj = new float[16];
     private static final int[] savedTex = new int[5];
 
     static void reload() {
@@ -141,6 +142,13 @@ public final class Post {
         BUF.clear(); GL11.glGetFloat(GL11.GL_PROJECTION_MATRIX, BUF); BUF.get(proj);
         BUF.clear(); GL11.glGetFloat(GL11.GL_MODELVIEW_MATRIX, BUF); BUF.get(view);
         if (!M.invert(proj, invProj) || !M.invert(view, invView)) return;
+        // clouds are drawn with the far plane four times further out: the same camera, another depth range
+        System.arraycopy(proj, 0, cloudProj, 0, 16);
+        float near = proj[14] / (proj[10] - 1f), far = proj[14] / (proj[10] + 1f);
+        float far4 = far * 4f;
+        cloudProj[10] = -(far4 + near) / (far4 - near);
+        cloudProj[14] = -2f * far4 * near / (far4 - near);
+        if (!M.invert(cloudProj, invCloudProj)) System.arraycopy(invProj, 0, invCloudProj, 0, 16);
         BUF.clear(); GL11.glGetFloat(GL11.GL_FOG_COLOR, BUF);
         float fogR = BUF.get(0), fogG = BUF.get(1), fogB = BUF.get(2);
 
@@ -312,6 +320,8 @@ public final class Post {
             composite.i("shaftTex", 4);
             composite.mat("invProj", invProj);
             composite.mat("invView", invView);
+            composite.mat("invCloudProj", invCloudProj);
+            composite.f("cloudY", mc.world.provider.getCloudHeight());
             composite.f("texel", tx, ty);
             composite.f("aoTexel", 1f / aoT.w, 1f / aoT.h);
             float[] g = VConfig.grade();

@@ -7,6 +7,8 @@ uniform sampler2D bloomTex;
 uniform sampler2D shaftTex;
 uniform mat4 invProj;
 uniform mat4 invView;
+uniform mat4 invCloudProj;
+uniform float cloudY;
 uniform vec2 texel;
 uniform vec2 aoTexel;
 uniform float useAo;          // strength, 0 = off
@@ -44,10 +46,17 @@ void main() {
     bool sky = d >= 0.99999;
     vec3 P = viewPos(uv, d);
     float dist = length(P);
+    // a cloud: read with the clouds' own depth range, it sits in the cloud layer
+    bool cloud = false;
+    if (!sky) {
+        vec4 cv = invCloudProj * vec4(uv * 2.0 - 1.0, d * 2.0 - 1.0, 1.0);
+        float cy = camY + (mat3(invView) * (cv.xyz / cv.w)).y;
+        cloud = cy > cloudY - 0.6 && cy < cloudY + 4.6 && length(cv.xyz / cv.w) > dist * 1.5;
+    }
 
     if (debugView == 2) { gl_FragColor = vec4(vec3(sky ? 0.0 : fract(dist)), 1.0); return; }
     if (debugView == 3) { gl_FragColor = vec4(texture2D(aoTex, uv).rrr, 1.0); return; }
-    if (useAo > 0.0 && !sky) {
+    if (useAo > 0.0 && !sky && !cloud) {
         // a small blur that doesn't cross edges: neighbours at a different depth count less
         float z = -P.z;
         float sum = 0.0, wsum = 0.0;
@@ -66,7 +75,7 @@ void main() {
         col *= mix(clamp(ao, 0.0, 1.0), 1.0, smoothstep(0.75, 1.0, luma(col)) * 0.6);
     }
 
-    if (haze > 0.0 && !sky) {
+    if (haze > 0.0 && !sky && !cloud) {
         vec3 W = mat3(invView) * P;                  // from the eye, in world directions
         float y = camY + W.y;
         float low = exp(-max(y - seaLevel, 0.0) * (0.035 - mist * 0.012));   // thicker in valleys and over water
@@ -79,7 +88,7 @@ void main() {
 
     // a heavy, overcast sky (and the far clouds with it) for the moodier looks
     float skyW = sky ? 1.0 : smoothstep(90.0, 170.0, dist);
-    if (!sky && camY + (mat3(invView) * P).y > 120.0 && dist > 24.0) skyW = 1.0;   // the clouds
+    if (cloud) skyW = 1.0;
     if (mist > 0.0 && skyW > 0.0) {
         vec3 slate = vec3(luma(col)) * vec3(0.78, 0.84, 0.92);
         col = mix(col, mix(col, slate, mist * 0.8) * (1.0 - skyDark), skyW);
