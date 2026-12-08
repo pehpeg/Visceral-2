@@ -127,7 +127,9 @@ public class AutoTest {
         cmd("difficulty easy");
         onServer(() -> {
             WorldServer w = server().getWorld(0);
+            w.getChunk(0, 0);
             baseY = w.getHeight(new net.minecraft.util.math.BlockPos(0, 0, 0)).getY();
+            if (baseY <= 1) baseY = 4;   // the flat world's grass top
         });
         note("Flinch model hook active: (checked after the first hit)");
         int t = 40;

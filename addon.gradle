@@ -25,7 +25,9 @@ dependencies {
 tasks.register('copyTestMods', Copy) {
     from configurations.testMods
     into file('run/obfuscated/mods')
+    mustRunAfter 'prepareObfModsFolder'
 }
 if (project.hasProperty('withModdedMobs')) {
-    tasks.named('runObfClient').configure { dependsOn 'copyTestMods' }
+    // after the folder is prepared (that step clears it)
+    tasks.named('runObfClient').configure { dependsOn 'prepareObfModsFolder', 'copyTestMods' }
 }
