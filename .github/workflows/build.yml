@@ -61,7 +61,7 @@ jobs:
         if: success()
         uses: actions/upload-artifact@v4
         with:
-          name: vesper-jar
+          name: flinch-jar
           path: dist/*.jar
           if-no-files-found: error
 
@@ -69,21 +69,18 @@ jobs:
         if: success() && github.event_name == 'push'
         run: |
           cp dist/*.jar /tmp/
-          cd /tmp && rm -rf b && mkdir b && cd b && git init -q && git checkout -q -b builds
+          cd /tmp && rm -rf b && mkdir b && cd b && git init -q && git checkout -q -b builds-flinch
           cp /tmp/*.jar .
           git -c user.name=ci -c user.email=ci@users.noreply.github.com add -A
           git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -q -m "Build ${GITHUB_SHA}"
-          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" builds
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" builds-flinch
 
   ingame-test:
-    # Starts Minecraft with no screen (virtual display, software graphics) and runs the scripted test
-    # in src/testharness: screenshots, a report and the logs go to the test-results branch.
-    strategy:
-      fail-fast: false
-      matrix:
-        setup: [plain, relictium, simplify]
+    # Starts Minecraft with no screen (virtual display, software graphics) and modded mobs installed, runs the
+    # scripted test in src/testharness while recording the screen, then cuts the recording into one short
+    # video per creature. Videos, the report and the logs go to the test-results-flinch branch.
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 50
     permissions:
       contents: write
     steps:
@@ -107,64 +104,66 @@ jobs:
           key: gradle-${{ hashFiles('build.gradle', 'buildscript.properties', 'dependencies.gradle', 'gradle/wrapper/gradle-wrapper.properties') }}
           restore-keys: gradle-
 
-      - name: Virtual display and software OpenGL
+      - name: Virtual display, software OpenGL and ffmpeg
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq xvfb x11-xserver-utils libgl1-mesa-dri libglu1-mesa mesa-utils > /dev/null
+          sudo apt-get install -y -qq xvfb x11-xserver-utils libgl1-mesa-dri libglu1-mesa mesa-utils ffmpeg > /dev/null
 
-      - name: Get Simplify's latest jar
-        if: matrix.setup == 'simplify'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          mkdir -p libs
-          gh release download latest -R pehpeg/simplify -p 'simplify-*.jar' -D /tmp/simplify --clobber
-          ls -la /tmp/simplify
-          cp "$(ls /tmp/simplify/*.jar | grep -vE -- '-(dev|sources)\.jar$' | head -1)" libs/simplify.jar
-
-      - name: Run the in-game test
+      - name: Run the in-game test (recorded)
         env:
           LIBGL_ALWAYS_SOFTWARE: '1'
         run: |
           set +e
-          timeout 1800 xvfb-run -a -s "-screen 0 1280x720x24" ./gradlew runClient -PvesperTest $([ "${{ matrix.setup }}" != plain ] && echo -PwithRelictium) $([ "${{ matrix.setup }}" = simplify ] && echo -PwithSimplify) --no-daemon -Porg.gradle.java.installations.fromEnv=JAVA_HOME_8_X64,JAVA_HOME_17_X64,JAVA_HOME_21_X64 > run.log 2>&1
+          Xvfb :99 -screen 0 1280x720x24 > /dev/null 2>&1 &
+          sleep 2
+          export DISPLAY=:99
+          mkdir -p run/flinch-test
+          date +%s%3N > run/flinch-test/record_start_ms
+          ffmpeg -loglevel error -f x11grab -video_size 1280x720 -framerate 30 -i :99 -c:v libx264 -preset ultrafast -crf 26 -pix_fmt yuv420p /tmp/screen.mp4 &
+          FF=$!
+          timeout 2400 ./gradlew runClient -PflinchTest -PwithModdedMobs --no-daemon -Porg.gradle.java.installations.fromEnv=JAVA_HOME_8_X64,JAVA_HOME_17_X64,JAVA_HOME_21_X64 > run.log 2>&1
           echo "exit code $?"
+          kill -INT $FF; sleep 3
           grep -E '\.java:[0-9]+: error:' run.log | head -30 | sed -E 's#^.*/(src/[^:]+):([0-9]+): error: (.*)$#::error file=\1,line=\2::\3#'
-          grep -h "\[autotest\]" run.log | sed 's/^.*\[autotest\] //' | head -60 | while IFS= read -r l; do echo "::notice title=autotest::$l"; done
+          grep -h "\[autotest\]" run.log | sed 's/^.*\[autotest\] //' | head -80 | while IFS= read -r l; do echo "::notice title=autotest::$l"; done
           grep -hE "Exception|Error:|ERROR\]" run.log | grep -iv "openal\|soundsystem\|narrator\|realms\|twitch" | head -15 | while IFS= read -r l; do echo "::warning title=log::$l"; done
           exit 0
+
+      - name: Cut the recording into clips
+        if: always()
+        run: |
+          mkdir -p results/videos
+          START=$(cat run/flinch-test/record_start_ms 2>/dev/null || echo 0)
+          if [ -f run/flinch-test/clips.txt ] && [ -f /tmp/screen.mp4 ]; then
+            while IFS=, read -r name from to; do
+              [ -z "$name" ] && continue
+              ss=$(python3 -c "print(max(0,($from-$START)/1000.0))")
+              du=$(python3 -c "print(($to-$from)/1000.0)")
+              ffmpeg -loglevel error -y -ss "$ss" -i /tmp/screen.mp4 -t "$du" -vf "scale=960:-2" -c:v libx264 -preset veryfast -crf 27 -pix_fmt yuv420p -an "results/videos/$name.mp4"
+              ffmpeg -loglevel error -y -ss "$ss" -i /tmp/screen.mp4 -t "$du" -vf "setpts=2.5*PTS,scale=960:-2" -c:v libx264 -preset veryfast -crf 27 -pix_fmt yuv420p -an "results/videos/${name}_slow.mp4"
+            done < run/flinch-test/clips.txt
+          fi
+          ls -la results/videos
 
       - name: Collect results
         if: always()
         run: |
           mkdir -p results
-          cp -r run/vesper-test results/ 2>/dev/null || true
+          cp run/flinch-test/*.txt results/ 2>/dev/null || true
           cp run/logs/latest.log results/ 2>/dev/null || true
           cp -r run/crash-reports results/ 2>/dev/null || true
           cp run.log results/ 2>/dev/null || true
-          # screenshots as smaller JPEGs, so they can live on a branch
-          if [ -d results/vesper-test/screenshots ]; then
-            for f in results/vesper-test/screenshots/*.png; do
-              convert "$f" -resize 960x540 -quality 82 "${f%.png}.jpg" && rm "$f"
-            done
-          fi
           ls -R results | head -80
 
-      - name: Publish results to the test-results branch
+      - name: Publish results to the test-results-flinch branch
         if: always()
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           cd results
           git init -q
-          git checkout -q -b test-results-${{ matrix.setup }}
+          git checkout -q -b test-results-flinch
           echo "Results of the in-game test for ${GITHUB_SHA}" > README.md
           git add -A
-          git -c user.name="vesper-ci" -c user.email="vesper-ci@users.noreply.github.com" commit -q -m "In-game test results (${{ matrix.setup }}) for ${GITHUB_SHA}"
-          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" test-results-${{ matrix.setup }}
-
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: ingame-test-${{ matrix.setup }}
-          path: results/
+          git -c user.name="flinch-ci" -c user.email="flinch-ci@users.noreply.github.com" commit -q -m "In-game test results for ${GITHUB_SHA}"
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" test-results-flinch

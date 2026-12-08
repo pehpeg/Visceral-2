@@ -1,28 +1,22 @@
-// The in-game test (GitHub only): with -PvesperTest, the test code in src/testharness is added
-// and runClient starts Minecraft straight into the scripted test. Normal builds never include it.
-if (project.hasProperty('vesperTest')) {
+// The in-game test (GitHub only): with -PflinchTest, the test code in src/testharness is added and runClient
+// starts Minecraft straight into the scripted test. Normal builds never include it.
+if (project.hasProperty('flinchTest')) {
     sourceSets.main.java.srcDir 'src/testharness/java'
     tasks.named('runClient').configure {
-        extraJvmArgs.add('-Dvesper.autotest=true')
+        extraJvmArgs.add('-Dflinch.autotest=true')
         extraArgs.addAll(['--width', '1280', '--height', '720'])
     }
 }
 
-// The same test with Relictium (the Sodium port) installed, as players run it.
-if (project.hasProperty('withRelictium')) {
+// Modded creatures for the test: Scape and Run: Parasites, Ice and Fire (with LLibrary), Lycanites Mobs.
+if (project.hasProperty('withModdedMobs')) {
     dependencies {
-        runtimeOnlyNonPublishable(rfg.deobf("curse.maven:relictium-1181652:6103239"))
-        runtimeOnlyNonPublishable(modUtils.enableMixins("zone.rong:mixinbooter:10.6"))
-    }
-}
-
-// And with Simplify (pehpeg/simplify, the render optimizer) on top of Relictium: its latest release jar,
-// downloaded by the workflow into libs/. Its coremod hands its mixins to MixinBooter.
-if (project.hasProperty('withSimplify')) {
-    dependencies {
-        runtimeOnlyNonPublishable(rfg.deobf(project.files('libs/simplify.jar')))
+        runtimeOnlyNonPublishable(rfg.deobf("curse.maven:scape-and-run-parasites-348025:5339917"))
+        runtimeOnlyNonPublishable(rfg.deobf("curse.maven:llibrary-243298:3116493"))
+        runtimeOnlyNonPublishable(rfg.deobf("curse.maven:ice-and-fire-dragons-264231:2939529"))
+        runtimeOnlyNonPublishable(rfg.deobf("curse.maven:lycanites-mobs-224770:5750564"))
     }
     tasks.named('runClient').configure {
-        extraJvmArgs.add('-Dfml.coreMods.load=com.simplify.core.SimplifyLoadingPlugin')
+        extraJvmArgs.add('-Dfml.coreMods.load=com.flinch.core.FlinchCore,net.ilexiconn.llibrary.server.core.plugin.LLibraryPlugin')
     }
 }

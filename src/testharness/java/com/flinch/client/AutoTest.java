@@ -1,0 +1,286 @@
+package com.flinch.client;
+
+import com.flinch.Flinch;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiMainMenu;
+import net.minecraft.entity.Entity;
+import net.minecraft.entity.EntityList;
+import net.minecraft.entity.EntityLiving;
+import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.entity.SharedMonsterAttributes;
+import net.minecraft.entity.player.EntityPlayerMP;
+import net.minecraft.entity.projectile.EntityTippedArrow;
+import net.minecraft.init.Items;
+import net.minecraft.item.ItemStack;
+import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.util.EnumHand;
+import net.minecraft.util.ResourceLocation;
+import net.minecraft.world.GameType;
+import net.minecraft.world.WorldServer;
+import net.minecraft.world.WorldSettings;
+import net.minecraft.world.WorldType;
+import net.minecraftforge.common.util.FakePlayer;
+import net.minecraftforge.common.util.FakePlayerFactory;
+import net.minecraftforge.fml.common.ObfuscationReflectionHelper;
+import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
+import net.minecraftforge.fml.common.gameevent.TickEvent;
+
+import java.io.File;
+import java.io.FileWriter;
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * Scripted in-game test (GitHub only, recorded on video): one creature at a time, vanilla and modded, struck by a
+ * stand-in player on different parts with different weapons and an arrow, seen from the side. Writes clips.txt
+ * (when each creature's part of the recording starts and ends) and report.txt (how each model was read, every hit).
+ */
+public class AutoTest {
+
+    private static boolean launched;
+    private static int tick, phase;
+    private static File out;
+    private static final List<String> REPORT = new ArrayList<>();
+    private static final List<String> CLIPS = new ArrayList<>();
+    private static final List<Object[]> STEPS = new ArrayList<>();
+    private static int baseY = 4;
+
+    private static final String[] MOBS = {
+            "minecraft:zombie", "minecraft:skeleton", "minecraft:cow", "minecraft:spider", "minecraft:chicken",
+            "minecraft:villager_golem", "minecraft:slime", "minecraft:wolf", "minecraft:enderman",
+            "srparasites:sim_human", "srparasites:rupter", "srparasites:pri_longarms", "srparasites:sim_cow",
+            "iceandfire:firedragon", "iceandfire:icedragon", "iceandfire:cyclops", "iceandfire:hippogryph", "iceandfire:troll",
+            "lycanitesmobs:geonach", "lycanitesmobs:ventoraptor", "lycanitesmobs:jengu", "lycanitesmobs:cinder", "lycanitesmobs:grue"};
+
+    static void note(String s) {
+        REPORT.add(s);
+        Flinch.LOG.info("[autotest] " + s);
+    }
+
+    private static void at(int t, Runnable r) {
+        int i = 0;
+        while (i < STEPS.size() && (Integer) STEPS.get(i)[0] <= t) i++;
+        STEPS.add(i, new Object[]{t, (Runnable) () -> {
+            try {
+                r.run();
+            } catch (Throwable ex) {
+                note("STEP ERROR at " + t + ": " + ex);
+                Flinch.LOG.error("[autotest]", ex);
+            }
+        }});
+    }
+
+    @SubscribeEvent
+    public static void onTick(TickEvent.ClientTickEvent e) {
+        if (e.phase != TickEvent.Phase.END) return;
+        Minecraft mc = Minecraft.getMinecraft();
+        mc.gameSettings.pauseOnLostFocus = false;
+        if (!launched) {
+            if (mc.currentScreen instanceof GuiMainMenu) {
+                launched = true;
+                out = new File(mc.gameDir, "flinch-test");
+                out.mkdirs();
+                mc.gameSettings.renderDistanceChunks = 4;
+                mc.getSaveLoader().deleteWorldDirectory("ftest");
+                WorldSettings ws = new WorldSettings(1L, GameType.CREATIVE, false, false, WorldType.FLAT);
+                ws.enableCommands();
+                mc.launchIntegratedServer("ftest", "ftest", ws);
+            }
+            return;
+        }
+        if (mc.world == null || mc.player == null || mc.getIntegratedServer() == null) return;
+        if (mc.currentScreen != null) mc.displayGuiScreen(null);
+        tick++;
+        if (phase == 0 && tick > 60) {
+            phase = 1;
+            plan();
+        }
+        while (!STEPS.isEmpty() && (Integer) STEPS.get(0)[0] <= tick) ((Runnable) STEPS.remove(0)[1]).run();
+    }
+
+    private static MinecraftServer server() {
+        return Minecraft.getMinecraft().getIntegratedServer();
+    }
+
+    private static void onServer(Runnable r) {
+        server().addScheduledTask(r);
+    }
+
+    private static void cmd(String c) {
+        onServer(() -> server().getCommandManager().executeCommand(server(), c));
+    }
+
+    private static Entity current;
+    private static FakePlayer attacker;
+    private static long segStart;
+
+    private static void plan() {
+        Minecraft mc = Minecraft.getMinecraft();
+        mc.gameSettings.hideGUI = true;
+        mc.gameSettings.fovSetting = 60;
+        cmd("gamerule doDaylightCycle false");
+        cmd("gamerule doMobSpawning false");
+        cmd("gamerule doWeatherCycle false");
+        cmd("time set 6000");
+        cmd("weather clear 100000");
+        cmd("difficulty easy");
+        onServer(() -> {
+            WorldServer w = server().getWorld(0);
+            baseY = w.getHeight(new net.minecraft.util.math.BlockPos(0, 0, 0)).getY();
+        });
+        note("Flinch model hook active: (checked after the first hit)");
+        int t = 40;
+        for (String id : MOBS) {
+            final int start = t;
+            at(start, () -> spawn(id));
+            at(start + 30, () -> segStart = System.currentTimeMillis());
+            String[][] hits = {
+                    {"fist", "head"}, {"sword", "chest"}, {"sword", "left"}, {"axe", "chest"}, {"sword", "legs"}, {"arrow", "side"}, {"sword", "head"}, {"axe", "right"}};
+            int ht = start + 36;
+            for (String[] h : hits) {
+                final String weapon = h[0], where = h[1];
+                at(ht, () -> strike(weapon, where));
+                ht += 24;
+            }
+            final int end = ht + 16;
+            at(end, () -> {
+                long now = System.currentTimeMillis();
+                if (current != null) {
+                    String name = idOf(current).replace(':', '_');
+                    CLIPS.add(name + "," + segStart + "," + now);
+                    Entity ce = Minecraft.getMinecraft().world.getEntityByID(current.getEntityId());
+                    if (ce instanceof EntityLivingBase) {
+                        note(idOf(ce) + ": " + Debug.describe((EntityLivingBase) ce));
+                        for (String line : Debug.parts((EntityLivingBase) ce)) note(line);
+                    } else note(idOf(current) + ": not seen on the client");
+                    int from = Math.max(0, ClientHits.LOG.size() - 8);
+                    for (int i = from; i < ClientHits.LOG.size(); i++) note("  hit: " + ClientHits.LOG.get(i));
+                }
+                despawn();
+            });
+            t = end + 6;
+        }
+        at(t, AutoTest::finish);
+    }
+
+    private static String idOf(Entity e) {
+        ResourceLocation r = EntityList.getKey(e);
+        return r == null ? e.getClass().getSimpleName() : r.toString();
+    }
+
+    private static void spawn(String id) {
+        current = null;
+        onServer(() -> {
+            WorldServer w = server().getWorld(0);
+            NBTTagCompound tag = new NBTTagCompound();
+            tag.setString("id", id);
+            if (id.startsWith("iceandfire:") && id.endsWith("dragon")) tag.setInteger("AgeTicks", 24000 * 45);
+            Entity e;
+            try {
+                e = EntityList.createEntityFromNBT(tag, w);
+            } catch (Throwable ex) {
+                e = null;
+            }
+            if (e == null) {
+                note(id + ": not installed, skipped");
+                return;
+            }
+            e.setPositionAndRotation(0.5, baseY, 0.5, 0f, 0f);
+            if (e instanceof EntityLiving) {
+                EntityLiving l = (EntityLiving) e;
+                l.tasks.taskEntries.clear();
+                l.targetTasks.taskEntries.clear();
+                l.enablePersistence();
+                l.rotationYawHead = 0;
+                l.renderYawOffset = 0;
+            }
+            if (e instanceof EntityLivingBase) {
+                EntityLivingBase lb = (EntityLivingBase) e;
+                lb.getEntityAttribute(SharedMonsterAttributes.MAX_HEALTH).setBaseValue(4000);
+                lb.setHealth(4000);
+            }
+            w.spawnEntity(e);
+            current = e;
+            // the camera: from the front-left, far enough to see all of it
+            float size = Math.max(e.width, e.height);
+            double dist = Math.max(3.2, size * 2.4);
+            double cx = 0.5 + dist * 0.75, cz = 0.5 + dist * 0.66, cy = baseY + Math.max(1.0, e.height * 0.55) + dist * 0.12;
+            EntityPlayerMP p = server().getPlayerList().getPlayers().get(0);
+            p.capabilities.isFlying = true;
+            p.sendPlayerAbilities();
+            double dx = 0.5 - cx, dz = 0.5 - cz, dy = baseY + e.height * 0.5 - cy;
+            float yaw = (float) Math.toDegrees(Math.atan2(-dx, dz));
+            float pitch = (float) -Math.toDegrees(Math.atan2(dy, Math.sqrt(dx * dx + dz * dz)));
+            p.connection.setPlayerLocation(cx, cy - p.getEyeHeight(), cz, yaw, pitch);
+            if (attacker == null) attacker = FakePlayerFactory.getMinecraft(w);
+        });
+        Minecraft.getMinecraft().player.capabilities.isFlying = true;
+    }
+
+    private static void despawn() {
+        Entity e = current;
+        current = null;
+        if (e != null) onServer(() -> {
+            Entity s = server().getWorld(0).getEntityByID(e.getEntityId());
+            if (s != null) s.setDead();
+        });
+    }
+
+    /** The stand-in player strikes: from in front of the creature (or beside it), aimed at a part. */
+    private static void strike(String weapon, String where) {
+        Entity e0 = current;
+        if (e0 == null) return;
+        onServer(() -> {
+            WorldServer w = server().getWorld(0);
+            Entity e = w.getEntityByID(e0.getEntityId());
+            if (!(e instanceof EntityLivingBase)) return;
+            EntityLivingBase mob = (EntityLivingBase) e;
+            mob.setHealth(mob.getMaxHealth());
+            double h = mob.height;
+            double ty = mob.posY + (where.equals("head") ? h * 0.85 : where.equals("legs") ? h * 0.2 : h * 0.6);
+            double side = where.equals("left") ? mob.width * 0.45 : where.equals("right") ? -mob.width * 0.45 : 0;
+            double tx = mob.posX + side, tz = mob.posZ;
+            if (weapon.equals("arrow")) {
+                EntityTippedArrow arrow = new EntityTippedArrow(w, mob.posX + 4, ty, mob.posZ);
+                arrow.shoot(-1, 0.03, 0, 2.5f, 0f);
+                arrow.setDamage(1.0);
+                w.spawnEntity(arrow);
+                return;
+            }
+            FakePlayer a = attacker;
+            double reach = Math.max(2.0, mob.width * 0.5 + 1.6);
+            double ax = mob.posX + side * 0.5, az = mob.posZ + reach, ay = Math.max(mob.posY, ty - 1.62 + 0.3);
+            a.setPositionAndRotation(ax, ay, az, 0, 0);
+            double dx = tx - ax, dy = ty - (ay + a.getEyeHeight()), dz = tz - az;
+            a.rotationYaw = (float) Math.toDegrees(Math.atan2(-dx, dz));
+            a.rotationPitch = (float) -Math.toDegrees(Math.atan2(dy, Math.sqrt(dx * dx + dz * dz)));
+            a.rotationYawHead = a.rotationYaw;
+            a.setHeldItem(EnumHand.MAIN_HAND, weapon.equals("sword") ? new ItemStack(Items.IRON_SWORD)
+                    : weapon.equals("axe") ? new ItemStack(Items.DIAMOND_AXE) : ItemStack.EMPTY);
+            ObfuscationReflectionHelper.setPrivateValue(EntityLivingBase.class, a, 100, "ticksSinceLastSwing", "field_184617_aD");
+            a.attackTargetEntityWithCurrentItem(mob);
+        });
+    }
+
+    private static void finish() {
+        note("hook seen: " + Parts.seen + ", broken: " + Parts.broken());
+        try (FileWriter w = new FileWriter(new File(out, "report.txt"))) {
+            for (String s : REPORT) w.write(s + "\n");
+        } catch (Exception ex) {
+            Flinch.LOG.error("[autotest] report", ex);
+        }
+        try (FileWriter w = new FileWriter(new File(out, "clips.txt"))) {
+            for (String s : CLIPS) w.write(s + "\n");
+        } catch (Exception ex) {
+            Flinch.LOG.error("[autotest] clips", ex);
+        }
+        try {
+            File r = Debug.report();
+            java.nio.file.Files.copy(r.toPath(), new File(out, "rigs.txt").toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+        } catch (Exception ignored) {
+        }
+        Flinch.LOG.info("[autotest] done");
+        Minecraft.getMinecraft().shutdown();
+    }
+}

@@ -1,34 +1,19 @@
-# Vesper
+# Flinch
 
-Light post-processing shaders for Minecraft 1.12.2 (Forge), made for heavy modpacks like RLCraft Dregora.
+Procedural hit reactions for Minecraft 1.12.2 (Forge). Creatures react where they're struck, from the direction
+of the blow and with its force, driven by springs instead of fixed animations:
 
-- **Ambient occlusion**: soft contact shadows where blocks meet
-- **Bloom**: glow around torches, lava, glowstone and the sun
-- **Light shafts**: rays from the sun and moon through trees, clouds and terrain
-- **Atmosphere**: distance and valley haze tinted by the sun
-- **Color grading**: Dark Fantasy (default), Natural, Warm, Grim, Vivid or your own numbers, plus a vignette and grain
-- **Dynamic lights**: torches and other light blocks in a hand, dropped light items, burning mobs, fireballs and blazes
-  light their surroundings. Done in the shader, so no chunk is ever rebuilt (cheap with Relictium)
-- **Indirect light**: light bouncing off nearby surfaces, and a soft rim-light outline on edges and creatures
-- **Fullscreen resolution**: pick the monitor mode used in fullscreen (Relictium has no option for it)
+- the struck part is shoved hardest; the rest of the body follows a little (a chest hit moves the whole body)
+- the head and arms whip, tails and necks trail, arms keep hanging while the body leans
+- feet stay planted while Minecraft's own knockback pushes the creature, and step to catch it
+- fists, blades, heavy weapons, blunt tools, arrows and explosions each feel different; heavy hits get a short hit-stop
 
-It works on the finished image, so it runs alongside **Relictium/Vintagium** and **Simplify** instead of replacing
-the world renderer. With Simplify it keeps off Simplify's keys and steps aside in Simplify's wireframe view; the
-in-game test runs with Relictium and Simplify installed. No OptiFine or shader loader needed. Client only: servers don't need it.
+Works with modded creatures by reading their models (head, body, arms, legs, chains such as tails, necks and wings).
+Only how creatures are drawn changes: movement, knockback and hitboxes stay Minecraft's. Needed on the server
+(it sends the hits) and on each player's game.
 
-## Use
+`/flinch debug` shows how the creature under the crosshair was read (with F3); `/flinch report` writes every
+creature nearby, part by part, to `flinch-report.txt`.
 
-- **F10** toggles the shaders (rebindable under Controls → Vesper shaders; F7 belongs to Simplify).
-- **Resolution...** on the pause menu picks the fullscreen resolution.
-- **Shaders...** at the top right of the pause menu, or Mods → Vesper → Config, opens the settings.
-  Every effect has its own switch and strength; **Quality** (Low / Medium / High) sets the resolution and sample counts.
-- **F3** shows what the effects cost in milliseconds per frame.
-
-Shaders live in `assets/vesper/shaders` and can be replaced by a resource pack (F3+T reloads them).
-
-## Builds
-
-Every push builds on GitHub; the latest jar is on the `builds` branch. The in-game test runs with and without
-Relictium and publishes screenshots to the `test-results-plain` and `test-results-relictium` branches.
-
-The previous project in this repository, Visceral 2, is kept on the `visceral-2` branch.
+Every push builds on GitHub (jar on the `builds-flinch` branch) and runs an in-game test with vanilla, Scape and
+Run: Parasites, Ice and Fire and Lycanites creatures, recorded as short videos on the `test-results-flinch` branch.
