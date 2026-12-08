@@ -177,21 +177,21 @@ public class AutoTest {
             });
         });
         at(t + 60, () -> { VConfig.enabled = false; shot("7_moving_lights_a_off"); });
-        at(t + 64, () -> VConfig.enabled = true);
-        at(t + 70, () -> { shot("7_moving_lights_b_on"); note("moving lights found: " + Lights.count); 
+        at(t + 70, () -> VConfig.enabled = true);
+        at(t + 78, () -> { shot("7_moving_lights_b_on"); note("moving lights found: " + Lights.count); 
             float[] v = Post.view;
             note(String.format("modelview translation %.3f %.3f %.3f | rows %.2f %.2f %.2f / %.2f %.2f %.2f / %.2f %.2f %.2f", v[12], v[13], v[14], v[0], v[4], v[8], v[1], v[5], v[9], v[2], v[6], v[10]));
             for (int i = 0; i < Lights.count; i++) note(String.format("light %d at %.2f %.2f %.2f reach %.1f color %.2f %.2f %.2f x%.2f", i,
                     Lights.POS[i * 4], Lights.POS[i * 4 + 1], Lights.POS[i * 4 + 2], Lights.POS[i * 4 + 3], Lights.COL[i * 4], Lights.COL[i * 4 + 1], Lights.COL[i * 4 + 2], Lights.COL[i * 4 + 3]));
         });
-        at(t + 72, () -> Post.debugView = 6);
-        at(t + 76, () -> shot("debug_6_lights"));
-        at(t + 78, () -> Post.debugView = 5);
-        at(t + 82, () -> shot("debug_5_bounce"));
-        at(t + 84, () -> { Post.debugView = 0;
+        at(t + 84, () -> Post.debugView = 6);
+        at(t + 92, () -> shot("debug_6_lights"));
+        at(t + 104, () -> Post.debugView = 5);
+        at(t + 112, () -> shot("debug_5_bounce"));
+        at(t + 124, () -> { Post.debugView = 0;
             server(() -> Minecraft.getMinecraft().getIntegratedServer().getPlayerList().getPlayers().get(0)
                     .setHeldItem(net.minecraft.util.EnumHand.MAIN_HAND, net.minecraft.item.ItemStack.EMPTY)); });
-        t += 90;
+        t += 130;
 
         // what the effects see, for finding artifacts
         at(t, () -> { cmd("time set 6000"); place(5, 2.2, 5, 135, 25); });
@@ -258,9 +258,9 @@ public class AutoTest {
     private static int scene(int t, String name, int time, double x, double y, double z, float yaw, float pitch) {
         at(t, () -> { cmd("time set " + time); place(x, y, z, yaw, pitch); });
         at(t + 60, () -> { VConfig.enabled = false; shot(name + "_a_off"); });
-        at(t + 64, () -> { VConfig.enabled = true; });
-        at(t + 70, () -> shot(name + "_b_on"));
-        return t + 74;
+        at(t + 72, () -> { VConfig.enabled = true; });
+        at(t + 80, () -> shot(name + "_b_on"));
+        return t + 92;
     }
 
     private static void shot(String name) {
