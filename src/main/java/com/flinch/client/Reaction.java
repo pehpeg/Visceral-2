@@ -163,7 +163,7 @@ final class Reaction {
         Part p = struck == null ? rig.core : struck.lead();
         float shove = force * w.shove * (float) FConfig.strength;
         float[] f = Mat.scale(dir, shove);
-        if (p.role == Role.LEG) push(p, Mat.cross(Mat.sub(at, p.pivot), f), 1f);
+        if (p.role == Role.LEG) push(p, Mat.cross(Mat.sub(at, p.pivot), f), 0.5f);
         if (p.role != Role.LEG) {
             float[] tau = Mat.cross(Mat.sub(at, p.pivot), f);
             push(p, tau, 1f);
@@ -217,7 +217,7 @@ final class Reaction {
         float[] tl = Mat.untilt(p.parentFrame, tauModel);
         float g = GAIN * gainOf(p.role) * share / (p.mass * (p.length * p.length + 16f));
         int i = p.index * 3;
-        for (int a = 0; a < 3; a++) vel[i + a] = clamp(vel[i + a] + tl[a] * g, 14f);
+        for (int a = 0; a < 3; a++) vel[i + a] = clamp(vel[i + a] + tl[a] * g, 40f);
     }
 
     // ------------------------------------------------------------------ feet
@@ -227,7 +227,7 @@ final class Reaction {
      * results go to legAngles (absolute angles for each leg) with weight plantW.
      */
     void feet(EntityLivingBase e, float[] m2w) {
-        boolean can = FConfig.plantedFeet && !rig.legs.isEmpty() && grounded && !e.isRiding() && !e.isInWater() && !e.isElytraFlying();
+        boolean can = FConfig.plantedFeet && rig.legs.size() > 2 && grounded && !e.isRiding() && !e.isInWater() && !e.isElytraFlying();
         boolean anyStep = false;
         for (boolean b : stepping) anyStep |= b;
         boolean active = can && (sinceHit < 0.55f || anyStep);

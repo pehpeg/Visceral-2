@@ -86,7 +86,9 @@ public final class Parts {
             PUSHED[d] = false;
             Reaction r = c.r;
             if (r != null) {
-                if (p.root && r.leaning()) {
+                // two-legged: the upper body bends at the hips and the legs stay standing (no splits)
+                boolean bipedLeg = p.lead().role == Role.LEG && c.rig.legs.size() <= 2;
+                if (p.root && r.leaning() && !bipedLeg) {
                     if (kind != 2) {
                         GlStateManager.pushMatrix();
                         PUSHED[d] = true;

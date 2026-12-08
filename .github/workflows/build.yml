@@ -140,7 +140,7 @@ jobs:
               ss=$(python3 -c "print(max(0,($from-$START)/1000.0))")
               du=$(python3 -c "print(($to-$from)/1000.0)")
               ffmpeg -nostdin -loglevel error -y -ss "$ss" -i /tmp/screen.mp4 -t "$du" -vf "scale=960:-2" -c:v libx264 -preset veryfast -crf 27 -pix_fmt yuv420p -an "results/videos/$name.mp4"
-              ffmpeg -nostdin -loglevel error -y -ss "$ss" -i /tmp/screen.mp4 -t "$du" -vf "setpts=2.5*PTS,scale=960:-2" -c:v libx264 -preset veryfast -crf 27 -pix_fmt yuv420p -an "results/videos/${name}_slow.mp4"
+              ffmpeg -nostdin -loglevel error -y -ss "$ss" -t "$du" -i /tmp/screen.mp4 -vf "setpts=2.5*PTS,scale=960:-2" -c:v libx264 -preset veryfast -crf 27 -pix_fmt yuv420p -an "results/videos/${name}_slow.mp4"
             done < run/obfuscated/flinch-test/clips.txt
           fi
           ls -la results/videos
