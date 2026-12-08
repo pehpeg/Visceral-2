@@ -47,12 +47,12 @@ void main() {
     vec3 P = viewPos(uv, d);
     float dist = length(P);
     // a cloud: read with the clouds' own depth range, it sits in the cloud layer
-    // (the far plane hardly changes depth, so the normal reconstruction places them well enough)
-    float worldY = camY + (mat3(invView) * P).y;
+    vec4 cv = invCloudProj * vec4(uv * 2.0 - 1.0, d * 2.0 - 1.0, 1.0);
+    float worldY = camY + (mat3(invView) * (cv.xyz / cv.w)).y;
     bool cloud = false;
     if (!sky) {
         float sat = max(col.r, max(col.g, col.b)) - min(col.r, min(col.g, col.b));
-        cloud = worldY > cloudY - 1.0 && worldY < cloudY + 5.5 && dist > 12.0 && sat < 0.22;
+        cloud = worldY > cloudY - 1.0 && worldY < cloudY + 5.5 && sat < 0.35;
     }
     if (debugView == 4) { gl_FragColor = vec4(cloud ? 1.0 : 0.0, fract(worldY / 16.0), sky ? 1.0 : 0.0, 1.0); return; }
 
