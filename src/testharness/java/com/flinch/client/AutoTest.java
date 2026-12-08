@@ -73,7 +73,7 @@ public class AutoTest {
 
     /** test only: hold the creature in frame (vanilla knockback flings it out of the shot); the mod itself never touches knockback */
     @SubscribeEvent
-    public void noFling(net.minecraftforge.event.entity.living.LivingKnockBackEvent e) {
+    public static void noFling(net.minecraftforge.event.entity.living.LivingKnockBackEvent e) {
         if (!(e.getEntity() instanceof net.minecraft.entity.player.EntityPlayer)) e.setCanceled(true);
     }
 
