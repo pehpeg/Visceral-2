@@ -67,6 +67,17 @@ final class Reaction {
         }
     }
 
+    /** how strongly a blow turns each kind of part (heads and bodies are heavy and need more to show) */
+    static float gainOf(Role r) {
+        switch (r) {
+            case HEAD: return 3.5f;
+            case CORE: return 2.5f;
+            case LEG: return 1.8f;
+            case CHAIN: return 1.3f;
+            default: return 1f;
+        }
+    }
+
     static float bodyShare(Role r) {
         switch (r) {
             case CORE: return 1f;
@@ -105,7 +116,7 @@ final class Reaction {
             twist = clamp(twist + vTwist * h, 0.6f);
             // each part
             for (Part p : rig.parts) {
-                if (p.leader != null || p.role == Role.NONE || p.role == Role.LEG) continue;
+                if (p.leader != null || p.role == Role.NONE) continue;
                 int i = p.index * 3;
                 // arms keep hanging while the body leans, the head stays a little steadier
                 float f = 1 - (float) Math.exp(-h * 7);
@@ -152,6 +163,7 @@ final class Reaction {
         Part p = struck == null ? rig.core : struck.lead();
         float shove = force * w.shove * (float) FConfig.strength;
         float[] f = Mat.scale(dir, shove);
+        if (p.role == Role.LEG) push(p, Mat.cross(Mat.sub(at, p.pivot), f), 1f);
         if (p.role != Role.LEG) {
             float[] tau = Mat.cross(Mat.sub(at, p.pivot), f);
             push(p, tau, 1f);
@@ -192,7 +204,7 @@ final class Reaction {
         // the whole body: fully for the chest, a little for the rest
         float share = bodyShare(p.role) * (float) FConfig.bodyFollow;
         float[] tb = Mat.cross(Mat.sub(at, rig.leanPivot), f);
-        float gb = 12f / (rig.mass * (rig.height * rig.height * 0.5f + 16f));
+        float gb = 60f / (rig.mass * (rig.height * rig.height * 0.5f + 16f));
         vLeanX += tb[0] * gb * share * w.lean;
         vLeanZ += tb[2] * gb * share * w.lean;
         vTwist += tb[1] * gb * share * w.twist * 1.5f;
@@ -201,9 +213,9 @@ final class Reaction {
     }
 
     private void push(Part p, float[] tauModel, float share) {
-        if (p == null || p.role == Role.NONE || p.role == Role.LEG) return;
+        if (p == null || p.role == Role.NONE) return;
         float[] tl = Mat.untilt(p.parentFrame, tauModel);
-        float g = GAIN * share / (p.mass * (p.length * p.length + 16f));
+        float g = GAIN * gainOf(p.role) * share / (p.mass * (p.length * p.length + 16f));
         int i = p.index * 3;
         for (int a = 0; a < 3; a++) vel[i + a] = clamp(vel[i + a] + tl[a] * g, 14f);
     }
