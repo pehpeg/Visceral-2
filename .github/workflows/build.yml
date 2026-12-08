@@ -121,7 +121,7 @@ jobs:
           date +%s%3N > run/flinch-test/record_start_ms
           ffmpeg -loglevel error -f x11grab -video_size 1280x720 -framerate 30 -i :99 -c:v libx264 -preset ultrafast -crf 26 -pix_fmt yuv420p /tmp/screen.mp4 &
           FF=$!
-          timeout 2400 ./gradlew runClient -PflinchTest -PwithModdedMobs --no-daemon -Porg.gradle.java.installations.fromEnv=JAVA_HOME_8_X64,JAVA_HOME_17_X64,JAVA_HOME_21_X64 > run.log 2>&1
+          timeout 2400 ./gradlew runObfClient -PflinchTest -PwithModdedMobs --no-daemon -Porg.gradle.java.installations.fromEnv=JAVA_HOME_8_X64,JAVA_HOME_17_X64,JAVA_HOME_21_X64 > run.log 2>&1
           echo "exit code $?"
           kill -INT $FF; sleep 3
           grep -E '\.java:[0-9]+: error:' run.log | head -30 | sed -E 's#^.*/(src/[^:]+):([0-9]+): error: (.*)$#::error file=\1,line=\2::\3#'

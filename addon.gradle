@@ -1,22 +1,31 @@
-// The in-game test (GitHub only): with -PflinchTest, the test code in src/testharness is added and runClient
-// starts Minecraft straight into the scripted test. Normal builds never include it.
+// The in-game test (GitHub only): with -PflinchTest, the test code in src/testharness is built into the jar and
+// the game starts straight into the scripted test. Normal builds never include it.
 if (project.hasProperty('flinchTest')) {
     sourceSets.main.java.srcDir 'src/testharness/java'
-    tasks.named('runClient').configure {
-        extraJvmArgs.add('-Dflinch.autotest=true')
-        extraArgs.addAll(['--width', '1280', '--height', '720'])
+    ['runClient', 'runObfClient'].each { name ->
+        tasks.named(name).configure {
+            extraJvmArgs.add('-Dflinch.autotest=true')
+            extraJvmArgs.add('-Dfml.queryResult=confirm')
+            extraArgs.addAll(['--width', '1280', '--height', '720'])
+        }
     }
 }
 
-// Modded creatures for the test: Scape and Run: Parasites, Ice and Fire (with LLibrary), Lycanites Mobs.
+// Modded creatures for the test, run as in a real game (runObfClient): the mods' own jars in run/mods.
+// Scape and Run: Parasites, Ice and Fire with LLibrary, Lycanites Mobs.
+configurations {
+    testMods { transitive = false }
+}
+dependencies {
+    testMods "curse.maven:scape-and-run-parasites-348025:5339917"
+    testMods "curse.maven:llibrary-243298:3116493"
+    testMods "curse.maven:ice-and-fire-dragons-264231:2939529"
+    testMods "curse.maven:lycanites-mobs-224770:5750564"
+}
+tasks.register('copyTestMods', Copy) {
+    from configurations.testMods
+    into file('run/mods')
+}
 if (project.hasProperty('withModdedMobs')) {
-    dependencies {
-        runtimeOnlyNonPublishable(rfg.deobf("curse.maven:scape-and-run-parasites-348025:5339917"))
-        runtimeOnlyNonPublishable(rfg.deobf("curse.maven:llibrary-243298:3116493"))
-        runtimeOnlyNonPublishable(rfg.deobf("curse.maven:ice-and-fire-dragons-264231:2939529"))
-        runtimeOnlyNonPublishable(rfg.deobf("curse.maven:lycanites-mobs-224770:5750564"))
-    }
-    tasks.named('runClient').configure {
-        extraJvmArgs.add('-Dfml.coreMods.load=com.flinch.core.FlinchCore,net.ilexiconn.llibrary.server.core.plugin.LLibraryPlugin')
-    }
+    tasks.named('runObfClient').configure { dependsOn 'copyTestMods' }
 }
