@@ -297,6 +297,9 @@ public class AutoTest {
         onServer(() -> { try { strikeNow(e0, weapon, where); } catch (Throwable ex) { note("strike failed: " + ex); Flinch.LOG.error("[autotest]", ex); } });
     }
 
+    private static Double standY;
+    private static int standFor = -1;
+
     private static void strikeNow(Entity e0, String weapon, String where) {
         {
             WorldServer w = server().getWorld(0);
@@ -306,7 +309,9 @@ public class AutoTest {
             mob.setHealth(mob.getMaxHealth());
             mob.extinguish();
             // back on its spot, facing the attacker, before each blow (knockback carries it off)
-            mob.setPositionAndUpdate(0.5, baseY, 0.5);
+            // where it actually stands (the spawn height can be above the ground; it would still be falling when struck)
+            if (standY == null || standFor != mob.getEntityId()) { standY = mob.posY; standFor = mob.getEntityId(); }
+            mob.setPositionAndUpdate(0.5, standY, 0.5);
             mob.motionX = mob.motionY = mob.motionZ = 0;
             mob.rotationYaw = mob.prevRotationYaw = 0;
             mob.renderYawOffset = mob.prevRenderYawOffset = 0;
