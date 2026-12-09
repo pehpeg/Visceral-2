@@ -138,7 +138,11 @@ public class AutoTest {
         boolean tooWeak = !lastBlow.startsWith("fist") && Math.max(part, lean) < 15;
         if (tooWeak) weak++;
         measured++;
-        note(String.format("  moved: %s -> struck part up to %.0f deg, whole body up to %.0f deg%s", lastBlow, part, lean, tooWeak ? "  TOO WEAK" : ""));
+        Reaction rr = current == null ? null : ClientHits.REACTIONS.get(current.getEntityId());
+        String feet = rr == null ? "" : String.format(", stagger %.2f, feet planted %.0f%%, legs turned up to %.0f deg, grounded %s",
+                rr.peakStagger, rr.peakPlant * 100, Math.toDegrees(rr.peakLeg), rr.grounded);
+        if (rr != null) rr.peakStagger = rr.peakPlant = rr.peakLeg = 0;
+        note(String.format("  moved: %s -> struck part up to %.0f deg, whole body up to %.0f deg%s%s", lastBlow, part, lean, feet, tooWeak ? "  TOO WEAK" : ""));
         lastBlow = null;
     }
 

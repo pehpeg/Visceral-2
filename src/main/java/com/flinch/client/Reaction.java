@@ -41,6 +41,8 @@ final class Reaction {
     /** leg kicks waiting for the next frame (u, world axes) */
     final float[][] kickIn;
     float plantW;
+    /** for the test: biggest stagger (u), plant weight and leg turn seen */
+    float peakStagger, peakPlant, peakLeg;
     boolean grounded;
     private final float bodyMass;
 
@@ -170,7 +172,9 @@ final class Reaction {
     }
 
     boolean leaning() {
-        return Math.abs(leanX) + Math.abs(leanZ) + Math.abs(twist) + Math.abs(sx) + Math.abs(sz) + Math.abs(drop) > 1e-4f;
+        float c = 0;
+        if (rig.core != null) { int i = rig.core.index * 3; c = Math.abs(rot[i]) + Math.abs(rot[i + 1]) + Math.abs(rot[i + 2]); }
+        return c + Math.abs(leanX) + Math.abs(leanZ) + Math.abs(twist) + Math.abs(sx) + Math.abs(sz) + Math.abs(drop) > 1e-4f;
     }
 
     /** Nothing left to show: can be dropped. */
@@ -387,6 +391,8 @@ final class Reaction {
         }
 
         // drawn offset of the body, model pixels
+        peakStagger = Math.max(peakStagger, (float) Math.sqrt(sx * sx + sz * sz));
+        peakPlant = Math.max(peakPlant, plantW);
         float[] om = Mat.dir(w2m, sx * u * plantW, -drop * u * plantW, sz * u * plantW);
         if (rig.legs.isEmpty()) om = new float[3];
         offModel[0] = om[0];
@@ -407,6 +413,7 @@ final class Reaction {
                 float ang = Math.min(1.3f, (float) Math.atan2(sin, cos));
                 float[] w = sin > 1e-6f ? Mat.scale(axis, ang / sin) : new float[3];
                 if (!leg.root) w = Mat.untilt(leg.parentFrame, w);
+                peakLeg = Math.max(peakLeg, ang);
                 legAngles[i * 3] = leg.restX + w[0];
                 legAngles[i * 3 + 1] = leg.restY + w[1];
                 legAngles[i * 3 + 2] = leg.restZ + w[2];

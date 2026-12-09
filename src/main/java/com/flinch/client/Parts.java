@@ -96,7 +96,17 @@ public final class Parts {
                     GlStateManager.rotate((float) Math.toDegrees(r.twist), 0, 1, 0);
                     GlStateManager.rotate((float) Math.toDegrees(r.leanX * 0.6f), 1, 0, 0);
                     GlStateManager.rotate((float) Math.toDegrees(r.leanZ * 0.5f), 0, 0, 1);
-                    GlStateManager.translate(-lp[0] * scale, -lp[1] * scale, -lp[2] * scale);
+                    // the body's own spring turns everything above the hips about the hips (as the preview's body
+                    // part does), not about the body part's joint, which for most models is at the neck
+                    Part core = c.rig.core;
+                    if (core != null && p.lead().role != Role.LEG) {
+                        int ci = core.index * 3;
+                        GlStateManager.translate(lp[0] * scale, lp[1] * scale, lp[2] * scale);
+                        GlStateManager.rotate((float) Math.toDegrees(r.rot[ci + 2]), 0, 0, 1);
+                        GlStateManager.rotate((float) Math.toDegrees(r.rot[ci + 1]), 0, 1, 0);
+                        GlStateManager.rotate((float) Math.toDegrees(r.rot[ci]), 1, 0, 0);
+                        GlStateManager.translate(-lp[0] * scale, -lp[1] * scale, -lp[2] * scale);
+                    }
                 }
                 Part lead = p.lead();
                 if (lead.role == Role.LEG) {
@@ -107,7 +117,7 @@ public final class Parts {
                         mr.rotateAngleY += (r.legAngles[li * 3 + 1] - mr.rotateAngleY) * w;
                         mr.rotateAngleZ += (r.legAngles[li * 3 + 2] - mr.rotateAngleZ) * w;
                     }
-                } else if (lead.role != Role.NONE) {
+                } else if (lead.role != Role.NONE && lead != c.rig.core) {
                     int i = lead.index * 3;
                     mr.rotateAngleX += r.rot[i];
                     mr.rotateAngleY += r.rot[i + 1];
