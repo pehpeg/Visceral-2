@@ -105,10 +105,33 @@ public class AutoTest {
             plan();
         }
         while (!STEPS.isEmpty() && (Integer) STEPS.get(0)[0] <= tick) ((Runnable) STEPS.remove(0)[1]).run();
-        if (phase == 1) {
-            mc.player.rotationYaw += turnRate / 20f;
-            if (sprint && fwd > 0) mc.player.setSprinting(true);
+        if (phase == 1 && sprint && fwd > 0) mc.player.setSprinting(true);
+    }
+
+    // turning happens every frame, like a real mouse
+    private static long lastFrame = System.nanoTime();
+    static boolean look;
+    private static float lookT, lookYaw, lookPitch;
+
+    @SubscribeEvent
+    public static void onFrame(TickEvent.RenderTickEvent e) {
+        if (e.phase != TickEvent.Phase.START) return;
+        long now = System.nanoTime();
+        float d = Math.min(0.1f, (now - lastFrame) / 1e9f);
+        lastFrame = now;
+        Minecraft mc = Minecraft.getMinecraft();
+        if (mc.player == null || phase != 1) return;
+        float dy = turnRate * d, dp = 0;
+        if (look) {
+            lookT += d;
+            // look around: left and right, up and down, like moving a mouse
+            float y = 55f * (float) Math.sin(lookT * 1.7) * Math.min(1, lookT), pch = 14f * (float) Math.sin(lookT * 2.3);
+            dy += y - lookYaw;
+            dp = pch - lookPitch;
+            lookYaw = y;
+            lookPitch = pch;
         }
+        if (dy != 0 || dp != 0) mc.player.turn(dy / 0.15f, -dp / 0.15f);
     }
 
     private static void server(java.util.function.Consumer<MinecraftServer> job) {
@@ -130,7 +153,8 @@ public class AutoTest {
 
     private static void idle() {
         fwd = str = turnRate = 0;
-        sprint = jump = false;
+        sprint = jump = look = false;
+        lookT = lookYaw = lookPitch = 0;
     }
 
     private static void plan() {
@@ -181,13 +205,26 @@ public class AutoTest {
             t = scene("landing_" + tag, t, off, 72.5, GY + 6 - 0.0, 120, tt -> {
                 fwd = tt < 14 ? 1 : 0;
             }, 0.0);
-            // get hurt twice while standing
-            t = scene("damage_" + tag, t, off, 96.5, 0, 110, tt -> {
-                if (tt == 20 || tt == 65) server(s -> s.getPlayerList().getPlayers().get(0).attackEntityFrom(DamageSource.GENERIC, 2f));
+            // look around with the mouse, standing still
+            t = scene("mouse_" + tag, t, off, 48.5, 0, 150, tt -> look = tt < 140);
+            // hit from the left, then from the front (with vanilla knockback)
+            t = scene("hit_" + tag, t, off, 96.5, 0, 120, tt -> {
+                if (tt == 20) hurt(1, 0);
+                if (tt == 70) hurt(0, 1);
             });
         }
         at(t + 20, AutoTest::finish);
         at(t + 60, () -> mc.shutdown());
+    }
+
+    /** hurt the player with vanilla knockback from (x, z) relative to it (facing +z: +x is its left) */
+    private static void hurt(double x, double z) {
+        server(s -> {
+            EntityPlayerMP p = s.getPlayerList().getPlayers().get(0);
+            p.attackEntityFrom(DamageSource.GENERIC, 2f);
+            p.knockBack(p, 0.4f, x, z);
+            p.velocityChanged = true;
+        });
     }
 
     interface Moves {

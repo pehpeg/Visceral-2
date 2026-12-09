@@ -11,15 +11,15 @@ public class SConfig {
     @Config.Comment("Turn every effect of the mod on or off.")
     public static boolean enabled = true;
 
-    @Config.Comment("Smooth view bobbing in place of vanilla's (only while the game's View Bobbing option is on). 0 = no bobbing, 1 = as strong as vanilla.")
-    @Config.RangeDouble(min = 0, max = 1.5)
-    public static double bobbing = 0.8;
+    @Config.Comment("Smooth view bobbing with a sway and a soft heel strike on every step, in place of vanilla's (only while the game's View Bobbing option is on). 0 = none, 1 = default.")
+    @Config.RangeDouble(min = 0, max = 2)
+    public static double bobbing = 1.0;
 
     @Config.Comment("Lean when strafing sideways. 1 = default (about 1.5 degrees while walking).")
     @Config.RangeDouble(min = 0, max = 3)
     public static double strafeTilt = 1.0;
 
-    @Config.Comment("Lean into fast turns, like on a bike. 1 = default.")
+    @Config.Comment("Mouse sway: the view trails the mouse slightly and leans into fast turns. 1 = default.")
     @Config.RangeDouble(min = 0, max = 3)
     public static double turnSway = 1.0;
 
@@ -27,7 +27,7 @@ public class SConfig {
     @Config.RangeDouble(min = 0, max = 3)
     public static double landing = 1.0;
 
-    @Config.Comment("Jolt and short shake when you take damage (on top of vanilla's hurt tilt). 1 = default.")
+    @Config.Comment("When you're hit: a punch the way you're knocked (tilt, nod, shake) and an FOV kick. 1 = default.")
     @Config.RangeDouble(min = 0, max = 3)
     public static double damageShake = 1.0;
 
