@@ -1,8 +1,8 @@
 [
 {
-  "modid": "flinch",
-  "name": "Flinch",
-  "description": "Procedural hit reactions: creatures react where they're hit, from the direction of the blow and with its force, with springs instead of fixed animations. The struck part is shoved, the body follows, feet stay planted and step. Works with modded creatures by reading their models. Only how creatures are drawn changes; movement and knockback stay Minecraft's.",
+  "modid": "sway",
+  "name": "Sway",
+  "description": "Better camera movement: smooth view bobbing without the sharp bounce, a slight lean when strafing and turning, a dip when you land and a jolt when you're hurt. Subtle by default, all adjustable. Client only.",
   "version": "1.0.0",
   "mcversion": "1.12.2",
   "authorList": ["pehpeg"],

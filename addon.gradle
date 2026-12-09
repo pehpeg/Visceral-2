@@ -1,33 +1,9 @@
-// The in-game test (GitHub only): with -PflinchTest, the test code in src/testharness is built into the jar and
-// the game starts straight into the scripted test. Normal builds never include it.
-if (project.hasProperty('flinchTest')) {
+// The in-game test (GitHub only): with -PswayTest, the test code in src/testharness is added and the game starts
+// straight into the scripted, recorded camera test. Normal builds never include it.
+if (project.hasProperty('swayTest')) {
     sourceSets.main.java.srcDir 'src/testharness/java'
-    ['runClient', 'runObfClient'].each { name ->
-        tasks.named(name).configure {
-            extraJvmArgs.add('-Dflinch.autotest=true')
-            extraJvmArgs.add('-Dfml.queryResult=confirm')
-            extraArgs.addAll(['--width', '1280', '--height', '720'])
-        }
+    tasks.named('runClient').configure {
+        extraJvmArgs.addAll(['-Dsway.autotest=true', '-Dfml.queryResult=confirm'])
+        extraArgs.addAll(['--width', '1280', '--height', '720'])
     }
-}
-
-// Modded creatures for the test, run as in a real game (runObfClient): the mods' own jars in run/mods.
-// Scape and Run: Parasites, Ice and Fire with LLibrary, Lycanites Mobs.
-configurations {
-    testMods { transitive = false }
-}
-dependencies {
-    testMods "curse.maven:scape-and-run-parasites-348025:5339917"
-    testMods "curse.maven:llibrary-243298:3116493"
-    testMods "curse.maven:ice-and-fire-dragons-264231:2939529"
-    testMods "curse.maven:lycanites-mobs-224770:5750564"
-}
-tasks.register('copyTestMods', Copy) {
-    from configurations.testMods
-    into file('run/obfuscated/mods')
-    mustRunAfter 'prepareObfModsFolder'
-}
-if (project.hasProperty('withModdedMobs')) {
-    // after the folder is prepared (that step clears it)
-    tasks.named('runObfClient').configure { dependsOn 'prepareObfModsFolder', 'copyTestMods' }
 }

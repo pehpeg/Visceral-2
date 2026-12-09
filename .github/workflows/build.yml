@@ -61,7 +61,7 @@ jobs:
         if: success()
         uses: actions/upload-artifact@v4
         with:
-          name: flinch-jar
+          name: sway-jar
           path: dist/*.jar
           if-no-files-found: error
 
@@ -69,16 +69,16 @@ jobs:
         if: success() && github.event_name == 'push'
         run: |
           cp dist/*.jar /tmp/
-          cd /tmp && rm -rf b && mkdir b && cd b && git init -q && git checkout -q -b builds-flinch
+          cd /tmp && rm -rf b && mkdir b && cd b && git init -q && git checkout -q -b builds-sway
           cp /tmp/*.jar .
           git -c user.name=ci -c user.email=ci@users.noreply.github.com add -A
           git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -q -m "Build ${GITHUB_SHA}"
-          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" builds-flinch
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" builds-sway
 
   ingame-test:
-    # Starts Minecraft with no screen (virtual display, software graphics) and modded mobs installed, runs the
-    # scripted test in src/testharness while recording the screen, then cuts the recording into one short
-    # video per creature. Videos, the report and the logs go to the test-results-flinch branch.
+    # Starts Minecraft with no screen (virtual display, software graphics), runs the scripted camera test in
+    # src/testharness while recording the screen, then cuts the recording into one short video per scene, each
+    # once with the mod off and once with it on. Videos, the report and the logs go to the test-results-sway branch.
     runs-on: ubuntu-latest
     timeout-minutes: 50
     permissions:
@@ -117,11 +117,11 @@ jobs:
           Xvfb :99 -screen 0 1280x720x24 > /dev/null 2>&1 &
           sleep 2
           export DISPLAY=:99
-          mkdir -p run/obfuscated/flinch-test
-          date +%s%3N > run/obfuscated/flinch-test/record_start_ms
+          mkdir -p run/sway-test
+          date +%s%3N > run/sway-test/record_start_ms
           ffmpeg -loglevel error -f x11grab -video_size 1280x720 -framerate 30 -i :99 -c:v libx264 -preset ultrafast -crf 26 -pix_fmt yuv420p /tmp/screen.mp4 &
           FF=$!
-          timeout 2400 ./gradlew runObfClient -PflinchTest -PwithModdedMobs --no-daemon -Porg.gradle.java.installations.fromEnv=JAVA_HOME_8_X64,JAVA_HOME_17_X64,JAVA_HOME_21_X64 > run.log 2>&1
+          timeout 2400 ./gradlew runClient -PswayTest --no-daemon -Porg.gradle.java.installations.fromEnv=JAVA_HOME_8_X64,JAVA_HOME_17_X64,JAVA_HOME_21_X64 > run.log 2>&1
           echo "exit code $?"
           kill -INT $FF; sleep 3
           grep -E '\.java:[0-9]+: error:' run.log | head -30 | sed -E 's#^.*/(src/[^:]+):([0-9]+): error: (.*)$#::error file=\1,line=\2::\3#'
@@ -133,15 +133,14 @@ jobs:
         if: always()
         run: |
           mkdir -p results/videos
-          START=$(cat run/obfuscated/flinch-test/record_start_ms 2>/dev/null || echo 0)
-          if [ -f run/obfuscated/flinch-test/clips.txt ] && [ -f /tmp/screen.mp4 ]; then
+          START=$(cat run/sway-test/record_start_ms 2>/dev/null || echo 0)
+          if [ -f run/sway-test/clips.txt ] && [ -f /tmp/screen.mp4 ]; then
             while IFS=, read -r name from to; do
               [ -z "$name" ] && continue
               ss=$(python3 -c "print(max(0,($from-$START)/1000.0))")
               du=$(python3 -c "print(($to-$from)/1000.0)")
-              ffmpeg -nostdin -loglevel error -y -ss "$ss" -i /tmp/screen.mp4 -t "$du" -vf "scale=960:-2" -c:v libx264 -preset veryfast -crf 27 -pix_fmt yuv420p -an "results/videos/$name.mp4"
-              ffmpeg -nostdin -loglevel error -y -ss "$ss" -t "$du" -i /tmp/screen.mp4 -vf "setpts=2.5*PTS,scale=960:-2" -c:v libx264 -preset veryfast -crf 27 -pix_fmt yuv420p -an "results/videos/${name}_slow.mp4"
-            done < run/obfuscated/flinch-test/clips.txt
+              ffmpeg -nostdin -loglevel error -y -ss "$ss" -i /tmp/screen.mp4 -t "$du" -vf "scale=960:-2" -c:v libx264 -preset veryfast -crf 23 -pix_fmt yuv420p -an "results/videos/$name.mp4"
+                          done < run/sway-test/clips.txt
           fi
           ls -la results/videos
 
@@ -149,21 +148,21 @@ jobs:
         if: always()
         run: |
           mkdir -p results
-          cp run/obfuscated/flinch-test/*.txt results/ 2>/dev/null || true
+          cp run/sway-test/*.txt results/ 2>/dev/null || true
           cp run/logs/latest.log results/ 2>/dev/null || true
           cp -r run/crash-reports results/ 2>/dev/null || true
           cp run.log results/ 2>/dev/null || true
           ls -R results | head -80
 
-      - name: Publish results to the test-results-flinch branch
+      - name: Publish results to the test-results-sway branch
         if: always()
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           cd results
           git init -q
-          git checkout -q -b test-results-flinch
+          git checkout -q -b test-results-sway
           echo "Results of the in-game test for ${GITHUB_SHA}" > README.md
           git add -A
-          git -c user.name="flinch-ci" -c user.email="flinch-ci@users.noreply.github.com" commit -q -m "In-game test results for ${GITHUB_SHA}"
-          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" test-results-flinch
+          git -c user.name="sway-ci" -c user.email="sway-ci@users.noreply.github.com" commit -q -m "In-game test results for ${GITHUB_SHA}"
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" test-results-sway

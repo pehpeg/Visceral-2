@@ -1,19 +1,19 @@
-package com.flinch.core;
+package com.sway.core;
 
 import net.minecraftforge.fml.relauncher.IFMLLoadingPlugin;
 
 import java.util.Map;
 
-/** Loads the one class change Flinch needs: a hook around drawing each model part. */
-@IFMLLoadingPlugin.Name("Flinch")
+/** Loads the one class change Sway needs: the view bobbing method calls Sway's own first. */
+@IFMLLoadingPlugin.Name("Sway")
 @IFMLLoadingPlugin.MCVersion("1.12.2")
 @IFMLLoadingPlugin.SortingIndex(1001)
-@IFMLLoadingPlugin.TransformerExclusions("com.flinch.core")
-public class FlinchCore implements IFMLLoadingPlugin {
+@IFMLLoadingPlugin.TransformerExclusions("com.sway.core")
+public class SwayCore implements IFMLLoadingPlugin {
 
     @Override
     public String[] getASMTransformerClass() {
-        return new String[]{"com.flinch.core.PartHook"};
+        return new String[]{"com.sway.core.BobHook"};
     }
 
     @Override

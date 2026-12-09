@@ -1,19 +1,15 @@
-# Flinch
+# Sway
 
-Procedural hit reactions for Minecraft 1.12.2 (Forge). Creatures react where they're struck, from the direction
-of the blow and with its force, driven by springs instead of fixed animations:
+Better camera movement for Minecraft 1.12.2 (client only), made for RLCraft Dregora alongside Relictium and Simplify.
 
-- the struck part is shoved hardest; the rest of the body follows a little (a chest hit moves the whole body)
-- the head and arms whip, tails and necks trail, arms keep hanging while the body leans
-- feet stay planted while Minecraft's own knockback pushes the creature, and step to catch it
-- fists, blades, heavy weapons, blunt tools, arrows and explosions each feel different; heavy hits get a short hit-stop
+- **Smooth view bobbing**: vanilla's step rhythm with rounded curves (no sharp bounce at the top of each step), easing in and out when you start and stop walking. Uses the game's View Bobbing option.
+- **Strafe tilt**: a slight lean toward the side you're moving.
+- **Turn sway**: a lean into fast turns that lags a little behind, like on a bike.
+- **Landing**: the view dips and nods when you land, more for longer falls.
+- **Damage**: a short jolt and shake when you're hurt, on top of vanilla's hurt tilt.
 
-Works with modded creatures by reading their models (head, body, arms, legs, chains such as tails, necks and wings).
-Only how creatures are drawn changes: movement, knockback and hitboxes stay Minecraft's. Needed on the server
-(it sends the hits) and on each player's game.
+Subtle by default; every effect has its own strength in the config (Mods > Sway > Config). Only the first-person
+view changes: nothing about movement, hitboxes or the server.
 
-`/flinch debug` shows how the creature under the crosshair was read (with F3); `/flinch report` writes every
-creature nearby, part by part, to `flinch-report.txt`.
-
-Every push builds on GitHub (jar on the `builds-flinch` branch) and runs an in-game test with vanilla, Scape and
-Run: Parasites, Ice and Fire and Lycanites creatures, recorded as short videos on the `test-results-flinch` branch.
+Every push builds on GitHub (jar on the `builds-sway` branch) and runs a recorded in-game test: each scene once with
+the mod off and once with it on, as videos on the `test-results-sway` branch.

@@ -1,7 +1,7 @@
-package com.flinch.client;
+package com.sway.client;
 
-import com.flinch.FConfig;
-import com.flinch.Flinch;
+import com.sway.SConfig;
+import com.sway.Sway;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiScreen;
 import net.minecraftforge.common.config.ConfigElement;
@@ -23,7 +23,7 @@ public class GuiFactory implements IModGuiFactory {
 
     @Override
     public GuiScreen createConfigGui(GuiScreen parent) {
-        return new GuiConfig(parent, ConfigElement.from(FConfig.class).getChildElements(), Flinch.MODID, false, false, "Flinch");
+        return new GuiConfig(parent, ConfigElement.from(SConfig.class).getChildElements(), Sway.MODID, false, false, "Sway");
     }
 
     @Override
