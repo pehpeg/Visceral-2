@@ -324,7 +324,7 @@ public class AutoTest {
             }
             FakePlayer a = attacker;
             double reach = Math.max(2.0, mob.width * 0.5 + 1.6);
-            double ax = mob.posX + side * 0.5, az = mob.posZ + reach, ay = Math.max(mob.posY, ty - 1.62 + 0.3);
+            double ax = mob.posX + side * 0.5, az = mob.posZ + reach, ay = ty - a.getEyeHeight();   // a level blow at the part
             a.setPositionAndRotation(ax, ay, az, 0, 0);
             double dx = tx - ax, dy = ty - (ay + a.getEyeHeight()), dz = tz - az;
             a.rotationYaw = (float) Math.toDegrees(Math.atan2(-dx, dz));
