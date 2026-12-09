@@ -231,6 +231,15 @@ public final class ClientHits {
         r.hit(best, at, dModel, dirW, h.force, w, h.crit, standing);
         String line = String.format("%s: %s %s (%s) by %s, force %.1f%s  [at %.1f %.1f %.1f, from %.1f %.1f %.1f dir %.2f %.2f %.2f]", e.getName(), how, best.name, best.lead().role.name().toLowerCase(),
                 w.name().toLowerCase(), h.force, h.crit ? ", critical" : "", at[0], at[1], at[2], oModel[0], oModel[1], oModel[2], dModel[0], dModel[1], dModel[2]);
+        StringBuilder sb = new StringBuilder(line);
+        for (Parts.Cap cap : c.caps) {
+            if (cap.part.mr.cubeList == null || cap.part.mr.cubeList.isEmpty()) continue;
+            ModelBox b = cap.part.mr.cubeList.get(0);
+            float[] pe = Mat.point(cap.frame, (b.posX1 + b.posX2) / 2 * cap.scale, (b.posY1 + b.posY2) / 2 * cap.scale, (b.posZ1 + b.posZ2) / 2 * cap.scale);
+            float[] pm = Mat.scale(Mat.point(modelInv, pe[0], pe[1], pe[2]), s);
+            sb.append(String.format(" | %s %.1f %.1f %.1f", cap.part.name, pm[0], pm[1], pm[2]));
+        }
+        line = sb.toString();
         LOG.add(line);
         while (LOG.size() > 400) LOG.remove(0);
     }
