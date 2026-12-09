@@ -96,6 +96,7 @@ public final class Parts {
                     GlStateManager.rotate((float) Math.toDegrees(r.twist), 0, 1, 0);
                     GlStateManager.rotate((float) Math.toDegrees(r.leanX * 0.6f), 1, 0, 0);
                     GlStateManager.rotate((float) Math.toDegrees(r.leanZ * 0.5f), 0, 0, 1);
+                    GlStateManager.translate(-lp[0] * scale, -lp[1] * scale, -lp[2] * scale);
                     // the body's own spring turns everything above the hips about the hips (as the preview's body
                     // part does), not about the body part's joint, which for most models is at the neck
                     Part core = c.rig.core;
