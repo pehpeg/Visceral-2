@@ -226,7 +226,9 @@ public final class ClientHits {
             REACTIONS.put(e.getEntityId(), r);
         }
         Weapon w = Weapon.of(h.weapon);
-        r.hit(best, at, dModel, dirW, h.force, w, h.crit, e.onGround);
+        // standing: Minecraft's onGround isn't kept for other creatures on this side, so look under its feet too
+        boolean standing = e.onGround || !e.world.getCollisionBoxes(e, e.getEntityBoundingBox().offset(0, -0.3, 0)).isEmpty();
+        r.hit(best, at, dModel, dirW, h.force, w, h.crit, standing);
         String line = String.format("%s: %s %s (%s) by %s, force %.1f%s", e.getName(), how, best.name, best.lead().role.name().toLowerCase(),
                 w.name().toLowerCase(), h.force, h.crit ? ", critical" : "");
         LOG.add(line);

@@ -254,7 +254,9 @@ final class Rig {
                 Part q = rig.parts.get(j);
                 if (q.parent != p.parent || q.leader != null) continue;
                 if (Mat.len(Mat.sub(p.pivot, q.pivot)) < 0.01f && Math.abs(p.restX - q.restX) < 0.01f && Math.abs(p.restY - q.restY) < 0.01f
-                        && Math.abs(p.restZ - q.restZ) < 0.01f && q.role != Role.NONE) {
+                        && Math.abs(p.restZ - q.restZ) < 0.01f && q.role != Role.NONE && p != core
+                        // a layer covers the same box (a biped's body shares the head's joint but sits below it)
+                        && p.centre != null && q.centre != null && Mat.len(Mat.sub(p.centre, q.centre)) < 1.5f) {
                     p.leader = q;
                     p.role = q.role;
                     break;
