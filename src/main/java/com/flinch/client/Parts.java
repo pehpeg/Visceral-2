@@ -118,6 +118,10 @@ public final class Parts {
                         mr.rotateAngleY += (r.legAngles[li * 3 + 1] - mr.rotateAngleY) * w;
                         mr.rotateAngleZ += (r.legAngles[li * 3 + 2] - mr.rotateAngleZ) * w;
                     }
+                    int i = lead.index * 3;
+                    mr.rotateAngleX += r.rot[i];
+                    mr.rotateAngleY += r.rot[i + 1];
+                    mr.rotateAngleZ += r.rot[i + 2];
                 } else if (lead.role != Role.NONE && lead != c.rig.core) {
                     int i = lead.index * 3;
                     mr.rotateAngleX += r.rot[i];

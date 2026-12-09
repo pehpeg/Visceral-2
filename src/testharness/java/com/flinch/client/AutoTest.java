@@ -83,7 +83,8 @@ public class AutoTest {
 
     @SubscribeEvent
     public static void noFling(net.minecraftforge.event.entity.living.LivingKnockBackEvent e) {
-        if (!(e.getEntity() instanceof net.minecraft.entity.player.EntityPlayer)) e.setCanceled(true);
+        // keep vanilla knockback in the test from now on: what's shown is what the game does
+
     }
 
     @SubscribeEvent

@@ -62,7 +62,9 @@ final class Reaction {
         kick = new float[l][3];
         kickIn = new float[l][3];
         // the preview's creature masses: humanoid 1, cow 2, golem 4 (body volume 384, 2160, 2376 px^3)
-        bodyMass = (float) Math.max(0.3, Math.min(8, Math.pow(Math.max(0.05f, rig.mass), 0.75)));
+        double bm = Math.pow(Math.max(0.05f, rig.mass), 0.75);
+        if (rig.legs.size() > 4) bm *= 0.35;   // spiders and the like: a light body slung between many legs
+        bodyMass = (float) Math.max(0.3, Math.min(8, bm));
     }
 
     static float limit(Role r) {
@@ -146,7 +148,7 @@ final class Reaction {
             vTwist *= Math.max(0, 1 - 3.5f * h);
             twist = clamp(twist + vTwist * h, 0.8f);
             for (Part p : rig.parts) {
-                if (p.leader != null || p.role == Role.NONE || p.role == Role.LEG) continue;
+                if (p.leader != null || p.role == Role.NONE) continue;
                 int i = p.index * 3;
                 // arms keep hanging while the body leans, the head partly keeps level (preview)
                 float f = 1 - (float) Math.exp(-h * 7);
@@ -223,6 +225,8 @@ final class Reaction {
                 stepping[li] = false;
                 stepT[li] = 1;
             }
+            // and the leg itself is knocked about its hip
+            push(p, Mat.scale(Mat.cross(Mat.sub(at, p.pivot), f), 1 / 16f), rig.legs.size() > 2 ? 4f : 2f);
         }
         // the whole body: lean and turn about the hips, and a stagger
         float[] lever = Mat.scale(Mat.sub(at, rig.leanPivot), 1 / 16f);
@@ -232,11 +236,6 @@ final class Reaction {
         vLeanZ += tb[2] * 1.2f * w.lean * ls * im;
         vTwist += tb[1] * 2.0f * w.twist * ls * Math.min(1, im);
         float hl = (float) Math.sqrt(worldDir[0] * worldDir[0] + worldDir[2] * worldDir[2]);
-        if (hl > 1e-4f && !rig.legs.isEmpty()) {
-            float s = shove * 0.09f * w.body * pushShare(role) * (float) FConfig.bodyFollow * im;
-            svx += worldDir[0] * s;
-            svz += worldDir[2] * s;
-        }
         if (FConfig.hitStop && shove > 11f) hitStop = crit ? 0.08f : 0.06f;
         sinceHit = 0;
     }
@@ -262,7 +261,8 @@ final class Reaction {
         float k = (float) FConfig.recovery;
         int n = rig.legs.size();
 
-        boolean can = FConfig.plantedFeet && n > 0 && grounded && !e.isRiding() && !e.isInWater() && !e.isElytraFlying() && !e.isDead;
+        boolean onGroundNow = e.onGround || !e.world.getCollisionBoxes(e, e.getEntityBoundingBox().offset(0, -0.12, 0)).isEmpty();
+        boolean can = FConfig.plantedFeet && n > 0 && grounded && onGroundNow && !e.isRiding() && !e.isInWater() && !e.isElytraFlying() && !e.isDead;
         boolean anyStep = false;
         for (boolean b : stepping) anyStep |= b;
 
@@ -290,6 +290,7 @@ final class Reaction {
             for (int i = 0; i < n; i++) if (planted[i] != null) { mx += (planted[i][0] - rest[i][0]) / u; mz += (planted[i][2] - rest[i][2]) / u; c++; }
             if (c > 0) { mx /= c; mz /= c; } else { mx = sx; mz = sz; }
         } else { mx = sx; mz = sz; }
+        mx = mz = 0;   // no stagger: where the creature is drawn stays vanilla's (knockback untouched)
         for (int s = 0; s < steps; s++) {
             float ks = k * 0.25f;
             svx += ((mx - sx) * ks - sx * k * 0.12f) * h;
