@@ -1,0 +1,192 @@
+Flinch report
+
+EntityPlayerSP (Developer): body, head, 3 arm(s), 3 leg(s), 1 chain part(s), 16 parts in all
+  part 0                       head   joint 0.0 0.0 0.0  size 512  length 9.8
+  part 1                       head   (follows part 0) joint 0.0 0.0 0.0  size 512  length 9.8
+  part 2                       core   joint 0.0 0.0 0.0  size 384  length 12.0
+  part 3                       arm    joint -5.0 2.0 0.0  size 192  length 10.2
+  part 4                       arm    joint 5.0 2.0 0.0  size 192  length 10.0
+  part 5                       leg    joint -1.9 12.0 0.1  size 192  length 12.0 step group 0
+  part 6                       leg    joint 1.9 12.0 0.0  size 192  length 12.0 step group 1
+  part 7                       head   (follows part 0) joint 0.0 0.0 0.0  size 36  length 6.8
+  part 8                       chain  joint 0.0 0.0 0.0  size 160  length 16.0
+  part 9                       arm    joint 5.0 2.0 0.0  size 192  length 10.2
+  part 10                      arm    (follows part 9) joint 5.0 2.0 0.0  size 192  length 10.2
+  part 11                      arm    (follows part 3) joint -5.0 2.0 0.0  size 192  length 10.2
+  part 12                      leg    joint 1.9 12.0 0.1  size 192  length 12.0 step group 1
+  part 13                      leg    (follows part 12) joint 1.9 12.0 0.1  size 192  length 12.0 step group 0
+  part 14                      leg    (follows part 5) joint -1.9 12.0 0.1  size 192  length 12.0 step group 0
+  part 15                      core   (follows part 2) joint 0.0 0.0 0.0  size 384  length 12.0
+
+Last hits:
+  Zombie: struck part 0 (head) by fist, force 4.9  [at 0.0 -2.5 -4.0, from 0.0 -2.5 -32.0 dir 0.00 -0.00 1.00] {off 0.0 0.0 0.0 drop 0.00 plant 0.00 lean 0.00 0.00 twist 0.00 s 0.00 0.00} head drawn at 0.0 -4.0 0.0
+  Zombie: struck part 2 (core) by sword, force 9.8  [at 0.0 3.3 -2.0, from 0.0 3.3 -40.2 dir 0.00 -0.00 1.00] {off 0.0 0.0 0.0 drop 0.00 plant 0.87 lean 0.00 -0.00 twist -0.00 s 0.00 0.00} head drawn at 0.0 -4.0 0.0
+  Zombie: struck part 4 (arm) by sword, force 9.8  [at 4.0 3.7 -9.8, from 2.1 3.7 -38.6 dir 0.07 -0.00 1.00] {off -0.0 0.0 0.0 drop 0.00 plant 0.82 lean -0.00 0.00 twist 0.00 s 0.00 0.00} head drawn at 0.0 -4.0 0.0
+  Zombie: struck part 2 (core) by heavy, force 12.7  [at 0.6 3.6 -2.0, from 0.6 3.6 -39.1 dir 0.00 -0.00 1.00] {off -0.0 0.0 0.0 drop 0.00 plant 0.67 lean -0.00 0.00 twist 0.01 s 0.00 0.00} head drawn at 0.0 -4.0 0.0
+  Zombie: struck part 6 (leg) by sword, force 9.8  [at 0.0 16.5 -1.0, from 0.0 16.5 -37.5 dir 0.00 -0.00 1.00] {off -0.0 0.0 0.0 drop 0.00 plant 0.79 lean 0.00 0.00 twist -0.01 s 0.00 0.00} head drawn at 0.0 -4.0 -0.0
+  Zombie: nearest part 4 (arm) by arrow, force 6.7  [at 5.7 -0.1 -8.8, from 56.0 0.4 -8.8 dir -1.00 -0.01 0.00] {off -0.0 0.4 0.0 drop 0.02 plant 1.00 lean 0.00 0.00 twist -0.00 s 0.00 0.00} head drawn at 0.0 -3.6 -0.0
+  Zombie: nearest part 4 (arm) by sword, force 9.8  [at 8.9 -4.3 -4.0, from 8.9 -4.3 -30.2 dir 0.00 -0.00 1.00] {off -0.0 0.0 0.0 drop 0.00 plant 0.87 lean 0.00 -0.00 twist -0.00 s 0.00 0.00} head drawn at -0.0 -4.0 -0.0
+  Zombie: struck part 3 (arm) by heavy, force 12.7  [at -3.9 4.0 -9.7, from -2.1 4.0 -37.3 dir -0.07 -0.00 1.00] {off -0.0 0.0 0.0 drop 0.00 plant 0.79 lean -0.00 -0.00 twist 0.01 s 0.00 0.00} head drawn at 0.0 -4.0 0.0
+  Skeleton: struck part 0 (head) by fist, force 4.9  [at 0.0 -5.0 -4.0, from 0.0 -5.0 -30.0 dir 0.00 -0.00 1.00] {off 0.0 0.0 0.0 drop 0.00 plant 0.00 lean 0.00 0.00 twist 0.00 s 0.00 0.00} head drawn at 0.0 -4.0 0.0
+  Skeleton: struck part 2 (core) by sword, force 9.9  [at 0.0 3.4 -2.0, from 0.0 3.4 -38.4 dir 0.00 -0.00 1.00] {off -0.0 0.0 0.0 drop 0.00 plant 0.67 lean -0.00 0.00 twist 0.00 s 0.00 0.00} head drawn at 0.0 -4.0 0.0
+  Skeleton: struck part 8 (arm) by sword, force 9.9  [at 4.6 3.3 -1.0, from 2.1 3.3 -38.7 dir 0.07 -0.00 1.00] {off -0.0 0.0 0.0 drop 0.00 plant 0.81 lean -0.00 0.00 twist 0.00 s 0.00 0.00} head drawn at 0.0 -4.0 0.0
+  Skeleton: struck part 2 (core) by heavy, force 12.9  [at 0.0 4.9 -2.0, from 0.0 4.9 -32.0 dir 0.00 -0.00 1.00] {off -0.0 0.0 0.0 drop 0.00 plant 1.00 lean -0.00 0.00 twist 0.00 s 0.00 0.00} head drawn at 0.0 -4.0 0.0
+  Skeleton: nearest part 10 (leg) by sword, force 9.9  [at 0.0 15.9 0.1, from 0.0 15.9 -39.3 dir 0.00 -0.00 1.00] {off -0.0 0.0 0.0 drop 0.00 plant 0.90 lean -0.00 0.00 twist -0.00 s 0.00 0.00} head drawn at -0.0 -4.0 0.0
+  Skeleton: nearest part 0 (head) by arrow, force 6.9  [at -0.0 -0.5 -6.8, from 56.0 0.0 -6.8 dir -1.00 -0.01 0.00] {off -0.0 0.5 0.0 drop 0.03 plant 1.00 lean 0.00 0.00 twist 0.00 s 0.00 0.00} head drawn at 0.0 -3.5 -0.0
+  Skeleton: nearest part 0 (head) by sword, force 9.9  [at 9.1 -4.9 0.0, from 9.1 -4.9 -30.2 dir 0.00 -0.00 1.00] {off -0.0 0.0 0.0 drop 0.00 plant 0.90 lean 0.00 -0.00 twist -0.00 s 0.00 0.00} head drawn at -0.0 -4.0 0.0
+  Skeleton: struck part 7 (arm) by heavy, force 12.9  [at -4.6 3.1 -0.9, from -2.0 3.1 -39.5 dir -0.07 -0.00 1.00] {off -0.0 0.0 0.0 drop 0.00 plant 0.88 lean -0.00 -0.00 twist 0.02 s 0.00 0.00} head drawn at 0.0 -4.0 0.0
+  Cow: struck part 6 (head) by fist, force 5.0  [at 0.0 3.1 -14.0, from -0.0 3.1 -31.0 dir 0.00 0.00 1.00] {off 0.0 0.0 0.0 drop 0.00 plant 0.00 lean 0.00 0.00 twist 0.00 s 0.00 0.00} head drawn at 0.0 0.0 -8.0
+  Cow: struck part 7 (core) by sword, force 10.0  [at 0.0 8.7 -8.0, from 0.0 8.7 -40.6 dir 0.00 0.00 1.00] {off 0.0 0.0 -0.0 drop 0.00 plant 0.86 lean -0.00 0.00 twist 0.00 s 0.00 0.00} head drawn at 0.0 0.0 -8.0
+  Cow: nearest part 7 (core) by sword, force 10.0  [at 7.2 8.5 0.3, from 3.0 8.5 -41.5 dir 0.10 0.00 1.00] {off 0.0 0.0 -0.0 drop 0.00 plant 0.88 lean -0.00 0.00 twist 0.00 s 0.00 0.00} head drawn at 0.0 -0.0 -8.0
+  Cow: struck part 7 (core) by heavy, force 13.0  [at 0.0 10.6 -8.0, from 0.0 10.6 -32.8 dir 0.00 0.00 1.00] {off -0.0 0.0 -0.0 drop 0.00 plant 1.00 lean -0.00 0.00 twist 0.02 s 0.00 0.00} head drawn at -0.2 -0.0 -8.0
+  Cow: nearest part 4 (leg) by sword, force 10.0  [at -0.0 17.7 -6.0, from -0.0 17.7 -40.3 dir 0.00 0.00 1.00] {off -0.0 0.0 -0.0 drop 0.00 plant 0.88 lean -0.00 0.00 twist -0.00 s 0.00 0.00} head drawn at 0.0 0.0 -8.0
+  Cow: struck part 7 (core) by arrow, force 7.0  [at 6.0 5.2 -5.4, from 56.0 5.7 -5.4 dir -1.00 -0.01 0.00] {off -0.0 0.7 -0.0 drop 0.04 plant 1.00 lean 0.00 0.00 twist 0.00 s 0.00 0.00} head drawn at -0.0 0.7 -8.0
+  Cow: struck part 6 (head) by sword, force 10.0  [at 0.0 5.0 -14.0, from 0.0 5.0 -32.8 dir 0.00 0.00 1.00] {off -0.0 0.0 -0.0 drop 0.00 plant 1.00 lean -0.00 -0.00 twist 0.00 s 0.00 0.00} head drawn at -0.0 0.0 -8.0
+  Cow: nearest part 7 (core) by heavy, force 13.0  [at -7.1 8.6 0.3, from -3.0 8.6 -41.2 dir -0.10 0.00 1.00] {off -0.0 0.0 -0.0 drop 0.00 plant 0.89 lean -0.00 -0.00 twist 0.00 s 0.00 0.00} head drawn at -0.0 -0.0 -8.0
+  Spider: nearest part 0 (head) by fist, force 5.0  [at 0.0 9.8 -7.0, from 0.0 9.8 -34.8 dir 0.00 -0.00 1.00] {off 0.0 0.0 0.0 drop 0.00 plant 0.00 lean 0.00 0.00 twist 0.00 s 0.00 0.00} head drawn at 0.0 11.0 -3.0
+  Spider: struck part 0 (head) by sword, force 10.0  [at -0.0 15.4 -11.0, from -0.0 15.4 -36.8 dir 0.00 -0.00 1.00] {off 0.0 0.0 0.0 drop 0.00 plant 1.00 lean -0.00 0.00 twist 0.00 s 0.00 0.00} head drawn at 0.0 11.0 -3.0
+  Spider: nearest part 8 (leg) by sword, force 10.0  [at 10.5 13.4 -2.8, from 4.8 13.4 -45.0 dir 0.14 -0.00 0.99] {off -0.0 0.0 0.0 drop 0.00 plant 0.89 lean 0.00 -0.00 twist -0.00 s 0.00 0.00} head drawn at 0.0 11.0 -3.0
+  Spider: struck part 0 (head) by heavy, force 13.0  [at -0.0 15.4 -11.0, from -0.0 15.4 -36.8 dir 0.00 -0.00 1.00] {off -0.0 0.0 0.0 drop 0.00 plant 1.00 lean -0.00 0.00 twist 0.02 s 0.00 0.00} head drawn at -0.2 11.0 -3.0
+  Spider: nearest part 0 (head) by sword, force 10.0  [at -0.0 19.1 -7.0, from -0.0 19.1 -45.3 dir 0.00 -0.00 1.00] {off -0.0 0.0 0.0 drop 0.00 plant 0.88 lean 0.00 0.00 twist -0.00 s 0.00 0.00} head drawn at 0.0 11.0 -3.0
+  Spider: nearest part 0 (head) by arrow, force 7.0  [at 0.0 9.9 -6.6, from 56.0 10.5 -6.6 dir -1.00 -0.01 0.00] {off -0.0 0.6 0.0 drop 0.04 plant 1.00 lean 0.00 0.00 twist 0.00 s 0.00 0.00} head drawn at -0.0 11.6 -3.0
+  Spider: struck part 0 (head) by sword, force 10.0  [at -0.0 11.8 -11.0, from -0.0 11.8 -36.8 dir 0.00 -0.00 1.00] {off -0.0 0.0 0.0 drop 0.00 plant 1.00 lean 0.00 -0.00 twist 0.00 s 0.00 0.00} head drawn at -0.0 11.0 -3.0
+  Spider: nearest part 7 (leg) by heavy, force 13.0  [at -10.5 13.6 -2.8, from -4.8 13.6 -44.3 dir -0.14 -0.00 0.99] {off -0.0 0.0 0.0 drop 0.00 plant 0.87 lean -0.00 -0.00 twist 0.00 s 0.00 0.00} head drawn at -0.0 11.0 -3.0
+  Chicken: struck part 1 (head) by fist, force 5.0  [at 0.0 12.5 -8.0, from 0.0 12.5 -30.0 dir 0.00 0.00 1.00] {off 0.0 0.0 0.0 drop 0.00 plant 0.00 lean 0.00 0.00 twist 0.00 s 0.00 0.00} head drawn at 0.0 11.0 -4.0
+  Chicken: struck part 3 (core) by sword, force 10.0  [at 0.0 15.4 -4.0, from -0.0 15.4 -41.7 dir 0.00 0.00 1.00] {off 0.0 0.0 -0.0 drop 0.00 plant 0.89 lean -0.00 0.00 twist 0.00 s 0.00 0.00} head drawn at 0.0 11.0 -4.0
+  Chicken: nearest part 7 (chain) by sword, force 10.0  [at 3.2 15.6 -0.0, from 1.4 15.6 -40.4 dir 0.04 0.00 1.00] {off 0.0 0.0 -0.0 drop 0.00 plant 0.88 lean -0.00 0.00 twist 0.00 s 0.00 0.00} head drawn at 0.0 11.0 -4.0
+  Chicken: struck part 3 (core) by heavy, force 13.0  [at 0.4 15.8 -4.0, from 0.4 15.8 -39.8 dir 0.00 0.00 1.00] {off 0.0 0.0 -0.0 drop 0.00 plant 0.82 lean -0.00 0.00 twist 0.00 s 0.00 0.00} head drawn at -0.0 11.0 -4.0
+  Chicken: struck part 4 (leg) by sword, force 10.0  [at -0.0 19.9 -0.3, from -0.0 19.9 -41.7 dir 0.00 0.00 1.00] {off 0.0 0.0 -0.0 drop 0.00 plant 0.89 lean -0.00 0.00 twist -0.00 s 0.00 0.00} head drawn at 0.0 11.0 -4.0
+  Chicken: struck part 1 (head) by arrow, force 7.0  [at 2.0 11.9 -7.8, from 56.0 12.4 -7.8 dir -1.00 -0.01 0.00] {off 0.0 0.3 -0.0 drop 0.02 plant 1.00 lean 0.00 0.00 twist -0.00 s 0.00 0.00} head drawn at 0.0 11.3 -4.0
+  Chicken: nearest part 7 (chain) by sword, force 10.0  [at 9.2 12.9 0.0, from 9.2 12.9 -30.4 dir 0.00 0.00 1.00] {off 0.0 0.0 -0.0 drop 0.00 plant 0.84 lean -0.00 -0.00 twist -0.00 s 0.00 0.00} head drawn at 0.0 11.0 -4.0
+  Chicken: struck part 3 (core) by heavy, force 13.0  [at -3.0 15.8 -4.0, from -1.4 15.8 -39.8 dir -0.05 0.00 1.00] {off 0.0 0.0 -0.0 drop 0.00 plant 0.81 lean -0.00 -0.00 twist 0.01 s 0.00 0.00} head drawn at -0.0 11.0 -4.0
+  Iron Golem: struck part 0 (head) by fist, force 5.0  [at 0.0 -12.7 -7.5, from 0.0 -12.7 -36.8 dir 0.00 -0.00 1.00] {off 0.0 0.0 0.0 drop 0.00 plant 0.00 lean 0.00 0.00 twist 0.00 s 0.00 0.00} head drawn at 0.0 -11.0 -2.0
+  Iron Golem: struck part 1 (core) by sword, force 10.0  [at 0.0 -1.9 -6.0, from 0.0 -1.9 -36.8 dir 0.00 -0.00 1.00] {off -0.0 0.0 0.0 drop 0.00 plant 1.00 lean -0.00 0.00 twist 0.00 s 0.00 0.00} head drawn at 0.0 -11.0 -2.0
+  Iron Golem: struck part 3 (arm) by sword, force 10.0  [at 9.7 -1.9 -3.0, from 5.0 -1.9 -36.8 dir 0.14 -0.00 0.99] {off -0.0 0.0 0.0 drop 0.00 plant 0.89 lean -0.00 0.00 twist 0.00 s 0.00 0.00} head drawn at 0.0 -11.0 -2.0
+  Iron Golem: struck part 1 (core) by heavy, force 13.0  [at 0.0 -1.9 -6.0, from 0.0 -1.9 -36.8 dir 0.00 -0.00 1.00] {off -0.0 0.0 0.0 drop 0.00 plant 0.89 lean -0.00 0.00 twist 0.00 s 0.00 0.00} head drawn at -0.0 -11.0 -2.0
+  Iron Golem: nearest part 4 (leg) by sword, force 10.0  [at -0.0 15.4 -0.5, from -0.0 15.4 -36.8 dir 0.00 -0.00 1.00] {off -0.0 0.0 0.0 drop 0.00 plant 1.00 lean -0.00 0.00 twist -0.00 s 0.00 0.00} head drawn at 0.0 -11.0 -2.0
+  Iron Golem: struck part 3 (arm) by arrow, force 7.0  [at 13.0 -7.2 0.0, from 56.0 -6.8 -0.0 dir -1.00 -0.01 0.00] {off -0.0 0.0 0.0 drop 0.00 plant 0.57 lean 0.00 0.00 twist 0.00 s 0.00 0.00} head drawn at -0.0 -11.0 -2.0
+  Iron Golem: struck part 0 (head) by sword, force 10.0  [at 0.0 -12.7 -7.5, from 0.0 -12.7 -36.8 dir 0.00 -0.00 1.00] {off -0.0 0.0 0.0 drop 0.00 plant 1.00 lean 0.00 -0.00 twist -0.00 s 0.00 0.00} head drawn at -0.0 -11.0 -2.0
+  Iron Golem: struck part 2 (arm) by heavy, force 13.0  [at -9.7 -1.9 -3.0, from -5.0 -1.9 -36.8 dir -0.14 0.00 0.99] {off -0.0 0.0 0.0 drop 0.00 plant 1.00 lean -0.00 -0.00 twist -0.00 s 0.00 0.00} head drawn at 0.0 -11.0 -2.0
+  Slime: nearest part 1 (chain) by fist, force 5.0  [at -1.0 15.0 -2.9, from 10.1 15.0 28.3 dir -0.34 -0.00 -0.94] {off 0.0 0.0 0.0 drop 0.00 plant 0.00 lean 0.00 0.00 twist 0.00 s 0.00 0.00}
+  Slime: struck part 0 (core) by sword, force 10.0  [at 0.8 17.2 3.0, from 10.2 17.2 38.3 dir -0.26 -0.00 -0.97] {off 0.0 0.0 0.0 drop 0.00 plant 0.00 lean 0.00 -0.00 twist -0.00 s 0.00 0.00}
+  Slime: nearest part 1 (chain) by sword, force 10.0  [at -4.8 17.2 -1.7, from 8.5 17.2 38.7 dir -0.31 0.00 -0.95] {off 0.0 0.0 0.0 drop 0.00 plant 0.00 lean 0.00 -0.00 twist -0.00 s 0.00 0.00}
+  Slime: struck part 0 (core) by heavy, force 13.0  [at 0.9 17.9 3.0, from 14.3 17.9 33.9 dir -0.40 -0.00 -0.92] {off 0.0 0.0 0.0 drop 0.00 plant 0.00 lean 0.00 -0.00 twist 0.01 s 0.00 0.00}
+  Slime: struck part 0 (core) by sword, force 10.0  [at 0.7 20.4 3.0, from 9.3 20.4 39.0 dir -0.23 -0.00 -0.97] {off 0.0 0.0 0.0 drop 0.00 plant 0.00 lean -0.00 -0.00 twist -0.00 s 0.00 0.00}
+  Slime: nearest part 0 (core) by arrow, force 7.0  [at 4.2 15.4 5.9, from -50.2 15.8 45.3 dir 0.81 -0.01 -0.59] {off 0.0 0.0 0.0 drop 0.00 plant 0.00 lean 0.00 -0.00 twist -0.00 s 0.00 0.00}
+  Slime: nearest part 1 (chain) by sword, force 10.0  [at -9.6 15.2 -0.5, from -1.0 15.2 31.5 dir -0.26 0.00 -0.97] {off 0.0 0.0 0.0 drop 0.00 plant 0.00 lean 0.00 0.00 twist -0.00 s 0.00 0.00}
+  Slime: nearest part 2 (chain) by heavy, force 13.0  [at 3.5 17.2 -2.8, from 11.6 17.2 38.1 dir -0.19 -0.00 -0.98] {off 0.0 0.0 0.0 drop 0.00 plant 0.00 lean 0.00 -0.00 twist 0.01 s 0.00 0.00}
+  Wolf: struck part 0 (head) by fist, force 5.0  [at -0.0 10.9 -9.0, from -0.0 10.9 -30.5 dir 0.00 -0.00 1.00] {off 0.0 0.0 0.0 drop 0.00 plant 0.00 lean 0.00 0.00 twist 0.00 s 0.00 0.00} head drawn at -1.0 9.5 -7.0
+  Wolf: struck part 0 (head) by sword, force 10.0  [at -0.0 14.3 -12.0, from -0.0 14.3 -38.4 dir 0.00 -0.00 1.00] {off 0.0 0.0 -0.0 drop 0.00 plant 0.85 lean -0.00 0.00 twist -0.00 s 0.00 0.00} head drawn at -1.0 9.5 -7.0
+  Wolf: nearest part 0 (head) by sword, force 10.0  [at 4.1 13.9 -8.8, from 2.0 13.9 -40.0 dir 0.07 -0.00 1.00] {off 0.0 0.0 -0.0 drop 0.00 plant 0.89 lean -0.00 0.00 twist -0.00 s 0.00 0.00} head drawn at -1.0 9.5 -7.0
+  Wolf: struck part 0 (head) by heavy, force 13.0  [at 0.0 15.9 -12.0, from -0.0 15.9 -32.0 dir 0.00 -0.00 1.00] {off 0.0 0.0 -0.0 drop 0.00 plant 1.00 lean -0.00 0.00 twist 0.01 s 0.00 0.00} head drawn at -1.0 9.5 -7.0
+  Wolf: nearest part 3 (leg) by sword, force 10.0  [at -0.0 21.3 7.0, from -0.0 21.3 -32.0 dir 0.00 -0.00 1.00] {off 0.0 0.0 -0.0 drop 0.00 plant 1.00 lean -0.00 0.00 twist -0.00 s 0.00 0.00} head drawn at -1.0 9.5 -7.0
+  Wolf: struck part 0 (head) by arrow, force 7.0  [at 3.0 10.5 -6.9, from 56.0 11.0 -6.9 dir -1.00 -0.01 0.00] {off 0.0 0.4 -0.0 drop 0.03 plant 1.00 lean 0.00 0.00 twist 0.00 s 0.00 0.00} head drawn at -1.0 9.9 -7.0
+  Wolf: nearest part 0 (head) by sword, force 10.0  [at 9.5 10.5 -8.5, from 9.5 10.5 -30.1 dir 0.00 -0.00 1.00] {off 0.0 0.0 -0.0 drop 0.00 plant 0.90 lean 0.00 -0.00 twist -0.00 s 0.00 0.00} head drawn at -1.0 9.5 -7.0
+  Wolf: nearest part 0 (head) by heavy, force 13.0  [at -4.2 13.8 -8.8, from -2.0 13.8 -40.5 dir -0.07 -0.00 1.00] {off 0.0 0.0 -0.0 drop 0.00 plant 0.89 lean -0.00 -0.00 twist 0.02 s 0.00 0.00} head drawn at -1.1 9.5 -7.0
+  Enderman: struck part 0 (head) by fist, force 5.0  [at 0.0 -17.4 -4.0, from 0.0 -17.4 -30.0 dir 0.00 -0.00 1.00] {off 0.0 0.0 0.0 drop 0.00 plant 0.00 lean 0.00 0.00 twist 0.00 s 0.00 0.00} head drawn at 0.0 -17.0 -0.0
+  Enderman: nearest part 10 (arm) by sword, force 10.0  [at 133.4 -5.8 -0.2, from 133.4 -5.8 -91.2 dir 0.00 -0.00 1.00] {off -0.0 0.0 0.0 drop 0.00 plant 0.89 lean -0.00 0.00 twist 0.00 s 0.00 0.00} head drawn at 0.0 -17.0 0.0
+  Enderman: struck part 10 (arm) by sword, force 10.0  [at 4.7 -5.8 -0.6, from 2.0 -5.8 -40.3 dir 0.07 -0.00 1.00] {off -0.0 0.0 0.0 drop 0.00 plant 0.87 lean -0.00 -0.00 twist -0.07 s 0.00 0.00} head drawn at -0.0 -17.0 0.0
+  Enderman: struck part 8 (chain) by heavy, force 13.0  [at 0.0 -3.8 -2.0, from -0.0 -3.8 -32.0 dir 0.00 -0.00 1.00] {off -0.0 0.7 0.0 drop 0.04 plant 1.00 lean -0.00 0.00 twist 0.01 s 0.00 0.00} head drawn at 0.0 -16.3 0.0
+  Enderman: nearest part 9 (arm) by sword, force 10.0  [at -35.0 12.7 0.2, from -35.0 12.7 -127.6 dir 0.00 -0.00 1.00] {off -0.0 0.2 0.0 drop 0.02 plant 0.89 lean 0.00 0.00 twist -0.00 s 0.00 0.00} head drawn at -0.0 -16.8 -0.0
+  Enderman: nearest part 10 (arm) by sword, force 10.0  [at 126.4 -17.2 -0.2, from 126.4 -17.2 -156.0 dir 0.00 -0.00 1.00] {off -0.0 0.0 0.0 drop 0.00 plant 0.01 lean 0.00 -0.00 twist 0.01 s 0.00 0.00} head drawn at 0.0 -17.0 -0.0
+  Enderman: nearest part 9 (arm) by heavy, force 13.0  [at -34.8 -5.7 -1.8, from -40.7 -5.7 85.6 dir -0.07 -0.00 1.00] {off -0.0 0.0 0.0 drop 0.00 plant 0.67 lean -0.00 -0.00 twist -0.03 s 0.00 0.00} head drawn at -0.0 -17.0 0.0
+  Assimilated Human: struck part 47 (none) by fist, force 4.8  [at 0.0 -2.5 -4.1, from 0.0 -2.5 -32.0 dir 0.00 -0.00 1.00] {off 0.0 0.0 0.0 drop 0.00 plant 0.00 lean 0.00 0.00 twist 0.00 s 0.00 0.00} head drawn at -0.0 -4.0 0.1
+  Assimilated Human: struck part 1 (core) by sword, force 9.5  [at -0.0 3.5 -2.0, from -0.0 3.5 -39.6 dir 0.00 -0.00 1.00] {off -0.0 0.0 0.0 drop 0.00 plant 0.87 lean -0.00 0.00 twist 0.00 s 0.00 0.00} head drawn at -0.0 -4.0 0.1
+  Assimilated Human: struck part 5 (chain) by sword, force 9.5  [at 4.7 3.6 0.0, from 2.0 3.6 -39.1 dir 0.07 -0.00 1.00] {off -0.0 0.0 0.0 drop 0.00 plant 0.88 lean -0.00 0.00 twist -0.00 s 0.00 0.00} head drawn at 0.0 -4.0 0.2
+  Assimilated Human: struck part 1 (core) by heavy, force 12.6  [at 0.6 3.5 -2.0, from 0.6 3.5 -39.4 dir 0.00 -0.00 1.00] {off -0.0 0.0 0.0 drop 0.00 plant 0.90 lean -0.00 0.00 twist 0.01 s 0.00 0.00} head drawn at -0.0 -4.0 0.1
+  Assimilated Human: nearest part 29 (leg) by sword, force 9.5  [at 0.0 15.8 1.8, from 0.0 15.8 -40.3 dir 0.00 -0.00 1.00] {off -0.0 0.0 0.0 drop 0.00 plant 0.89 lean -0.00 0.00 twist -0.00 s 0.00 0.00} head drawn at 0.0 -4.0 0.2
+  Assimilated Human: nearest part 45 (chain) by arrow, force 6.6  [at -0.0 -0.1 -5.9, from 56.0 0.4 -5.9 dir -1.00 -0.01 0.00] {off -0.0 0.2 0.0 drop 0.02 plant 1.00 lean 0.00 0.00 twist -0.00 s 0.00 0.00} head drawn at 0.0 -3.8 0.1
+  Assimilated Human: nearest part 2 (arm) by sword, force 9.5  [at 10.0 -4.5 1.9, from 10.0 -4.5 -30.0 dir 0.00 -0.00 1.00] {off -0.0 0.0 0.0 drop 0.00 plant 0.89 lean 0.00 -0.00 twist 0.00 s 0.00 0.00} head drawn at 0.0 -4.0 0.1
+  Assimilated Human: struck part 1 (core) by heavy, force 12.6  [at -4.2 5.3 -1.4, from -2.2 5.3 -32.0 dir -0.07 -0.00 1.00] {off -0.0 0.0 0.0 drop 0.00 plant 1.00 lean -0.00 -0.00 twist 0.01 s 0.00 0.00} head drawn at -0.0 -4.0 0.1
+  Rupter: struck part 60 (none) by fist, force 4.8  [at -0.0 8.3 -10.1, from -0.0 8.3 -30.3 dir 0.00 0.00 1.00] {off 0.0 0.0 0.0 drop 0.00 plant 0.00 lean 0.00 0.00 twist 0.00 s 0.00 0.00}
+  Rupter: struck part 56 (none) by sword, force 9.5  [at -0.0 12.7 -12.5, from -0.0 12.7 -39.5 dir 0.00 0.00 1.00] {off 0.0 0.0 -0.0 drop 0.00 plant 0.85 lean -0.00 0.00 twist -0.00 s 0.00 0.00}
+  Rupter: struck part 24 (chain) by sword, force 9.5  [at 7.1 14.4 -0.2, from 3.1 14.4 -43.0 dir 0.09 0.00 1.00] {off 0.0 0.0 -0.0 drop 0.00 plant 1.00 lean -0.00 0.00 twist -0.00 s 0.00 0.00}
+  Rupter: struck part 57 (none) by heavy, force 12.6  [at -0.0 12.3 -11.9, from -0.0 12.3 -30.3 dir 0.00 0.00 1.00] {off 0.0 0.0 -0.0 drop 0.00 plant 0.88 lean -0.00 0.00 twist 0.01 s 0.00 0.00}
+  Rupter: nearest part 15 (leg) by sword, force 9.5  [at -0.0 20.8 1.0, from -0.0 20.8 -32.4 dir 0.00 0.00 1.00] {off 0.0 0.0 -0.0 drop 0.00 plant 1.00 lean -0.00 0.00 twist -0.00 s 0.00 0.00}
+  Rupter: nearest part 63 (chain) by arrow, force 6.6  [at 3.5 9.0 -5.9, from 56.0 9.5 -5.9 dir -1.00 -0.01 0.00] {off 0.0 0.5 -0.0 drop 0.03 plant 1.00 lean 0.00 0.00 twist 0.00 s 0.00 0.00}
+  Rupter: nearest part 63 (chain) by sword, force 9.5  [at 6.8 9.1 -2.3, from 6.8 9.1 -31.0 dir 0.00 0.00 1.00] {off 0.0 0.0 -0.0 drop 0.00 plant 0.85 lean 0.00 -0.00 twist -0.00 s 0.00 0.00}
+  Rupter: struck part 5 (chain) by heavy, force 12.6  [at -7.1 14.4 -0.2, from -3.1 14.4 -43.0 dir -0.09 0.00 1.00] {off 0.0 0.0 -0.0 drop 0.00 plant 1.00 lean -0.00 -0.00 twist 0.00 s 0.00 0.00}
+  Primitive Longarms: struck part 16 (chain) by fist, force 4.7  [at 0.0 -19.5 -0.2, from -0.0 -19.5 -32.0 dir 0.00 -0.00 1.00] {off 0.0 0.0 0.0 drop 0.00 plant 0.00 lean 0.00 0.00 twist 0.00 s 0.00 0.00}
+  Primitive Longarms: struck part 15 (chain) by sword, force 8.6  [at 0.0 -6.7 -0.1, from 0.0 -6.7 -23.0 dir 0.00 -0.00 1.00] {off -0.0 4.5 0.0 drop 0.28 plant 1.00 lean -0.00 0.00 twist -0.00 s 0.00 0.00}
+  Primitive Longarms: nearest part 15 (chain) by sword, force 8.3  [at 4.2 -8.6 1.5, from 2.0 -8.6 -30.1 dir 0.07 -0.00 1.00] {off -0.0 0.0 0.0 drop 0.00 plant 0.83 lean -0.00 0.00 twist -0.01 s 0.00 0.00}
+  Primitive Longarms: struck part 15 (chain) by heavy, force 11.4  [at 0.6 -6.7 0.7, from 0.6 -6.7 -40.8 dir 0.00 -0.00 1.00] {off -0.0 0.0 0.0 drop 0.00 plant 1.00 lean -0.00 0.00 twist -0.00 s 0.00 0.00}
+  Primitive Longarms: nearest part 86 (leg) by sword, force 8.0  [at 0.0 12.0 4.0, from 0.0 12.0 -30.2 dir 0.00 -0.00 1.00] {off -0.0 0.0 0.0 drop 0.00 plant 0.85 lean -0.00 0.00 twist 0.00 s 0.00 0.00}
+  Primitive Longarms: nearest part 15 (chain) by arrow, force 6.1  [at 0.0 -12.1 -5.3, from 56.0 -11.6 -5.3 dir -1.00 -0.01 0.00] {off -0.0 0.0 0.0 drop 0.00 plant 1.00 lean 0.00 0.00 twist -0.01 s 0.00 0.00}
+  Primitive Longarms: nearest part 16 (chain) by sword, force 7.8  [at -0.7 -19.5 8.1, from -33.3 -19.5 5.0 dir 1.00 -0.00 0.09] {off -0.0 2.9 0.0 drop 0.18 plant 1.00 lean 0.00 -0.00 twist 0.00 s 0.00 0.00}
+  Primitive Longarms: nearest part 15 (chain) by heavy, force 10.9  [at -4.4 -6.7 1.5, from -2.2 -6.7 -32.0 dir -0.07 -0.00 1.00] {off -0.0 0.0 0.0 drop 0.00 plant 1.00 lean -0.00 0.00 twist -0.01 s 0.00 0.00}
+  Assimilated Cow: struck part 11 (none) by fist, force 4.8  [at 0.0 3.1 -14.7, from -0.0 3.1 -30.9 dir 0.00 0.00 1.00] {off 0.0 0.0 0.0 drop 0.00 plant 0.00 lean 0.00 0.00 twist 0.00 s 0.00 0.00} head drawn at 0.0 -1.1 -8.8
+  Assimilated Cow: struck part 15 (none) by sword, force 9.5  [at 0.0 10.6 -13.5, from 0.0 10.6 -32.8 dir 0.00 0.00 1.00] {off -0.0 0.0 -0.0 drop 0.00 plant 1.00 lean -0.00 0.00 twist 0.00 s 0.00 0.00} head drawn at 0.0 -1.1 -8.8
+  Assimilated Cow: struck part 1 (core) by sword, force 9.5  [at 5.3 8.9 -9.0, from 3.1 8.9 -31.1 dir 0.10 0.00 1.00] {off -0.0 0.0 -0.0 drop 0.00 plant 0.82 lean -0.00 0.00 twist 0.00 s 0.00 0.00} head drawn at 0.0 -1.1 -8.8
+  Assimilated Cow: struck part 20 (none) by heavy, force 12.6  [at 1.0 8.6 -15.5, from 1.0 8.6 -40.9 dir 0.00 0.00 1.00] {off -0.0 0.0 -0.0 drop 0.00 plant 0.89 lean -0.00 0.00 twist 0.03 s 0.00 0.00} head drawn at -0.1 -1.1 -8.8
+  Assimilated Cow: nearest part 41 (chain) by sword, force 9.5  [at 0.0 17.9 7.0, from -0.0 17.9 -39.7 dir 0.00 0.00 1.00] {off -0.0 0.0 -0.0 drop 0.00 plant 0.88 lean -0.00 0.00 twist -0.00 s 0.00 0.00} head drawn at 0.0 -1.1 -8.8
+  Assimilated Cow: struck part 1 (core) by arrow, force 6.6  [at 6.0 5.2 -7.0, from 56.0 5.7 -7.0 dir -1.00 -0.01 0.00] {off -0.0 0.5 -0.0 drop 0.03 plant 1.00 lean 0.00 0.00 twist 0.00 s 0.00 0.00} head drawn at -0.0 -0.6 -8.8
+  Assimilated Cow: nearest part 36 (chain) by sword, force 9.5  [at 10.4 5.0 9.6, from 10.4 5.0 -32.8 dir 0.00 0.00 1.00] {off -0.0 0.0 -0.0 drop 0.00 plant 1.00 lean 0.00 -0.00 twist -0.00 s 0.00 0.00} head drawn at -0.0 -1.1 -8.8
+  Assimilated Cow: struck part 1 (core) by heavy, force 12.6  [at -5.5 10.6 -9.5, from -3.2 10.6 -32.8 dir -0.10 0.00 1.00] {off -0.0 0.0 -0.0 drop 0.00 plant 1.00 lean -0.00 -0.00 twist 0.01 s 0.00 0.00} head drawn at -0.0 -1.1 -8.8
+  Fire Dragon: struck membraneL6 (none) by fist, force 4.9  [at -0.0 5.9 -4.5, from -0.0 5.9 -18.0 dir 0.00 0.00 1.00] {off 0.0 0.0 0.0 drop 0.00 plant 0.00 lean 0.00 0.00 twist 0.00 s 0.00 0.00} head drawn at -0.0 7.9 -8.4
+  Fire Dragon: struck Neck3 (none) by sword, force 9.9  [at 0.0 11.0 -22.7, from 0.0 11.0 -22.7 dir 0.00 0.00 1.00] {off 0.0 0.0 -0.0 drop 0.00 plant 0.83 lean -0.00 0.00 twist -0.00 s 0.00 0.00} head drawn at 0.0 7.4 -8.6
+  Fire Dragon: struck HornL5 (none) by sword, force 9.9  [at 3.1 11.2 -20.3, from 2.8 11.2 -22.1 dir 0.15 0.00 0.99] {off 0.0 0.0 -0.0 drop 0.00 plant 0.82 lean -0.00 0.00 twist 0.00 s 0.00 0.00} head drawn at 0.0 6.7 -8.5
+  Fire Dragon: struck Neck3 (none) by heavy, force 12.9  [at 0.7 11.1 -22.5, from 0.7 11.1 -22.5 dir 0.00 0.00 1.00] {off 0.0 0.0 -0.0 drop 0.00 plant 0.79 lean -0.00 0.00 twist 0.01 s 0.00 0.00} head drawn at -0.0 6.8 -8.3
+  Fire Dragon: nearest LegL (chain) by sword, force 9.9  [at -0.0 19.3 3.1, from -0.0 19.3 -21.8 dir 0.00 0.00 1.00] {off 0.0 0.0 -0.0 drop 0.00 plant 0.83 lean -0.00 0.00 twist -0.00 s 0.00 0.00} head drawn at 0.0 7.5 -8.2
+  Fire Dragon: struck membraneL5 (none) by arrow, force 5.4  [at 12.3 9.4 -5.0, from 46.4 10.4 -5.0 dir -1.00 -0.03 0.00] {off 0.0 0.0 -0.0 drop 0.00 plant 1.00 lean 0.00 0.00 twist 0.00 s 0.00 0.00} head drawn at -0.0 7.9 -8.4
+  Fire Dragon: struck membraneL6 (none) by sword, force 9.9  [at 2.8 5.9 -3.2, from 2.8 5.9 -18.0 dir 0.00 0.00 1.00] {off 0.0 0.0 -0.0 drop 0.00 plant 0.83 lean 0.00 -0.00 twist 0.00 s 0.00 0.00} head drawn at -0.0 7.6 -8.6
+  Fire Dragon: struck HornR5 (none) by heavy, force 12.9  [at -3.0 11.2 -20.9, from -2.8 11.2 -22.0 dir -0.15 0.00 0.99] {off 0.0 0.0 -0.0 drop 0.00 plant 0.84 lean -0.00 -0.00 twist 0.00 s 0.00 0.00} head drawn at -0.0 6.8 -8.5
+  Ice Dragon: struck membraneR6 (none) by fist, force 4.9  [at 0.0 6.1 -3.4, from -0.0 6.1 -18.2 dir 0.00 0.00 1.00] {off 0.0 0.0 0.0 drop 0.00 plant 0.00 lean 0.00 0.00 twist 0.00 s 0.00 0.00} head drawn at 0.0 7.9 -7.9
+  Ice Dragon: struck Neck3 (none) by sword, force 9.9  [at 0.0 11.0 -22.7, from 0.0 11.0 -22.7 dir 0.00 0.00 1.00] {off 0.0 0.0 -0.0 drop 0.00 plant 0.83 lean -0.00 0.00 twist -0.00 s 0.00 0.00} head drawn at 0.0 7.3 -8.1
+  Ice Dragon: struck armL1 (leg) by sword, force 9.9  [at 4.6 11.9 -8.2, from 2.9 11.9 -18.9 dir 0.15 0.00 0.99] {off 0.0 0.0 -0.0 drop 0.00 plant 1.00 lean -0.00 0.00 twist 0.00 s 0.00 0.00} head drawn at -0.1 6.7 -8.4
+  Ice Dragon: struck Neck3 (none) by heavy, force 12.9  [at 0.8 10.9 -23.1, from 0.8 10.9 -23.1 dir 0.00 0.00 1.00] {off 0.0 0.0 -0.0 drop 0.00 plant 0.85 lean -0.00 0.00 twist 0.01 s 0.00 0.00} head drawn at -0.0 6.8 -7.7
+  Ice Dragon: nearest LegL (chain) by sword, force 9.9  [at -0.0 19.0 3.1, from -0.0 19.0 -23.1 dir 0.00 0.00 1.00] {off 0.0 0.0 -0.0 drop 0.00 plant 0.86 lean -0.00 0.00 twist -0.00 s 0.00 0.00} head drawn at 0.0 7.6 -7.6
+  Ice Dragon: struck membraneL5 (none) by arrow, force 5.4  [at 12.7 9.4 -4.0, from 46.4 10.4 -4.0 dir -1.00 -0.03 0.00] {off 0.0 0.0 -0.0 drop 0.00 plant 1.00 lean 0.00 0.00 twist 0.00 s 0.00 0.00} head drawn at -0.0 7.9 -7.8
+  Ice Dragon: struck membraneL6 (none) by sword, force 9.9  [at 2.8 6.0 -3.3, from 2.8 6.0 -18.0 dir 0.00 0.00 1.00] {off 0.0 0.0 -0.0 drop 0.00 plant 0.85 lean 0.00 -0.00 twist 0.00 s 0.00 0.00} head drawn at -0.0 7.5 -8.0
+  Ice Dragon: struck armR1 (leg) by heavy, force 12.9  [at -4.6 11.9 -8.2, from -2.9 11.9 -18.9 dir -0.15 0.00 0.99] {off 0.0 0.0 -0.0 drop 0.00 plant 1.00 lean -0.00 -0.00 twist 0.00 s 0.00 0.00} head drawn at -0.0 6.8 -8.0
+  Cyclops: struck part 12 (chain) by fist, force 4.2  [at -0.0 -20.7 -6.0, from -0.0 -20.7 -18.3 dir 0.00 0.00 1.00] {off 0.0 0.0 0.0 drop 0.00 plant 0.00 lean 0.00 0.00 twist 0.00 s 0.00 0.00}
+  Cyclops: struck part 2 (chain) by sword, force 5.9  [at 0.0 -7.6 -4.2, from -0.0 -7.6 -18.3 dir 0.00 0.00 1.00] {off -0.0 0.0 0.0 drop 0.00 plant 0.86 lean -0.00 0.00 twist -0.00 s 0.00 0.00}
+  Cyclops: nearest part 5 (chain) by sword, force 5.9  [at 6.6 -7.6 2.1, from 3.1 -7.6 -18.3 dir 0.17 -0.00 0.99] {off -0.0 0.0 0.0 drop 0.00 plant 1.00 lean -0.00 0.00 twist 0.00 s 0.00 0.00}
+  Cyclops: struck part 2 (chain) by heavy, force 7.4  [at -0.0 -7.6 -4.1, from -0.0 -7.6 -18.3 dir 0.00 0.00 1.00] {off -0.0 0.0 0.0 drop 0.00 plant 0.88 lean -0.00 0.00 twist 0.00 s 0.00 0.00}
+  Cyclops: nearest part 20 (chain) by sword, force 5.9  [at -0.0 13.5 -1.6, from -0.0 13.5 -18.3 dir 0.00 0.00 1.00] {off -0.0 0.0 0.0 drop 0.00 plant 1.00 lean -0.00 0.00 twist -0.00 s 0.00 0.00}
+  Cyclops: struck part 5 (chain) by arrow, force 4.8  [at 12.9 -9.8 0.0, from 24.9 -9.7 0.0 dir -1.00 -0.01 0.00] {off -0.0 0.0 0.0 drop 0.00 plant 0.67 lean 0.00 0.00 twist 0.00 s 0.00 0.00}
+  Cyclops: struck part 12 (chain) by sword, force 5.9  [at 0.0 -20.7 -5.6, from -0.0 -20.7 -18.3 dir 0.00 0.00 1.00] {off -0.0 0.0 0.0 drop 0.00 plant 1.00 lean 0.00 -0.00 twist -0.00 s 0.00 0.00}
+  Cyclops: nearest part 19 (chain) by heavy, force 7.4  [at -6.5 -7.6 1.6, from -3.1 -7.6 -18.3 dir -0.17 0.00 0.99] {off -0.0 0.0 0.0 drop 0.00 plant 1.00 lean -0.00 -0.00 twist 0.00 s 0.00 0.00}
+  Hippogryph: struck part 29 (none) by fist, force 5.0  [at -0.0 4.5 -15.4, from -0.0 4.5 -31.3 dir 0.00 0.00 1.00] {off 0.0 0.0 0.0 drop 0.00 plant 0.00 lean 0.00 0.00 twist 0.00 s 0.00 0.00} head drawn at -0.0 7.0 -11.9
+  Hippogryph: struck part 27 (head) by sword, force 10.0  [at 0.0 9.9 -11.7, from -0.0 9.9 -38.0 dir 0.00 0.00 1.00] {off 0.0 0.0 -0.0 drop 0.00 plant 0.84 lean -0.00 0.00 twist -0.00 s 0.00 0.00} head drawn at 0.0 6.4 -11.8
+  Hippogryph: struck part 11 (chain) by sword, force 10.0  [at 10.0 9.8 -5.8, from 4.9 9.8 -38.6 dir 0.15 0.00 0.99] {off -0.0 0.0 -0.0 drop 0.00 plant 0.83 lean 0.00 -0.00 twist 0.00 s 0.00 0.00} head drawn at -0.0 6.0 -11.9
+  Hippogryph: struck part 27 (head) by heavy, force 13.0  [at 1.2 9.7 -11.8, from 1.2 9.7 -39.1 dir 0.00 0.00 1.00] {off -0.0 0.0 -0.0 drop 0.00 plant 0.85 lean 0.00 -0.00 twist 0.00 s 0.00 0.00} head drawn at -0.0 6.3 -12.1
+  Hippogryph: nearest part 47 (arm) by sword, force 10.0  [at -0.0 18.2 2.2, from -0.0 18.2 -39.2 dir 0.00 0.00 1.00] {off -0.0 0.0 -0.0 drop 0.00 plant 0.88 lean 0.00 -0.00 twist -0.00 s 0.00 0.00} head drawn at 0.0 6.9 -12.2
+  Hippogryph: struck part 10 (arm) by arrow, force 7.0  [at 6.4 6.7 -4.9, from 46.7 7.1 -4.9 dir -1.00 -0.01 0.00] {off -0.0 0.8 -0.0 drop 0.05 plant 1.00 lean 0.00 -0.00 twist -0.00 s 0.00 0.00} head drawn at 0.0 7.9 -12.0
+  Hippogryph: struck part 10 (arm) by sword, force 10.0  [at 8.1 4.2 0.6, from 8.1 4.2 -31.0 dir 0.00 0.00 1.00] {off -0.0 0.0 -0.0 drop 0.00 plant 0.84 lean 0.00 0.00 twist -0.00 s 0.00 0.00} head drawn at 0.0 6.6 -11.8
+  Hippogryph: struck part 55 (chain) by heavy, force 13.0  [at -10.3 9.5 -4.7, from -4.8 9.5 -39.6 dir -0.15 0.00 0.99] {off -0.0 0.0 -0.0 drop 0.00 plant 0.80 lean -0.00 0.00 twist 0.00 s 0.00 0.00} head drawn at -0.0 6.0 -11.8
+  Geonach  Lvl 2: whole body tilted by fist, force 5.0 (its model isn't made of parts)
+  Geonach  Lvl 2: whole body tilted by sword, force 7.6 (its model isn't made of parts)
+  Geonach  Lvl 2: whole body tilted by sword, force 7.6 (its model isn't made of parts)
+  Geonach  Lvl 2: whole body tilted by heavy, force 10.6 (its model isn't made of parts)
+  Geonach  Lvl 2: whole body tilted by sword, force 7.6 (its model isn't made of parts)
+  Geonach  Lvl 2: whole body tilted by arrow, force 5.0 (its model isn't made of parts)
+  Geonach  Lvl 2: whole body tilted by sword, force 7.6 (its model isn't made of parts)
+  Geonach  Lvl 2: whole body tilted by heavy, force 10.6 (its model isn't made of parts)
+  Ventoraptor  Lvl 2: whole body tilted by fist, force 5.0 (its model isn't made of parts)
+  Ventoraptor  Lvl 2: whole body tilted by sword, force 10.0 (its model isn't made of parts)
+  Ventoraptor  Lvl 2: whole body tilted by sword, force 10.0 (its model isn't made of parts)
+  Ventoraptor  Lvl 2: whole body tilted by heavy, force 13.0 (its model isn't made of parts)
+  Ventoraptor  Lvl 2: whole body tilted by sword, force 10.0 (its model isn't made of parts)
+  Ventoraptor  Lvl 2: whole body tilted by arrow, force 7.0 (its model isn't made of parts)
+  Ventoraptor  Lvl 2: whole body tilted by sword, force 10.0 (its model isn't made of parts)
+  Ventoraptor  Lvl 2: whole body tilted by heavy, force 13.0 (its model isn't made of parts)
+  Lux Jengu  Lvl 4: whole body tilted by fist, force 5.0 (its model isn't made of parts)
+  Lux Jengu  Lvl 4: whole body tilted by sword, force 10.0 (its model isn't made of parts)
+  Lux Jengu  Lvl 4: whole body tilted by sword, force 10.0 (its model isn't made of parts)
+  Lux Jengu  Lvl 4: whole body tilted by heavy, force 13.0 (its model isn't made of parts)
+  Lux Jengu  Lvl 4: whole body tilted by sword, force 10.0 (its model isn't made of parts)
+  Lux Jengu  Lvl 4: whole body tilted by arrow, force 7.0 (its model isn't made of parts)
+  Lux Jengu  Lvl 4: whole body tilted by sword, force 10.0 (its model isn't made of parts)
+  Lux Jengu  Lvl 4: whole body tilted by heavy, force 13.0 (its model isn't made of parts)
+  Cinder  Lvl 2: whole body tilted by fist, force 5.0 (its model isn't made of parts)
+  Cinder  Lvl 2: whole body tilted by sword, force 10.0 (its model isn't made of parts)
+  Cinder  Lvl 2: whole body tilted by sword, force 10.0 (its model isn't made of parts)
+  Cinder  Lvl 2: whole body tilted by heavy, force 13.0 (its model isn't made of parts)
+  Grue  Lvl 2: whole body tilted by fist, force 5.0 (its model isn't made of parts)
+  Grue  Lvl 2: whole body tilted by sword, force 9.2 (its model isn't made of parts)
+  Grue  Lvl 2: whole body tilted by sword, force 9.2 (its model isn't made of parts)
+  Grue  Lvl 2: whole body tilted by heavy, force 12.2 (its model isn't made of parts)
+  Grue  Lvl 2: whole body tilted by sword, force 9.2 (its model isn't made of parts)
+  Grue  Lvl 2: whole body tilted by arrow, force 6.2 (its model isn't made of parts)
+  Grue  Lvl 2: whole body tilted by sword, force 9.2 (its model isn't made of parts)
+  Grue  Lvl 2: whole body tilted by heavy, force 12.2 (its model isn't made of parts)
