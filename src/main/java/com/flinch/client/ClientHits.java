@@ -231,6 +231,13 @@ public final class ClientHits {
         r.hit(best, at, dModel, dirW, h.force, w, h.crit, standing);
         String line = String.format("%s: %s %s (%s) by %s, force %.1f%s  [at %.1f %.1f %.1f, from %.1f %.1f %.1f dir %.2f %.2f %.2f]", e.getName(), how, best.name, best.lead().role.name().toLowerCase(),
                 w.name().toLowerCase(), h.force, h.crit ? ", critical" : "", at[0], at[1], at[2], oModel[0], oModel[1], oModel[2], dModel[0], dModel[1], dModel[2]);
+        line += String.format(" {off %.1f %.1f %.1f drop %.2f plant %.2f lean %.2f %.2f twist %.2f s %.2f %.2f}", r.offModel[0], r.offModel[1], r.offModel[2], r.drop, r.plantW, r.leanX, r.leanZ, r.twist, r.sx, r.sz);
+        for (Parts.Cap cap : c.caps) if (cap.part == c.rig.head) {
+            float[] pe = Mat.point(cap.frame, 0, -4 * cap.scale, 0);
+            float[] pm = Mat.scale(Mat.point(modelInv, pe[0], pe[1], pe[2]), s);
+            line += String.format(" head drawn at %.1f %.1f %.1f", pm[0], pm[1], pm[2]);
+            break;
+        }
         LOG.add(line);
         while (LOG.size() > 400) LOG.remove(0);
     }
