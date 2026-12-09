@@ -86,18 +86,16 @@ public final class Parts {
             PUSHED[d] = false;
             Reaction r = c.r;
             if (r != null) {
-                // two-legged: the upper body bends at the hips and the legs stay standing (no splits)
-                boolean bipedLeg = p.lead().role == Role.LEG && c.rig.legs.size() <= 2;
-                if (p.root && r.leaning() && !bipedLeg) {
+                if (p.root && r.leaning()) {
                     if (kind != 2) {
                         GlStateManager.pushMatrix();
                         PUSHED[d] = true;
                     }
-                    float[] lp = c.rig.leanPivot;
-                    GlStateManager.translate(lp[0] * scale, lp[1] * scale, lp[2] * scale);
+                    float[] lp = c.rig.leanPivot, o = r.offModel;
+                    GlStateManager.translate((o[0] + lp[0]) * scale, (o[1] + lp[1]) * scale, (o[2] + lp[2]) * scale);
                     GlStateManager.rotate((float) Math.toDegrees(r.twist), 0, 1, 0);
-                    GlStateManager.rotate((float) Math.toDegrees(r.leanX), 1, 0, 0);
-                    GlStateManager.rotate((float) Math.toDegrees(r.leanZ), 0, 0, 1);
+                    GlStateManager.rotate((float) Math.toDegrees(r.leanX * 0.6f), 1, 0, 0);
+                    GlStateManager.rotate((float) Math.toDegrees(r.leanZ * 0.5f), 0, 0, 1);
                     GlStateManager.translate(-lp[0] * scale, -lp[1] * scale, -lp[2] * scale);
                 }
                 Part lead = p.lead();
@@ -109,10 +107,6 @@ public final class Parts {
                         mr.rotateAngleY += (r.legAngles[li * 3 + 1] - mr.rotateAngleY) * w;
                         mr.rotateAngleZ += (r.legAngles[li * 3 + 2] - mr.rotateAngleZ) * w;
                     }
-                    int i = lead.index * 3;
-                    mr.rotateAngleX += r.rot[i];
-                    mr.rotateAngleY += r.rot[i + 1];
-                    mr.rotateAngleZ += r.rot[i + 2];
                 } else if (lead.role != Role.NONE) {
                     int i = lead.index * 3;
                     mr.rotateAngleX += r.rot[i];

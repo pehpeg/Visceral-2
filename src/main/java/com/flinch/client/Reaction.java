@@ -7,29 +7,42 @@ import com.flinch.client.Rig.Role;
 import net.minecraft.entity.EntityLivingBase;
 
 /**
- * One creature's reaction: a spring on every moving part (how far it's turned off its pose, and how fast), a lean
- * and twist of the whole body about its hips, and its feet held where they stood while a hit pushes it, stepping to
- * catch up. Only what's drawn changes: the creature's position and hitbox stay Minecraft's.
+ * One creature's reaction, the same physics as the preview:
+ * - a spring on every moving part (the struck one takes the blow, the rest answer a little);
+ * - the whole body staggers (slides back a little), leans and turns about its hips;
+ * - feet stay planted on the ground, legs aim at them, and step (in groups) to catch the body;
+ * - the body sinks a little when its legs can't reach.
+ * Only what's drawn changes: the creature's real position, hitbox and knockback stay Minecraft's, and the drawn
+ * body always settles back onto them.
+ *
+ * Units: "u" = the preview's block (16 model pixels at this creature's drawn size).
  */
 final class Reaction {
 
-    private static final float GAIN = 40f;
-
     final Rig rig;
     final float[] rot, vel, target;
+    /** whole body: lean (x forward/back, z sideways) and turn, as in the preview (drawn at 0.6 / 0.5 of lean) */
     float leanX, leanZ, twist, vLeanX, vLeanZ, vTwist;
+    /** stagger: the drawn body's horizontal shift from the real position (world axes, in u) and its speed */
+    float sx, sz, svx, svz;
+    /** how far the body sinks when its legs can't reach (u) */
+    float drop;
     float sinceHit = 99, hitStop, lastDt;
     long last = System.nanoTime();
+    /** the drawn body's offset this frame, model pixels (for Parts) */
+    final float[] offModel = new float[3];
 
-    // feet
+    // feet (world blocks)
     final float[][] planted, from, to;
     final float[] stepT;
     final boolean[] stepping;
     final float[] legAngles;
-    float plantW;
     final float[][] kick;
-    /** standing when hit (knockback lifts it off the ground for a moment: its feet stay down) */
+    /** leg kicks waiting for the next frame (u, world axes) */
+    final float[][] kickIn;
+    float plantW;
     boolean grounded;
+    private final float bodyMass;
 
     Reaction(Rig rig) {
         this.rig = rig;
@@ -45,6 +58,9 @@ final class Reaction {
         stepping = new boolean[l];
         legAngles = new float[l * 3];
         kick = new float[l][3];
+        kickIn = new float[l][3];
+        // the preview's creature masses: humanoid 1, cow 2, golem 4 (body volume 384, 2160, 2376 px^3)
+        bodyMass = (float) Math.max(0.3, Math.min(8, Math.pow(Math.max(0.05f, rig.mass), 0.75)));
     }
 
     static float limit(Role r) {
@@ -62,23 +78,25 @@ final class Reaction {
             case CORE: return 0.6f;
             case HEAD: return 0.75f;
             case ARM: return 0.8f;
-            case CHAIN: return 0.5f;
+            case CHAIN: return 0.6f;
             default: return 0.7f;
         }
     }
 
-    /** how strongly a blow turns each kind of part (heads and bodies are heavy and need more to show) */
-    static float gainOf(Role r) {
-        switch (r) {
-            case HEAD: return 3.5f;
-            case CORE: return 2.5f;
-            case LEG: return 1.8f;
-            case CHAIN: return 1.3f;
-            default: return 1f;
+    /** preview: humanoid body 3, head 0.6, arm 0.45; golem body 10, head 1.5, arm 2 (by volume^0.75) */
+    static float partMass(Part p) {
+        double v = Math.pow(Math.max(1, p.vol), 0.75);
+        double c;
+        switch (p.role) {
+            case CORE: c = 0.0346; break;
+            case HEAD: c = 0.0056; break;
+            default: c = 0.0087; break;
         }
+        return (float) Math.max(0.05, c * v);
     }
 
-    static float bodyShare(Role r) {
+    /** how much of the whole body a blow on each kind of part moves: lean, stagger (preview) */
+    static float leanShare(Role r) {
         switch (r) {
             case CORE: return 1f;
             case HEAD: return 0.18f;
@@ -86,6 +104,17 @@ final class Reaction {
             case LEG: return 0.15f;
             case CHAIN: return 0.1f;
             default: return 0.1f;
+        }
+    }
+
+    static float pushShare(Role r) {
+        switch (r) {
+            case CORE: return 1f;
+            case HEAD: return 0.12f;
+            case ARM: return 0.05f;
+            case LEG: return 0.1f;
+            case CHAIN: return 0.08f;
+            default: return 0.08f;
         }
     }
 
@@ -105,28 +134,27 @@ final class Reaction {
         int steps = 4;
         float h = dt / steps;
         for (int s = 0; s < steps; s++) {
-            // the whole body
             float kl = k * 0.6f, cl = 2 * (float) Math.sqrt(kl) * 0.6f;
             vLeanX += (-kl * leanX - cl * vLeanX) * h;
             vLeanZ += (-kl * leanZ - cl * vLeanZ) * h;
-            float kt = k * 0.5f, ct = 2 * (float) Math.sqrt(kt) * 0.7f;
-            vTwist += (-kt * twist - ct * vTwist) * h;
             leanX = clamp(leanX + vLeanX * h, 0.45f);
-            leanZ = clamp(leanZ + vLeanZ * h, 0.45f);
-            twist = clamp(twist + vTwist * h, 0.6f);
-            // each part
+            leanZ = clamp(leanZ + vLeanZ * h, 0.4f);
+            // the preview lets the turn coast out; here it also drifts home (the real facing is Minecraft's)
+            vTwist += (-k * 0.12f * twist) * h;
+            vTwist *= Math.max(0, 1 - 3.5f * h);
+            twist = clamp(twist + vTwist * h, 0.8f);
             for (Part p : rig.parts) {
-                if (p.leader != null || p.role == Role.NONE) continue;
+                if (p.leader != null || p.role == Role.NONE || p.role == Role.LEG) continue;
                 int i = p.index * 3;
-                // arms keep hanging while the body leans, the head stays a little steadier
+                // arms keep hanging while the body leans, the head partly keeps level (preview)
                 float f = 1 - (float) Math.exp(-h * 7);
+                float bx = leanX * 0.6f, bz = leanZ * 0.5f;
                 if (p.role == Role.ARM) {
-                    target[i] += (-leanX * 0.8f - target[i]) * f;
-                    target[i + 2] += (-leanZ * 0.8f - target[i + 2]) * f;
+                    target[i] += (-bx * 0.8f - target[i]) * f;
+                    target[i + 2] += (-bz * 0.8f - target[i + 2]) * f;
                 } else if (p.role == Role.HEAD) {
-                    target[i] += (-leanX * 0.4f - target[i]) * f;
-                    target[i + 1] += (-twist * 0.3f - target[i + 1]) * f;
-                    target[i + 2] += (-leanZ * 0.4f - target[i + 2]) * f;
+                    target[i] += (-bx * 0.4f - target[i]) * f;
+                    target[i + 2] += (-bz * 0.4f - target[i + 2]) * f;
                 }
                 float c = 2 * (float) Math.sqrt(k) * damping(p.role);
                 float lim = limit(p.role);
@@ -142,20 +170,19 @@ final class Reaction {
     }
 
     boolean leaning() {
-        return Math.abs(leanX) + Math.abs(leanZ) + Math.abs(twist) > 1e-4f;
+        return Math.abs(leanX) + Math.abs(leanZ) + Math.abs(twist) + Math.abs(sx) + Math.abs(sz) + Math.abs(drop) > 1e-4f;
     }
 
     /** Nothing left to show: can be dropped. */
     boolean settled() {
         if (sinceHit < 1.5f || plantW > 0.001f) return false;
-        if (leaning() || Math.abs(vLeanX) + Math.abs(vLeanZ) + Math.abs(vTwist) > 1e-3f) return false;
+        if (leaning() || Math.abs(vLeanX) + Math.abs(vLeanZ) + Math.abs(vTwist) + Math.abs(svx) + Math.abs(svz) > 1e-3f) return false;
         for (int i = 0; i < rot.length; i++) if (Math.abs(rot[i] - target[i]) > 1e-3f || Math.abs(vel[i]) > 1e-3f) return false;
         return true;
     }
 
     /**
-     * A blow: part struck (null = the body), where (model space, pixels), its direction (model space, unit, and the
-     * world's for the feet), force, kind.
+     * A blow: part struck, where (model pixels), direction (model space, unit; and the world's), force, kind.
      */
     void hit(Part struck, float[] at, float[] dir, float[] worldDir, float force, Weapon w, boolean crit, boolean onGround) {
         if (sinceHit > 0.6f) grounded = onGround;
@@ -163,147 +190,258 @@ final class Reaction {
         Part p = struck == null ? rig.core : struck.lead();
         float shove = force * w.shove * (float) FConfig.strength;
         float[] f = Mat.scale(dir, shove);
-        if (p.role == Role.LEG) push(p, Mat.cross(Mat.sub(at, p.pivot), f), 0.5f);
-        if (p.role != Role.LEG) {
-            float[] tau = Mat.cross(Mat.sub(at, p.pivot), f);
-            push(p, tau, 1f);
-            if (p.role == Role.CORE) {
-                // the head and arms whip the other way, tails and necks trail
-                for (Part o : rig.parts) {
-                    if (o.leader != null || o == p) continue;
-                    boolean onBody = o.parent == null || o.parent.lead() == p;
+        Role role = p.role;
+        if (role != Role.LEG && role != Role.NONE) {
+            // lever in u (16 px), as in the preview
+            float[] tau = Mat.scale(Mat.cross(Mat.sub(at, p.pivot), f), 1 / 16f);
+            push(p, tau, 8f);
+            for (Part o : rig.parts) {
+                if (o.leader != null || o == p || o.role == Role.NONE || o.role == Role.LEG) continue;
+                if (role == Role.CORE) {
+                    boolean onBody = o.parent == null || o.parent.lead() == p || o.parent.lead().role == Role.CORE;
                     if (!onBody) continue;
-                    if (o.role == Role.HEAD) push(o, tau, -0.35f);
-                    else if (o.role == Role.ARM) push(o, tau, -0.2f);
-                    else if (o.role == Role.CHAIN) push(o, tau, -0.5f);
+                    if (o.role == Role.HEAD) push(o, tau, -2.2f);
+                    else if (o.role == Role.ARM) push(o, tau, -1.2f);
+                    else if (o.role == Role.CORE || o.role == Role.CHAIN) push(o, tau, -1.2f);
+                } else if (o.role == Role.CORE) {
+                    push(o, tau, role == Role.HEAD ? 0.5f : 0.35f);
                 }
-            } else {
-                float s = 0.4f;
-                for (Part a = p.parent; a != null; a = a.parent) {
-                    Part la = a.lead();
-                    if (la.role == Role.NONE || la.role == Role.LEG) continue;
-                    push(la, tau, la.role == Role.CORE ? Math.min(s, 0.35f) : s);
-                    s *= 0.4f;
-                    if (s < 0.02f) break;
-                }
-                if (p.parent == null && rig.core != p) push(rig.core, tau, 0.25f);
-                for (Part kid : p.kids) if (kid.leader == null && kid.role != Role.NONE) push(kid, tau, -0.3f);
             }
-        } else {
-            // a leg: its foot is knocked out and has to step back under
+            // what hangs off the struck part trails it
+            for (Part kid : p.kids) if (kid.leader == null && kid.role != Role.NONE && kid.role != Role.LEG) push(kid, tau, -1.2f);
+        } else if (role == Role.LEG) {
+            // the foot is knocked out from under and has to step back
             int li = rig.legs.indexOf(p);
             if (li >= 0) {
-                float hx = worldDir[0], hz = worldDir[2], hl = (float) Math.sqrt(hx * hx + hz * hz);
-                if (hl > 1e-4f) {
-                    float d = Math.min(0.35f, shove * 0.02f);
-                    kick[li][0] += hx / hl * d;
-                    kick[li][2] += hz / hl * d;
-                }
+                float m = 0.02f * shove / (float) Math.sqrt(bodyMass);
+                kickIn[li][0] += worldDir[0] * m;
+                kickIn[li][2] += worldDir[2] * m;
+                stepping[li] = false;
+                stepT[li] = 1;
             }
         }
-        // the whole body: fully for the chest, a little for the rest
-        float share = bodyShare(p.role) * (float) FConfig.bodyFollow;
-        float[] tb = Mat.cross(Mat.sub(at, rig.leanPivot), f);
-        float gb = 60f / (rig.mass * (rig.height * rig.height * 0.5f + 16f));
-        vLeanX += tb[0] * gb * share * w.lean;
-        vLeanZ += tb[2] * gb * share * w.lean;
-        vTwist += tb[1] * gb * share * w.twist * 1.5f;
-        if (FConfig.hitStop && shove > 13f) hitStop = crit ? 0.08f : 0.05f;
+        // the whole body: lean and turn about the hips, and a stagger
+        float[] lever = Mat.scale(Mat.sub(at, rig.leanPivot), 1 / 16f);
+        float[] tb = Mat.cross(lever, f);
+        float im = 1f / bodyMass, ls = leanShare(role) * (float) FConfig.bodyFollow;
+        vLeanX += tb[0] * 1.2f * w.lean * ls * im;
+        vLeanZ += tb[2] * 1.2f * w.lean * ls * im;
+        vTwist += tb[1] * 2.0f * w.twist * ls * Math.min(1, im);
+        float hl = (float) Math.sqrt(worldDir[0] * worldDir[0] + worldDir[2] * worldDir[2]);
+        if (hl > 1e-4f && !rig.legs.isEmpty()) {
+            float s = shove * 0.09f * w.body * pushShare(role) * (float) FConfig.bodyFollow * im;
+            svx += worldDir[0] * s;
+            svz += worldDir[2] * s;
+        }
+        if (FConfig.hitStop && shove > 11f) hitStop = crit ? 0.08f : 0.06f;
         sinceHit = 0;
     }
 
-    private void push(Part p, float[] tauModel, float share) {
-        if (p == null || p.role == Role.NONE) return;
+    private void push(Part p, float[] tauModel, float s) {
         float[] tl = Mat.untilt(p.parentFrame, tauModel);
-        float g = GAIN * gainOf(p.role) * share / (p.mass * (p.length * p.length + 16f));
+        float g = s / partMass(p);
         int i = p.index * 3;
-        for (int a = 0; a < 3; a++) vel[i + a] = clamp(vel[i + a] + tl[a] * g, 40f);
+        for (int a = 0; a < 3; a++) vel[i + a] = clamp(vel[i + a] + tl[a] * g, 60f);
     }
 
-    // ------------------------------------------------------------------ feet
+    // ------------------------------------------------------------------ the body and feet, once per frame
 
     /**
-     * Where each foot goes this frame. m2w takes model pixels to world blocks (for this frame's draw);
-     * results go to legAngles (absolute angles for each leg) with weight plantW.
+     * m2w takes model pixels to world blocks for this frame's draw. Works out the stagger, the feet, the sink and the
+     * leg angles (legAngles, blended in by plantW), and the drawn body offset (offModel).
      */
     void feet(EntityLivingBase e, float[] m2w) {
-        boolean can = FConfig.plantedFeet && rig.legs.size() > 2 && grounded && !e.isRiding() && !e.isInWater() && !e.isElytraFlying();
-        boolean anyStep = false;
-        for (boolean b : stepping) anyStep |= b;
-        boolean active = can && (sinceHit < 0.55f || anyStep);
         float dt = lastDt;
-        plantW += ((active ? 1f : 0f) - plantW) * (1 - (float) Math.exp(-dt * (active ? 25 : 7)));
-        if (!can || (!active && plantW < 0.01f)) {
-            plantW = active ? plantW : 0;
-            for (int i = 0; i < planted.length; i++) { planted[i] = null; stepping[i] = false; kick[i][0] = kick[i][2] = 0; }
-            return;
-        }
         float[] w2m = Mat.invert(m2w);
         float pxToBlocks = Mat.len(Mat.dir(m2w, 0, 1, 0));
-        float[] lean = leanMatrix();
-        float[] unlean = Mat.invert(lean);
-        for (int i = 0; i < rig.legs.size(); i++) {
+        float u = pxToBlocks * 16;
+        float k = (float) FConfig.recovery;
+        int n = rig.legs.size();
+
+        boolean can = FConfig.plantedFeet && n > 0 && grounded && !e.isRiding() && !e.isInWater() && !e.isElytraFlying() && !e.isDead;
+        boolean anyStep = false;
+        for (boolean b : stepping) anyStep |= b;
+
+        // rest stance (where Minecraft draws the feet) and the hips, in the world
+        float[][] rest = new float[n][];
+        for (int i = 0; i < n; i++) {
             Part leg = rig.legs.get(i);
-            float[] stance = Mat.point(m2w, leg.tip[0], leg.tip[1], leg.tip[2]);
-            if (planted[i] == null) planted[i] = stance.clone();
-            float reach = leg.length * pxToBlocks;
-            for (int a = 0; a < 3; a += 2) {
-                planted[i][a] += kick[i][a];
-                kick[i][a] = 0;
+            rest[i] = Mat.point(m2w, leg.tip[0], leg.tip[1], leg.tip[2]);
+        }
+        float far = 0;
+        if (can) for (int i = 0; i < n; i++) if (planted[i] != null) far = Math.max(far, hdist(planted[i], rest[i]) / u);
+        boolean active = can && (sinceHit < 1.2f || anyStep || Math.abs(sx) + Math.abs(sz) > 0.01f || far > 0.04f);
+        plantW += ((active ? 1f : 0f) - plantW) * (1 - (float) Math.exp(-dt * (active ? 30 : 8)));
+        if (!active && plantW < 0.01f) {
+            plantW = 0;
+            for (int i = 0; i < n; i++) { planted[i] = null; stepping[i] = false; kick[i][0] = kick[i][2] = 0; kickIn[i][0] = kickIn[i][2] = 0; }
+        }
+
+        // stagger: pulled to where the feet hold it, and home to the real position (4 substeps, as the preview)
+        int steps = 4;
+        float h = dt / steps;
+        float mx = 0, mz = 0;
+        if (active) {
+            int c = 0;
+            for (int i = 0; i < n; i++) if (planted[i] != null) { mx += (planted[i][0] - rest[i][0]) / u; mz += (planted[i][2] - rest[i][2]) / u; c++; }
+            if (c > 0) { mx /= c; mz /= c; } else { mx = sx; mz = sz; }
+        } else { mx = sx; mz = sz; }
+        for (int s = 0; s < steps; s++) {
+            float ks = k * 0.25f;
+            svx += ((mx - sx) * ks - sx * k * 0.12f) * h;
+            svz += ((mz - sz) * ks - sz * k * 0.12f) * h;
+            float damp = Math.max(0, 1 - (anyStep ? 2.5f : 5.5f) * h);
+            svx *= damp;
+            svz *= damp;
+            sx += svx * h;
+            sz += svz * h;
+        }
+        float sl = (float) Math.sqrt(sx * sx + sz * sz);
+        if (sl > 0.7f) { sx *= 0.7f / sl; sz *= 0.7f / sl; }
+
+        if (planted.length > 0 && active) {
+            float scaleAvg = 0;
+            for (Part leg : rig.legs) scaleAvg += leg.length / 12f;
+            scaleAvg /= n;
+            // kicks
+            for (int i = 0; i < n; i++) {
+                kick[i][0] += kickIn[i][0] * u;
+                kick[i][2] += kickIn[i][2] * u;
+                kickIn[i][0] = kickIn[i][2] = 0;
+                float kd = Math.max(0, 1 - 6 * dt);
+                kick[i][0] *= kd;
+                kick[i][2] *= kd;
             }
-            if (stepping[i]) {
-                stepT[i] += dt / (0.15f * (float) Math.sqrt(Math.max(0.3f, reach / 0.75f)));
-                // a foot lands where the body is going, not where it was
-                to[i] = new float[]{stance[0] + (float) e.motionX * 3f, stance[1], stance[2] + (float) e.motionZ * 3f};
-                if (stepT[i] >= 1) {
-                    stepT[i] = 1;
-                    stepping[i] = false;
-                    planted[i] = to[i].clone();
-                } else {
-                    float t = stepT[i], s = t * t * (3 - 2 * t);
-                    for (int a = 0; a < 3; a++) planted[i][a] = from[i][a] + (to[i][a] - from[i][a]) * s;
-                    planted[i][1] += (float) Math.sin(Math.PI * t) * reach * 0.2f;
-                }
-            } else {
-                float[] hip = Mat.point(m2w, leg.pivot[0], leg.pivot[1], leg.pivot[2]);
-                float off = dist(planted[i], stance);
-                boolean over = dist(planted[i], hip) > reach * 1.08f;
-                boolean otherGroupStepping = false;
-                for (int j = 0; j < stepping.length; j++) if (stepping[j] && rig.legs.get(j).group != leg.group) otherGroupStepping = true;
-                if (over || (off > reach * 0.45f && !otherGroupStepping)) {
-                    stepping[i] = true;
-                    stepT[i] = 0;
-                    from[i] = planted[i].clone();
-                    to[i] = stance.clone();
+            float[] body = bodyMatrix();
+            for (int i = 0; i < n; i++) {
+                Part leg = rig.legs.get(i);
+                float sc = leg.length / 12f;
+                float lenB = leg.length * pxToBlocks;
+                float[] stance = stance(i, rest, u);
+                if (planted[i] == null) planted[i] = new float[]{rest[i][0], rest[i][1], rest[i][2]};
+                if (stepping[i]) {
+                    float dur = 0.17f * (float) Math.sqrt(Math.max(0.2f, sc));
+                    stepT[i] += dt / dur;
+                    if (stepT[i] >= 1) {
+                        stepT[i] = 1;
+                        stepping[i] = false;
+                        planted[i] = to[i].clone();
+                    } else {
+                        float t = stepT[i], sm = t * t * (3 - 2 * t);
+                        for (int a = 0; a < 3; a += 2) planted[i][a] = from[i][a] + (to[i][a] - from[i][a]) * sm;
+                        planted[i][1] = from[i][1] + (to[i][1] - from[i][1]) * sm + (float) Math.sin(Math.PI * t) * 0.1f * u * Math.min(1, sc * 1.2f);
+                    }
                 }
             }
-            // aim the leg at its foot: the smallest turn that takes the rest pose's foot there
-            float[] want = Mat.point(w2m, planted[i][0], planted[i][1], planted[i][2]);
-            want = Mat.point(unlean, want[0], want[1], want[2]);
-            float[] v0 = Mat.norm(Mat.sub(leg.tip, leg.pivot)), v1 = Mat.norm(Mat.sub(want, leg.pivot));
-            float[] axis = Mat.cross(v0, v1);
-            float sin = Mat.len(axis), cos = Mat.dot(v0, v1);
-            float ang = Math.min(1.0f, (float) Math.atan2(sin, cos));
-            float[] w = sin > 1e-6f ? Mat.scale(axis, ang / sin) : new float[3];
-            if (!leg.root) w = Mat.untilt(leg.parentFrame, w);
-            legAngles[i * 3] = leg.restX + w[0];
-            legAngles[i * 3 + 1] = leg.restY + w[1];
-            legAngles[i * 3 + 2] = leg.restZ + w[2];
+            // a leg stretched past its length steps now
+            for (int i = 0; i < n; i++) {
+                if (stepping[i]) continue;
+                Part leg = rig.legs.get(i);
+                float[] hm = Mat.point(body, leg.pivot[0], leg.pivot[1], leg.pivot[2]);
+                float[] hip = Mat.point(m2w, hm[0], hm[1], hm[2]);
+                float[] foot = Mat.add(planted[i], kick[i]);
+                if (hdist(hip, foot) / (leg.length * pxToBlocks) > 0.96f) startStep(i, rest, u);
+            }
+            // otherwise the group whose feet are furthest from under the body steps
+            anyStep = false;
+            for (boolean b : stepping) anyStep |= b;
+            if (!anyStep) {
+                float thr = 0.17f * Math.min(1.2f, Math.max(0.45f, scaleAvg)) * u;
+                int bestG = -1;
+                float bestD = thr;
+                for (int g = 0; g < 2; g++) {
+                    float d = 0;
+                    for (int i = 0; i < n; i++) if (rig.legs.get(i).group == g) d = Math.max(d, hdist(stance(i, rest, u), planted[i]));
+                    if (d > bestD) { bestD = d; bestG = g; }
+                }
+                // after the blow, feet left anywhere off their spot settle back one group at a time
+                if (bestG < 0 && sinceHit > 0.8f) {
+                    for (int g = 0; g < 2 && bestG < 0; g++)
+                        for (int i = 0; i < n; i++) if (rig.legs.get(i).group == g && hdist(rest[i], planted[i]) > 0.02f * u) { bestG = g; break; }
+                }
+                if (bestG >= 0) for (int i = 0; i < n; i++) if (rig.legs.get(i).group == bestG) startStep(i, rest, u);
+            }
+            // the body sinks a little when the legs can't reach (preview: down to 85% of its standing height)
+            float sum = 0, restSum = 0;
+            for (int i = 0; i < n; i++) {
+                Part leg = rig.legs.get(i);
+                float[] hm = Mat.point(body, leg.pivot[0], leg.pivot[1], leg.pivot[2]);
+                float[] hip = Mat.point(m2w, hm[0], hm[1] , hm[2]);
+                hip[1] += drop * u;   // as if not sunk
+                float[] foot = Mat.add(planted[i], kick[i]);
+                float lb = leg.length * pxToBlocks;
+                float hd = hdist(hip, foot);
+                sum += foot[1] + (float) Math.sqrt(Math.max(0, lb * lb - hd * hd));
+                restSum += hip[1];
+            }
+            float restHip = restSum / n, reachHip = sum / n;
+            float gy = 0;
+            for (int i = 0; i < n; i++) gy += rest[i][1];
+            gy /= n;
+            float restH = Math.max(0.05f, restHip - gy);
+            float wantH = Math.max(restH * 0.85f, Math.min(restH, restH * 0.6f + (reachHip - gy) * 0.4f));
+            float wantDrop = (restH - wantH) / u;
+            drop += (wantDrop - drop) * (1 - (float) Math.exp(-dt * 12));
+        } else {
+            drop *= Math.max(0, 1 - dt * 8);
+        }
+
+        // drawn offset of the body, model pixels
+        float[] om = Mat.dir(w2m, sx * u * plantW, -drop * u * plantW, sz * u * plantW);
+        if (rig.legs.isEmpty()) om = new float[3];
+        offModel[0] = om[0];
+        offModel[1] = om[1];
+        offModel[2] = om[2];
+
+        if (planted.length > 0 && plantW > 0) {
+            float[] inv = Mat.invert(bodyMatrix());
+            for (int i = 0; i < n; i++) {
+                if (planted[i] == null) continue;
+                Part leg = rig.legs.get(i);
+                float[] foot = Mat.add(planted[i], kick[i]);
+                float[] want = Mat.point(w2m, foot[0], foot[1], foot[2]);
+                want = Mat.point(inv, want[0], want[1], want[2]);
+                float[] v0 = Mat.norm(Mat.sub(leg.tip, leg.pivot)), v1 = Mat.norm(Mat.sub(want, leg.pivot));
+                float[] axis = Mat.cross(v0, v1);
+                float sin = Mat.len(axis), cos = Mat.dot(v0, v1);
+                float ang = Math.min(1.3f, (float) Math.atan2(sin, cos));
+                float[] w = sin > 1e-6f ? Mat.scale(axis, ang / sin) : new float[3];
+                if (!leg.root) w = Mat.untilt(leg.parentFrame, w);
+                legAngles[i * 3] = leg.restX + w[0];
+                legAngles[i * 3 + 1] = leg.restY + w[1];
+                legAngles[i * 3 + 2] = leg.restZ + w[2];
+            }
         }
     }
 
-    /** The lean as drawn: about the hips, turn (Y), then lean forward/back (X), then sideways (Z). Model pixels. */
-    float[] leanMatrix() {
+    /** where a foot should go: under the drawn body, ahead of where it's moving (preview) */
+    private float[] stance(int i, float[][] rest, float u) {
+        return new float[]{rest[i][0] + (sx + svx * 0.18f) * u, rest[i][1], rest[i][2] + (sz + svz * 0.18f) * u};
+    }
+
+    private void startStep(int i, float[][] rest, float u) {
+        stepping[i] = true;
+        stepT[i] = 0;
+        from[i] = Mat.add(planted[i], kick[i]);
+        kick[i][0] = kick[i][2] = 0;
+        float[] s = stance(i, rest, u);
+        to[i] = new float[]{s[0] + svx * 0.1f * u, rest[i][1], s[2] + svz * 0.1f * u};
+    }
+
+    /** The body as drawn, model pixels: shifted (stagger, sink), then turned and leaned about the hips. */
+    float[] bodyMatrix() {
         float[] p = rig.leanPivot;
-        float[] m = Mat.translate(Mat.identity(), p[0], p[1], p[2]);
+        float[] m = Mat.translate(Mat.identity(), offModel[0], offModel[1], offModel[2]);
+        m = Mat.translate(m, p[0], p[1], p[2]);
         m = Mat.rotate(m, twist, 0, 1, 0);
-        m = Mat.rotate(m, leanX, 1, 0, 0);
-        m = Mat.rotate(m, leanZ, 0, 0, 1);
+        m = Mat.rotate(m, leanX * 0.6f, 1, 0, 0);
+        m = Mat.rotate(m, leanZ * 0.5f, 0, 0, 1);
         return Mat.translate(m, -p[0], -p[1], -p[2]);
     }
 
-    private static float dist(float[] a, float[] b) {
-        return Mat.len(Mat.sub(a, b));
+    private static float hdist(float[] a, float[] b) {
+        float dx = a[0] - b[0], dz = a[2] - b[2];
+        return (float) Math.sqrt(dx * dx + dz * dz);
     }
 
     private static float clamp(float v, float m) {
