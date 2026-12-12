@@ -1,0 +1,258 @@
+[08:22:11] [main/INFO] [GradleStart]: userProperties: {}
+[08:22:11] [main/INFO] [GradleStart]: assetsDir: /home/runner/.gradle/caches/retro_futura_gradle/assets
+[08:22:11] [main/INFO] [GradleStart]: assetIndex: 1.12.2
+[08:22:11] [main/INFO] [GradleStart]: version: FML_DEV
+[08:22:11] [main/INFO] [GradleStart]: username: Developer
+[08:22:11] [main/INFO] [GradleStart]: Extra: [--gameDir, /home/runner/work/Visceral-2/Visceral-2/run, --uuid, 31c4910d-9b69-4725-8969-9ed53ac8a7dc, --width, 1280, --height, 720]
+[08:22:11] [main/INFO] [GradleStart]: Found and added coremod: com.sway.core.SwayCore
+[08:22:11] [main/INFO] [GradleStart]: Running with arguments: [--userProperties, {}, --assetsDir, /home/runner/.gradle/caches/retro_futura_gradle/assets, --assetIndex, 1.12.2, --accessToken{REDACTED}, --version, FML_DEV, --username, Developer, --tweakClass, net.minecraftforge.fml.common.launcher.FMLTweaker, --gameDir, /home/runner/work/Visceral-2/Visceral-2/run, --uuid, 31c4910d-9b69-4725-8969-9ed53ac8a7dc, --width, 1280, --height, 720, --tweakClass, net.minecraftforge.gradle.tweakers.CoremodTweaker]
+[08:22:11] [main/INFO] [LaunchWrapper]: Loading tweak class name net.minecraftforge.fml.common.launcher.FMLTweaker
+[08:22:11] [main/INFO] [LaunchWrapper]: Using primary tweak class name net.minecraftforge.fml.common.launcher.FMLTweaker
+[08:22:11] [main/INFO] [LaunchWrapper]: Loading tweak class name net.minecraftforge.gradle.tweakers.CoremodTweaker
+[08:22:11] [main/INFO] [LaunchWrapper]: Calling tweak class net.minecraftforge.fml.common.launcher.FMLTweaker
+[08:22:11] [main/INFO] [FML]: Forge Mod Loader version 14.23.5.2847 for Minecraft 1.12.2 loading
+[08:22:11] [main/INFO] [FML]: Java is OpenJDK 64-Bit Server VM, version 1.8.0_514, running on Linux:amd64:7.0.0-1020-azure, installed at /opt/hostedtoolcache/Java_Zulu_jdk/8.0.514-1/x64/jre
+[08:22:11] [main/ERROR] [FML]: Apache Maven library folder was not in the format expected. Using default libraries directory.
+[08:22:11] [main/ERROR] [FML]: Full: /home/runner/.gradle/caches/modules-2/files-2.1/org.apache.maven/maven-artifact/3.5.3/7dc72b6d6d8a6dced3d294ed54c2cc3515ade9f4/maven-artifact-3.5.3.jar
+[08:22:11] [main/ERROR] [FML]: Trimmed: /home/runner/.gradle/caches/modules-2/files-2.1/org.apache.maven/maven-artifact/3.5.3/
+[08:22:11] [main/INFO] [FML]: Managed to load a deobfuscated Minecraft name- we are in a deobfuscated environment. Skipping runtime deobfuscation
+[08:22:11] [main/INFO] [FML]: Detected deobfuscated environment, loading log configs for colored console logs.
+[08:22:11] [main/INFO] [FML]: Ignoring missing certificate for coremod FMLCorePlugin (net.minecraftforge.fml.relauncher.FMLCorePlugin), we are in deobf and it's a forge core plugin
+[08:22:11] [main/INFO] [FML]: Ignoring missing certificate for coremod FMLForgePlugin (net.minecraftforge.classloading.FMLForgePlugin), we are in deobf and it's a forge core plugin
+[08:22:11] [main/INFO] [FML]: Found a command line coremod : com.sway.core.SwayCore
+[08:22:11] [main/INFO] [FML]: Ignoring missing certificate for coremod Sway (com.sway.core.SwayCore), as this is probably a dev workspace
+[08:22:11] [main/INFO] [FML]: Searching /home/runner/work/Visceral-2/Visceral-2/run/mods for mods
+[08:22:11] [main/INFO] [LaunchWrapper]: Calling tweak class net.minecraftforge.gradle.tweakers.CoremodTweaker
+[08:22:11] [main/INFO] [GradleStart]: Injecting location in coremod net.minecraftforge.fml.relauncher.FMLCorePlugin
+[08:22:11] [main/INFO] [GradleStart]: Injecting location in coremod net.minecraftforge.classloading.FMLForgePlugin
+[08:22:11] [main/INFO] [GradleStart]: Injecting location in coremod com.sway.core.SwayCore
+[08:22:11] [main/INFO] [LaunchWrapper]: Loading tweak class name net.minecraftforge.fml.common.launcher.FMLInjectionAndSortingTweaker
+[08:22:11] [main/INFO] [LaunchWrapper]: Loading tweak class name net.minecraftforge.fml.common.launcher.FMLDeobfTweaker
+[08:22:11] [main/INFO] [LaunchWrapper]: Loading tweak class name net.minecraftforge.gradle.tweakers.AccessTransformerTweaker
+[08:22:11] [main/INFO] [LaunchWrapper]: Calling tweak class net.minecraftforge.fml.common.launcher.FMLInjectionAndSortingTweaker
+[08:22:11] [main/INFO] [LaunchWrapper]: Calling tweak class net.minecraftforge.fml.common.launcher.FMLInjectionAndSortingTweaker
+[08:22:11] [main/INFO] [LaunchWrapper]: Calling tweak class net.minecraftforge.fml.relauncher.CoreModManager$FMLPluginWrapper
+[08:22:12] [main/ERROR] [FML]: FML appears to be missing any signature data. This is not a good thing
+[08:22:12] [main/INFO] [LaunchWrapper]: Calling tweak class net.minecraftforge.fml.relauncher.CoreModManager$FMLPluginWrapper
+[08:22:12] [main/INFO] [LaunchWrapper]: Calling tweak class net.minecraftforge.fml.common.launcher.FMLDeobfTweaker
+[08:22:12] [main/INFO] [LaunchWrapper]: Calling tweak class net.minecraftforge.fml.relauncher.CoreModManager$FMLPluginWrapper
+[08:22:12] [main/INFO] [LaunchWrapper]: Calling tweak class net.minecraftforge.gradle.tweakers.AccessTransformerTweaker
+[08:22:12] [main/INFO] [LaunchWrapper]: Loading tweak class name net.minecraftforge.fml.common.launcher.TerminalTweaker
+[08:22:12] [main/INFO] [LaunchWrapper]: Calling tweak class net.minecraftforge.fml.common.launcher.TerminalTweaker
+[08:22:12] [main/INFO] [LaunchWrapper]: Launching wrapped minecraft {net.minecraft.client.main.Main}
+[08:22:12] [main/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.opengl, but that path is defined and not secure
+[08:22:12] [main/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl, but that path is defined and not secure
+[08:22:12] [main/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl, but that path is defined and not secure
+[08:22:12] [main/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl, but that path is defined and not secure
+[08:22:12] [main/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl, but that path is defined and not secure
+[08:22:12] [main/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl, but that path is defined and not secure
+[08:22:12] [main/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl, but that path is defined and not secure
+[08:22:12] [main/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl, but that path is defined and not secure
+[08:22:12] [main/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl, but that path is defined and not secure
+[08:22:12] [main/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl, but that path is defined and not secure
+[08:22:12] [main/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl, but that path is defined and not secure
+[08:22:12] [main/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl, but that path is defined and not secure
+[08:22:12] [main/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl, but that path is defined and not secure
+[08:22:12] [Client thread/INFO] [net.minecraft.client.Minecraft]: Setting user: Developer
+[08:22:13] [Client thread/INFO] [net.minecraft.client.Minecraft]: LWJGL Version: 2.9.4
+[08:22:13] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.opengl, but that path is defined and not secure
+[08:22:13] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.opengl, but that path is defined and not secure
+[08:22:13] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.opengl, but that path is defined and not secure
+[08:22:13] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.opengl, but that path is defined and not secure
+[08:22:13] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.opengl, but that path is defined and not secure
+[08:22:13] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.opengl, but that path is defined and not secure
+[08:22:13] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.opengl, but that path is defined and not secure
+[08:22:13] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.opengl, but that path is defined and not secure
+[08:22:13] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.opengl, but that path is defined and not secure
+[08:22:13] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.opengl, but that path is defined and not secure
+[08:22:13] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.opengl, but that path is defined and not secure
+[08:22:13] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.opengl, but that path is defined and not secure
+[08:22:13] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.opengl, but that path is defined and not secure
+[08:22:13] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.opengl, but that path is defined and not secure
+[08:22:13] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.opengl, but that path is defined and not secure
+[08:22:13] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.opengl, but that path is defined and not secure
+[08:22:13] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.opengl, but that path is defined and not secure
+[08:22:13] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.opengl, but that path is defined and not secure
+[08:22:13] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.opengl, but that path is defined and not secure
+[08:22:13] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.opengl, but that path is defined and not secure
+[08:22:13] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.opengl, but that path is defined and not secure
+[08:22:13] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.opengl, but that path is defined and not secure
+[08:22:13] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.opengl, but that path is defined and not secure
+[08:22:13] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.opengl, but that path is defined and not secure
+[08:22:14] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.opengl, but that path is defined and not secure
+[08:22:14] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.opengl, but that path is defined and not secure
+[08:22:14] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.opengl, but that path is defined and not secure
+[08:22:14] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.opengl, but that path is defined and not secure
+[08:22:14] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.opengl, but that path is defined and not secure
+[08:22:14] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.opengl, but that path is defined and not secure
+[08:22:14] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.opengl, but that path is defined and not secure
+[08:22:14] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.opengl, but that path is defined and not secure
+[08:22:14] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.opengl, but that path is defined and not secure
+[08:22:14] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.opengl, but that path is defined and not secure
+[08:22:14] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl, but that path is defined and not secure
+[08:22:14] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl, but that path is defined and not secure
+[08:22:14] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl, but that path is defined and not secure
+[08:22:14] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl, but that path is defined and not secure
+[08:22:14] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl, but that path is defined and not secure
+[08:22:14] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl, but that path is defined and not secure
+[08:22:14] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.input, but that path is defined and not secure
+[08:22:14] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.input, but that path is defined and not secure
+[08:22:14] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.input, but that path is defined and not secure
+[08:22:14] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.input, but that path is defined and not secure
+[08:22:14] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.opengl, but that path is defined and not secure
+[08:22:14] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.opengles, but that path is defined and not secure
+[08:22:14] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.opengl, but that path is defined and not secure
+[08:22:14] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.opengl, but that path is defined and not secure
+[08:22:14] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.input, but that path is defined and not secure
+[08:22:14] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.input, but that path is defined and not secure
+[08:22:14] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.opengl, but that path is defined and not secure
+[08:22:14] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.opengl, but that path is defined and not secure
+[08:22:14] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.opengl, but that path is defined and not secure
+[08:22:14] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.opengl, but that path is defined and not secure
+[08:22:14] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.opengl, but that path is defined and not secure
+[08:22:15] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.opengl, but that path is defined and not secure
+[08:22:15] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.opengl, but that path is defined and not secure
+[08:22:15] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.opengl, but that path is defined and not secure
+[08:22:15] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.opengl, but that path is defined and not secure
+[08:22:15] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.opengl, but that path is defined and not secure
+[08:22:15] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.opengl, but that path is defined and not secure
+[08:22:15] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.opengl, but that path is defined and not secure
+[08:22:15] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.opengl, but that path is defined and not secure
+[08:22:15] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl, but that path is defined and not secure
+[08:22:15] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.opengl, but that path is defined and not secure
+[08:22:15] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.opengl, but that path is defined and not secure
+[08:22:15] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.opengl, but that path is defined and not secure
+[08:22:15] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.input, but that path is defined and not secure
+[08:22:15] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.opengl, but that path is defined and not secure
+[08:22:15] [Client thread/INFO] [FML]: Could not load splash.properties, will create a default one
+[08:22:15] [Client thread/INFO] [FML]: -- System Details --
+Details:
+	Minecraft Version: 1.12.2
+	Operating System: Linux (amd64) version 7.0.0-1020-azure
+	Java Version: 1.8.0_514, Azul Systems, Inc.
+	Java VM Version: OpenJDK 64-Bit Server VM (mixed mode), Azul Systems, Inc.
+	Memory: 1068038232 bytes (1018 MB) / 1269301248 bytes (1210 MB) up to 5726797824 bytes (5461 MB)
+	JVM Flags: 2 total; -Xms1G -Xmx6G
+	IntCache: cache: 0, tcache: 0, allocated: 0, tallocated: 0
+	FML: 
+	Loaded coremods (and transformers): 
+Sway (sway-1.0.0-dev.jar)
+  com.sway.core.BobHook
+	GL info: ' Vendor: 'Mesa' Version: '4.6 (Compatibility Profile) Mesa 26.2.4-1ubuntu1~26.04.1' Renderer: 'llvmpipe (LLVM 22.1.2, 256 bits)'
+[08:22:15] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.opengl, but that path is defined and not secure
+[08:22:15] [Client thread/INFO] [FML]: MinecraftForge v14.23.5.2847 Initialized
+[08:22:15] [Client thread/INFO] [FML]: Starts to replace vanilla recipe ingredients with ore ingredients.
+[08:22:15] [Client thread/INFO] [FML]: Invalid recipe found with multiple oredict ingredients in the same ingredient...
+[08:22:15] [Client thread/INFO] [FML]: Replaced 1227 ore ingredients
+[08:22:15] [Client thread/INFO] [FML]: Searching /home/runner/work/Visceral-2/Visceral-2/run/mods for mods
+[08:22:15] [Thread-3/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.opengl, but that path is defined and not secure
+[08:22:15] [Thread-3/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.opengl, but that path is defined and not secure
+[08:22:15] [Client thread/INFO] [FML]: Forge Mod Loader has identified 5 mods to load
+[08:22:16] [Client thread/INFO] [FML]: Attempting connection with missing mods [minecraft, mcp, FML, forge, sway] at CLIENT
+[08:22:16] [Client thread/INFO] [FML]: Attempting connection with missing mods [minecraft, mcp, FML, forge, sway] at SERVER
+[08:22:16] [Client thread/INFO] [net.minecraft.client.resources.SimpleReloadableResourceManager]: Reloading ResourceManager: Default, FMLFileResourcePack:Forge Mod Loader, FMLFileResourcePack:Minecraft Forge, FMLFileResourcePack:Sway
+[08:22:16] [Client thread/INFO] [sway]: Sway: smooth view bobbing hooked in
+[08:22:16] [Client thread/INFO] [FML]: Processing ObjectHolder annotations
+[08:22:16] [Client thread/INFO] [FML]: Found 1168 ObjectHolder annotations
+[08:22:16] [Client thread/INFO] [FML]: Identifying ItemStackHolder annotations
+[08:22:16] [Client thread/INFO] [FML]: Found 0 ItemStackHolder annotations
+[08:22:16] [Client thread/INFO] [FML]: Configured a dormant chunk cache size of 0
+[08:22:16] [Forge Version Check/INFO] [forge.VersionCheck]: [forge] Starting version check at http://files.minecraftforge.net/maven/net/minecraftforge/forge/promotions_slim.json
+[08:22:16] [Client thread/INFO] [FML]: Applying holder lookups
+[08:22:16] [Client thread/INFO] [FML]: Holder lookups applied
+[08:22:16] [Client thread/INFO] [FML]: Applying holder lookups
+[08:22:16] [Client thread/INFO] [FML]: Holder lookups applied
+[08:22:16] [Client thread/INFO] [FML]: Applying holder lookups
+[08:22:16] [Client thread/INFO] [FML]: Holder lookups applied
+[08:22:16] [Client thread/INFO] [FML]: Applying holder lookups
+[08:22:16] [Client thread/INFO] [FML]: Holder lookups applied
+[08:22:16] [Client thread/INFO] [FML]: Injecting itemstacks
+[08:22:16] [Client thread/INFO] [FML]: Itemstack injection complete
+[08:22:16] [Sound Library Loader/INFO] [net.minecraft.client.audio.SoundManager]: Starting up SoundSystem...
+[08:22:17] [Forge Version Check/INFO] [forge.VersionCheck]: [forge] Found status: OUTDATED Target: 14.23.5.2859
+[08:22:17] [Thread-4/INFO] [net.minecraft.client.audio.SoundManager]: Initializing LWJGL OpenAL
+[08:22:17] [Thread-4/INFO] [net.minecraft.client.audio.SoundManager]: (The LWJGL binding of OpenAL.  For more information, see http://www.lwjgl.org)
+[08:22:17] [Thread-4/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl, but that path is defined and not secure
+[08:22:17] [Thread-4/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.openal, but that path is defined and not secure
+[08:22:17] [Thread-4/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.openal, but that path is defined and not secure
+[08:22:17] [Thread-4/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.openal, but that path is defined and not secure
+[08:22:17] [Thread-4/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.openal, but that path is defined and not secure
+[08:22:17] [Thread-4/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.openal, but that path is defined and not secure
+[08:22:17] [Thread-4/ERROR] [net.minecraft.client.audio.SoundManager]: Error in class 'LibraryLWJGLOpenAL'
+[08:22:17] [Thread-4/ERROR] [net.minecraft.client.audio.SoundManager]: Unable to initialize OpenAL.  Probable cause: OpenAL not supported.
+[08:22:17] [Thread-4/WARN] [net.minecraft.client.audio.SoundManager]: ERROR MESSAGE:
+[08:22:17] [Thread-4/INFO] [net.minecraft.client.audio.SoundManager]: Could not locate OpenAL library.
+[08:22:17] [Thread-4/WARN] [net.minecraft.client.audio.SoundManager]: STACK TRACE:
+[08:22:17] [Thread-4/INFO] [net.minecraft.client.audio.SoundManager]: org.lwjgl.openal.AL.create(AL.java:156)
+[08:22:17] [Thread-4/INFO] [net.minecraft.client.audio.SoundManager]: org.lwjgl.openal.AL.create(AL.java:102)
+[08:22:17] [Thread-4/INFO] [net.minecraft.client.audio.SoundManager]: org.lwjgl.openal.AL.create(AL.java:206)
+[08:22:17] [Thread-4/INFO] [net.minecraft.client.audio.SoundManager]: paulscode.sound.libraries.LibraryLWJGLOpenAL.init(LibraryLWJGLOpenAL.java:164)
+[08:22:17] [Thread-4/INFO] [net.minecraft.client.audio.SoundManager]: paulscode.sound.SoundSystem.CommandNewLibrary(SoundSystem.java:1576)
+[08:22:17] [Thread-4/INFO] [net.minecraft.client.audio.SoundManager]: paulscode.sound.SoundSystem.CommandQueue(SoundSystem.java:2572)
+[08:22:17] [Thread-4/INFO] [net.minecraft.client.audio.SoundManager]: paulscode.sound.CommandThread.run(CommandThread.java:121)
+[08:22:17] [Sound Library Loader/WARN] [net.minecraft.client.audio.SoundManager]: ERROR MESSAGE:
+[08:22:17] [Sound Library Loader/INFO] [net.minecraft.client.audio.SoundManager]: Could not locate OpenAL library.
+[08:22:17] [Sound Library Loader/INFO] [net.minecraft.client.audio.SoundManager]: Starting up SoundSystem...
+[08:22:17] [Client thread/INFO] [FML]: Max texture size: 16384
+[08:22:17] [Thread-6/INFO] [net.minecraft.client.audio.SoundManager]: Switching to No Sound
+[08:22:17] [Thread-6/INFO] [net.minecraft.client.audio.SoundManager]: (Silent Mode)
+[08:22:17] [Client thread/INFO] [net.minecraft.client.renderer.texture.TextureMap]: Created: 512x512 textures-atlas
+[08:22:17] [Thread-3/INFO] [FML]: Using sync timing. 200 frames of Display.update took 771810191 nanos
+[08:22:18] [Sound Library Loader/INFO] [net.minecraft.client.audio.SoundManager]: Sound engine started
+[08:22:18] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.opengl, but that path is defined and not secure
+[08:22:18] [Client thread/INFO] [FML]: Applying holder lookups
+[08:22:18] [Client thread/INFO] [FML]: Holder lookups applied
+[08:22:18] [Client thread/INFO] [FML]: Injecting itemstacks
+[08:22:18] [Client thread/INFO] [FML]: Itemstack injection complete
+[08:22:18] [Client thread/INFO] [FML]: Forge Mod Loader has successfully loaded 5 mods
+[08:22:18] [Client thread/INFO] [com.mojang.text2speech.NarratorLinux]: Narrator library successfully loaded
+[08:22:18] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.opengl, but that path is defined and not secure
+[08:22:18] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.opengl, but that path is defined and not secure
+[08:22:19] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.opengl, but that path is defined and not secure
+[08:22:19] [Realms Notification Availability checker #1/INFO] [com.mojang.realmsclient.client.RealmsClient]: Could not authorize you against Realms server: java.lang.RuntimeException: Failed to parse into SignedJWT: 0
+[08:22:19] [Server thread/INFO] [net.minecraft.server.integrated.IntegratedServer]: Starting integrated minecraft server version 1.12.2
+[08:22:19] [Server thread/INFO] [net.minecraft.server.integrated.IntegratedServer]: Generating keypair
+[08:22:19] [Server thread/INFO] [FML]: Injecting existing registry data into this server instance
+[08:22:19] [Server thread/INFO] [FML]: Applying holder lookups
+[08:22:19] [Server thread/INFO] [FML]: Holder lookups applied
+[08:22:19] [Server thread/INFO] [FML]: Loading dimension 0 (stest) (net.minecraft.server.integrated.IntegratedServer@2d2c552f)
+[08:22:19] [Server thread/INFO] [net.minecraft.advancements.AdvancementList]: Loaded 488 advancements
+[08:22:20] [Server thread/INFO] [FML]: Loading dimension -1 (stest) (net.minecraft.server.integrated.IntegratedServer@2d2c552f)
+[08:22:20] [Server thread/INFO] [FML]: Loading dimension 1 (stest) (net.minecraft.server.integrated.IntegratedServer@2d2c552f)
+[08:22:20] [Server thread/INFO] [net.minecraft.server.MinecraftServer]: Preparing start region for level 0
+[08:22:20] [Server thread/INFO] [FML]: Unloading dimension -1
+[08:22:20] [Server thread/INFO] [FML]: Unloading dimension 1
+[08:22:20] [Server thread/INFO] [net.minecraft.server.integrated.IntegratedServer]: Changing view distance to 6, from 10
+[08:22:21] [Netty Local Client IO #0/INFO] [FML]: Server protocol version 2
+[08:22:21] [Netty Server IO #1/INFO] [FML]: Client protocol version 2
+[08:22:21] [Netty Server IO #1/INFO] [FML]: Client attempting to join with 5 mods : minecraft@1.12.2,FML@8.0.99.99,forge@14.23.5.2847,sway@1.0.0,mcp@9.42
+[08:22:21] [Netty Local Client IO #0/INFO] [FML]: [Netty Local Client IO #0] Client side modded connection established
+[08:22:21] [Server thread/INFO] [FML]: [Server thread] Server side modded connection established
+[08:22:21] [Server thread/INFO] [net.minecraft.server.management.PlayerList]: Developer[local:E:6ab90cc8] logged in with entity id 0 at (962.5, 4.0, -599.5)
+[08:22:21] [Server thread/INFO] [net.minecraft.server.MinecraftServer]: Developer joined the game
+[08:22:21] [Server thread/INFO] [net.minecraft.server.integrated.IntegratedServer]: Saving and pausing game...
+[08:22:21] [Server thread/INFO] [net.minecraft.server.MinecraftServer]: Saving chunks for level 'stest'/overworld
+[08:22:26] [Client thread/INFO] [sway]: [autotest] scene walk_vanilla (mod off)
+[08:22:34] [Client thread/INFO] [sway]: [autotest] scene strafe_vanilla (mod off)
+[08:22:43] [Client thread/INFO] [sway]: [autotest] scene sprint_turn_vanilla (mod off)
+[08:22:52] [Client thread/INFO] [sway]: [autotest] scene landing_vanilla (mod off)
+[08:23:00] [Client thread/INFO] [sway]: [autotest] scene mouse_vanilla (mod off)
+[08:23:09] [Client thread/INFO] [sway]: [autotest] scene hit_vanilla (mod off)
+[08:23:17] [Client thread/INFO] [sway]: [autotest] scene walk_sway (mod on)
+[08:23:26] [Client thread/INFO] [sway]: [autotest] scene strafe_sway (mod on)
+[08:23:35] [Client thread/INFO] [sway]: [autotest] scene sprint_turn_sway (mod on)
+[08:23:44] [Client thread/INFO] [sway]: [autotest] scene landing_sway (mod on)
+[08:23:52] [Client thread/INFO] [sway]: [autotest] scene mouse_sway (mod on)
+[08:24:02] [Client thread/INFO] [sway]: [autotest] scene hit_sway (mod on)
+[08:24:11] [Client thread/INFO] [net.minecraft.client.Minecraft]: Stopping!
+[08:24:11] [Server thread/INFO] [net.minecraft.server.MinecraftServer]: Stopping server
+[08:24:11] [Server thread/INFO] [net.minecraft.server.MinecraftServer]: Saving players
+[08:24:11] [Server thread/INFO] [net.minecraft.server.MinecraftServer]: Saving worlds
+[08:24:11] [Server thread/INFO] [net.minecraft.server.MinecraftServer]: Saving chunks for level 'stest'/overworld
+[08:24:11] [Server thread/INFO] [FML]: Unloading dimension 0
+[08:24:12] [Server thread/INFO] [FML]: Applying holder lookups
+[08:24:12] [Server thread/INFO] [FML]: Holder lookups applied
+[08:24:12] [Client thread/INFO] [net.minecraft.client.audio.SoundManager]: SoundSystem shutting down...
+[08:24:12] [Client thread/WARN] [net.minecraft.client.audio.SoundManager]: Author: Paul Lamb, www.paulscode.com
+[08:24:12] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.opengl, but that path is defined and not secure
+[08:24:12] [Client thread/ERROR] [LaunchWrapper]: The jar file /home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl.lwjgl/lwjgl/2.9.4-nightly-20150209/697517568c68e78ae0b4544145af031c81082dfe/lwjgl-2.9.4-nightly-20150209.jar has a security seal for path org.lwjgl.opengl, but that path is defined and not secure
