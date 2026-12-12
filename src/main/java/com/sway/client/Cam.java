@@ -88,9 +88,35 @@ public final class Cam {
 
     // ------------------------------------------------------------------ steps (in place of EntityRenderer.applyBobbing)
 
+    /**
+     * Firm Grip draws the hand itself and cancels the game's view bobbing on it by applying the exact opposite of
+     * vanilla's bob. So with Firm Grip installed, the hand pass gets vanilla's bob (which Firm Grip then removes) and
+     * no FOV kick; Sway only moves the world camera.
+     */
+    private static Boolean firmGrip;
+    /** between the end of the world and the hand being drawn (the hand pass) */
+    private static boolean handPass;
+
+    static boolean leaveHand() {
+        if (firmGrip == null) firmGrip = net.minecraftforge.fml.common.Loader.isModLoaded("firmgrip");
+        return firmGrip && handPass;
+    }
+
+    @SubscribeEvent
+    public static void onWorldLast(net.minecraftforge.client.event.RenderWorldLastEvent e) {
+        handPass = true;
+    }
+
     /** Called first thing in EntityRenderer.applyBobbing (world and hand). True when Sway did the bobbing. */
     public static boolean bob(float pt) {
         if (!on()) return false;
+        boolean hand = handPass;
+        if (hand) {
+            // the hand's bobbing is the last one of a frame pass; the next call is the world camera again
+            handPass = false;
+            if (firmGrip == null) firmGrip = net.minecraftforge.fml.common.Loader.isModLoaded("firmgrip");
+            if (firmGrip) return false;
+        }
         Minecraft mc = Minecraft.getMinecraft();
         Entity v = mc.getRenderViewEntity();
         if (!(v instanceof EntityPlayer)) return false;
@@ -117,6 +143,7 @@ public final class Cam {
     @SubscribeEvent
     public static void onRender(TickEvent.RenderTickEvent e) {
         if (e.phase != TickEvent.Phase.START) return;
+        handPass = false;
         long now = System.nanoTime();
         float d = Math.min(0.05f, (now - last) / 1e9f);
         last = now;
@@ -267,7 +294,7 @@ public final class Cam {
 
     @SubscribeEvent
     public static void onFov(EntityViewRenderEvent.FOVModifier e) {
-        if (!on() || fov.x == 0) return;
+        if (!on() || fov.x == 0 || leaveHand()) return;
         e.setFOV(e.getFOV() + fov.x);
     }
 
