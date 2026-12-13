@@ -37,10 +37,13 @@ public final class Cam {
     private static float bobAmp, bobPitch, lastStep;
     private static final Spring heel = new Spring(18f, 0.6f);
     // leans and sways (degrees)
-    private static final Spring strafe = new Spring(9f, 0.9f);
-    private static final Spring turnRoll = new Spring(6f, 0.6f);
-    private static final Spring lagYaw = new Spring(8f, 0.75f);
-    private static final Spring lagPitch = new Spring(8f, 0.75f);
+    // critically damped or more: they glide into place and never overshoot
+    private static final Spring strafe = new Spring(9f, 1.0f);
+    private static final Spring turnRoll = new Spring(9f, 1.1f);
+    private static final Spring lagYaw = new Spring(11f, 1.1f);
+    private static final Spring lagPitch = new Spring(11f, 1.1f);
+    /** the mouse's turn speed, smoothed (raw per-frame speed is jittery) */
+    private static float yawRateS, pitchRateS;
     private static float lastYaw, lastPitch;
     private static boolean haveLook;
     // landing (blocks, degrees)
@@ -184,10 +187,13 @@ public final class Cam {
         lastYaw = p.rotationYaw;
         lastPitch = p.rotationPitch;
         haveLook = true;
+        float sm = 1 - (float) Math.exp(-d * 30f);
+        yawRateS += (yawRate - yawRateS) * sm;
+        pitchRateS += (pitchRate - pitchRateS) * sm;
         float m = (float) SConfig.turnSway;
-        float rollT = clamp(yawRate * 0.006f, 4f) * m;          // lean into the turn
-        float lagYT = clamp(-yawRate * 0.0045f, 2.5f) * m;      // trail the mouse a little, then settle
-        float lagPT = clamp(-pitchRate * 0.0035f, 2f) * m;
+        float rollT = clamp(yawRateS * 0.006f, 4f) * m;          // lean into the turn
+        float lagYT = clamp(-yawRateS * 0.0045f, 2.5f) * m;      // trail the mouse a little, then glide back
+        float lagPT = clamp(-pitchRateS * 0.0035f, 2f) * m;
 
         int steps = Math.max(1, (int) Math.ceil(d / 0.004f));
         float h = d / steps;
